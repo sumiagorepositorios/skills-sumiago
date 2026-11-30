@@ -46,6 +46,18 @@ for q in range(10): add(sfx,TL['ev'][17]['s']+.1+q*.08,whoosh(.15),.4)
 for q in range(40): add(sfx,TL['app']+.6+q*.06,tick(),.6) # escribe la inscripción
 add(sfx,TL['app']+2.75,click()); add(sfx,TL['pub'],ding(),1.0); add(sfx,TL['pub']+.5,hit(),.6)
 add(sfx,TL['cierre'],whoosh(),.8); add(sfx,TL['cierre']+.1,hit(),.8)
+
+add(sfx,TL['meses'],whoosh(),.8); add(sfx,TL['meses']+.1,hit(),.7)
+for i in range(2): add(sfx,TL['meses']+.8+i*.35,ding((1046,1568)),.4)
+add(sfx,TL['meses']+2.6,ding((988,1318)),.8)               # llamada otra vez
+e18=TL['ev'][18]; add(sfx,e18['s']+e18['d']*.48,hit(),.5)
+for q in range(12): add(sfx,e18['s']+e18['d']*.48+q*.05,tick(),.5)
+for i in range(4): add(sfx,e18['s']+e18['d']*(.7)+i*.15,ding((1318,1760)),.3)
+e19=TL['ev'][19]
+for q in range(7): add(sfx,e19['s']+.3+q/9,tick(),.8)
+c=TL['cierre']; add(sfx,c,whoosh(),.9); add(sfx,c+.25,hit(),1.0); add(sfx,c+1.1,whoosh(.8),.5)
+for q in range(11): add(sfx,c+1.3+q/14,tick(),.6)
+add(sfx,c+2.3,ding(),.7)
 for e in TL['ev']:
     with wave.open(f"vt/{e['i']:02d}.wav") as w: x=np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(float)/32768
     x=x/(np.abs(x).max()+1e-9)*.9; add(vo,e['s'],x)
