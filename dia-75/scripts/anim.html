@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:H;src:local('Inter Display Black'),local('Inter Black'),url(fonts/InterDisplay-Black.otf)}
+@font-face{font-family:HB;src:local('Inter Display ExtraBold'),local('Inter ExtraBold'),url(fonts/InterDisplay-ExtraBold.otf)}
+@font-face{font-family:M;src:local('Inter Medium'),url(fonts/Inter-Medium.otf)}
+@font-face{font-family:S;src:local('Crimson Text SemiBold Italic'),url(fonts/CrimsonText-SemiBoldItalic.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0a0a0a}
+#bg{position:absolute;inset:0}
+#stage{position:absolute;inset:0;font-family:M;color:#f4f4f4}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:360px;transform-origin:50% 40%}
+.lft{align-items:flex-start;padding-left:90px}
+.l{display:block;overflow:hidden;line-height:1.02;padding:0 6px 10px}
+.w{display:inline-block;will-change:transform}
+.big{font-family:H;font-size:190px;letter-spacing:-6px;line-height:.92}
+.mid{font-family:HB;font-size:104px;letter-spacing:-3px}
+.sm{font-family:M;font-size:58px;color:#9a9a9a}
+.ser{font-family:S;font-size:150px;color:#ff3b30;letter-spacing:-1px}
+.red{color:#ff2a1f}
+.box{background:#e10600;color:#fff;padding:0 22px;border-radius:14px}
+.strike{position:relative}
+.strike i{position:absolute;left:-10px;top:52%;height:16px;background:#ff2a1f;border-radius:8px}
+.card{background:#151515;border:2px solid #262626;border-radius:34px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.cur{position:absolute;width:70px;height:70px;z-index:50}
+.cur span{position:absolute;left:46px;top:52px;background:#e10600;color:#fff;font:700 26px M;padding:4px 12px;border-radius:8px;white-space:nowrap}
+.caret{display:inline-block;width:10px;background:#ff2a1f;margin-left:6px;vertical-align:-8px}
+.mono{font-family:'DejaVu Sans Mono',monospace}
+.light{color:#111}
+</style></head>
+<body><div id="bg"></div><div id="stage"></div>
+<script src="dur.js"></script>
+<script>
+const W=1080,H=1920;
+const C=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const P=(t,a,b)=>C((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const bo=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+
+// mask reveal: words slide up from inside their line
+function L(words,t,t0,cls='',st=.07){
+  let i=0;
+  const html=words.split('|').map(w=>{
+    const k=eo(P(t,t0+i*st,t0+i*st+.38));i++;
+    return `<span class="w" style="transform:translateY(${(1-k)*115}%)">${w}</span>`;
+  }).join(' ');
+  return `<span class="l ${cls}">${html}</span>`;
+}
+function typed(s,t,t0,cps=18){const n=Math.floor(C((t-t0)*cps,0,s.length));return s.slice(0,n)}
+function caret(t,h=60,on=true){return on?`<span class="caret" style="height:${h}px;opacity:${Math.floor(t*2.4)%2?0:1}"></span>`:''}
+function cursor(x,y,label='Tú',sc=1){
+  return `<div class="cur" style="left:${x}px;top:${y}px;transform:scale(${sc})"><svg width="70" height="70" viewBox="0 0 24 24"><path d="M3 2l16 9-7 1.6-3.4 6.4z" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/></svg><span>${label}</span></div>`;
+}
+function strikeW(t,t0,dur=.3){return `<i style="width:calc(${eio(P(t,t0,t0+dur))*100}% + 20px)"></i>`}
+function lerp(a,b,k){return a+(b-a)*k}
+
+const YT=`<svg width="64" height="46" viewBox="0 0 64 46"><rect width="64" height="46" rx="12" fill="#ff0000"/><path d="M26 13l17 10-17 10z" fill="#fff"/></svg>`;
+const thumb=(w,h,extra='')=>`<div style="width:${w}px;height:${h}px;border-radius:24px;position:relative;overflow:hidden;background:linear-gradient(135deg,#3b0a0a,#e10600 55%,#ff8a3d);${extra}">
+   <div style="position:absolute;left:8%;top:14%;font:900 ${w*.11}px H;color:#fff;line-height:.95;letter-spacing:-2px;text-shadow:0 6px 18px rgba(0,0,0,.45)">MI RECETA<br>EN 5 MIN</div>
+   <div style="position:absolute;right:6%;bottom:-4%;font-size:${w*.34}px">👩‍🍳</div></div>`;
+const scenes=[
+// 0 Laura sube un video cada semana
+{d:3.4,f:t=>`<div class="sc">
+   ${L('<span class="red">Laura</span>',t,0,'big')}
+   ${L('sube|un|video|nuevo',t,.2,'sm')}
+   <span class="l big" style="margin-top:8px;font-size:160px"><span class="w box" style="transform:scale(${bo(P(t,.45,.85))}) rotate(${(1-eo(P(t,.45,.9)))*-8}deg)">YOUTUBE</span></span>
+   ${L('<span class="ser">cada semana.</span>',t,.75,'')}
+   <div class="card" style="width:760px;margin-top:50px;padding:28px;transform:translateY(${(1-eo(P(t,.7,1.2)))*420}px)">
+     <div style="display:flex;align-items:center;gap:16px;margin-bottom:22px">${YT}<div style="font:800 36px HB">Subir video</div><div style="margin-left:auto;font:700 30px M;color:#16a34a">${t>2.4?'✓ Publicado':Math.round(eo(P(t,1.1,2.4))*100)+'%'}</div></div>
+     ${thumb(704,396)}
+     <div style="height:14px;border-radius:9px;background:#262626;margin-top:22px;overflow:hidden"><div style="height:100%;width:${eo(P(t,1.1,2.4))*100}%;background:#e10600"></div></div>
+   </div>
+  </div>`},
+// 1 no sabe qué título ponerle, casi nadie lo ve
+{d:3.6,f:t=>{const v=Math.round(12*eo(P(t,1.2,2)));
+ return `<div class="sc">
+   ${L('Pero|nunca|sabe',t,0,'sm')}
+   ${L('qué|<span class="ser" style="font-size:130px">título</span>|ponerle',t,.2,'mid')}
+   <div class="card" style="width:820px;margin-top:60px;padding:28px;transform:translateY(${(1-eo(P(t,.5,1)))*400}px)">
+     ${thumb(764,300,'filter:saturate(.35) brightness(.7)')}
+     <div style="font:800 44px HB;margin:24px 4px 6px;color:#ddd" class="strike">video receta final FINAL (2)${t>2.2?strikeW(t,2.2,.35):''}</div>
+     <div style="font:500 32px M;color:#888;margin:0 4px">Sin descripción · sin hashtags</div>
+     <div style="display:flex;align-items:center;gap:18px;margin-top:24px"><div style="font:900 96px H;color:#ff2a1f">${v}</div><div style="font:700 36px M;color:#999">vistas 😔</div></div>
+   </div>
+  </div>`}},
+// 2 Videos Random -> pestaña Analizar con IA
+{d:3.8,f:t=>{const on=t>2.2;
+ return `<div class="sc" style="padding-top:360px">
+   ${L('Un|día,|en',t,0,'sm')}
+   ${L('Videos|Random',t,.15,'big" style="font-size:128px;letter-spacing:-4px;white-space:nowrap')}
+   ${L('de|<span class="red">Sumiago</span>|encontró',t,.4,'mid')}
+   <div style="margin-top:80px;background:#fff;border-radius:30px;padding:12px;display:flex;gap:10px;transform:translateY(${(1-eo(P(t,.8,1.3)))*400}px)">
+     <div style="padding:26px 30px;border-radius:22px;font:800 38px HB;color:#3f3f46;background:${on?'transparent':'#111'};${on?'':'color:#fff'}">🔀 Comunidad</div>
+     <div style="padding:26px 30px;border-radius:22px;font:800 38px HB;color:${on?'#fff':'#3f3f46'};background:${on?'linear-gradient(135deg,#ff3b30,#e10600)':'transparent'};box-shadow:${on?'0 14px 30px rgba(225,6,0,.45)':'none'};transform:scale(${on?bo(P(t,2.2,2.6)):1})">✨ Analizar con IA <span style="font:900 22px HB;background:${on?'#fff':'#e10600'};color:${on?'#e10600':'#fff'};padding:4px 12px;border-radius:99px;vertical-align:6px">NUEVO</span></div>
+   </div>
+  </div>${cursor(lerp(1000,700,eio(P(t,1.3,2.1))),lerp(1800,1260,eio(P(t,1.3,2.1))),'Laura',t>2.1&&t<2.3?.85:1)}`}},
+// 3 pegó el enlace y tocó Analizar video
+{d:3.4,f:t=>{const pres=t>2.5&&t<2.75;
+ return `<div class="sc">
+   <div class="box" style="font:800 40px HB;padding:8px 24px;transform:scale(${bo(P(t,0,.35))})">PASO 1</div>
+   ${L('Pega|tu',t,.15,'mid')}
+   ${L('enlace',t,.3,'big')}
+   <div class="card" style="width:940px;margin-top:70px;padding:36px;background:linear-gradient(135deg,#0a0a0a,#2a0606);transform:translateY(${(1-eo(P(t,.4,.9)))*300}px)">
+     <div style="background:#fff;border-radius:22px;padding:26px 26px;display:flex;align-items:center;gap:18px;color:#111;border:4px solid ${t>.8&&t<2.4?'#e10600':'transparent'}">${YT}<span class="mono" style="font-size:34px">${typed('youtu.be/laura-receta',t,.8,16)}</span>${caret(t,40,t>.8&&t<2.4)}</div>
+     <div style="margin-top:22px;background:linear-gradient(135deg,#ff3b30,#e10600);color:#fff;border-radius:22px;padding:26px;text-align:center;font:800 46px HB;transform:scale(${pres?.94:1});box-shadow:0 14px 34px rgba(225,6,0,.5)">${t>2.75?'⏳ Analizando…':'⚡ Analizar video'}</div>
+   </div>
+  </div>${cursor(lerp(1000,560,eio(P(t,1.9,2.5))),lerp(1850,1330,eio(P(t,1.9,2.5))),'Laura',pres?.85:1)}`}},
+// 4 la IA miró y escuchó su video completo (escáner)
+{d:3.8,f:t=>{const sy=((t*.7)%1)*130-30;const steps=['👀 Mirando el video','🎧 Escuchando cada palabra','🧠 Entendiendo el tema'];
+ return `<div class="sc" style="padding-top:300px">
+   ${L('La|<span class="red">inteligencia</span>',t,0,'mid')}
+   ${L('artificial',t,.15,'mid')}
+   <span class="l big" style="font-size:150px"><span class="w box" style="transform:scale(${bo(P(t,.4,.8))})">MIRÓ</span></span>
+   <div style="position:relative;margin-top:50px;transform:translateY(${(1-eo(P(t,.5,1)))*400}px)">
+     ${thumb(820,460)}
+     <div style="position:absolute;left:0;right:0;top:${sy}%;height:34%;background:linear-gradient(180deg,transparent,rgba(255,40,30,.65),transparent)"></div>
+     <div style="position:absolute;left:0;right:0;bottom:26px;display:flex;justify-content:center;gap:10px;align-items:flex-end;height:90px">${Array.from({length:18},(_,i)=>`<div style="width:14px;border-radius:7px;background:#fff;height:${20+60*Math.abs(Math.sin(t*7+i*.9))}px;opacity:.9"></div>`).join('')}</div>
+   </div>
+   <div style="margin-top:40px;display:flex;flex-direction:column;gap:14px">${steps.map((s,i)=>{const k=P(t,1.2+i*.6,1.5+i*.6);return `<div style="font:700 38px M;color:${k>=1?'#fff':'#666'};opacity:${.3+.7*k};transform:translateX(${(1-eo(k))*-60}px)">${k>=1?'<span style="color:#16a34a">✓</span>':'○'} ${s}</div>`}).join('')}</div>
+  </div>`}},
+// 5 cinco títulos virales con puntaje
+{d:4.0,f:t=>{const T=[['9','Mi receta secreta en 5 minutos (¡nadie lo cree!)'],['9','La torta que se hace sin horno'],['8','Postre fácil para vender desde casa'],['8','3 errores que arruinan tu masa'],['7','Así cocino cuando no tengo tiempo']];
+ return `<div class="sc" style="padding-top:280px">
+   ${L('<span class="box">5</span>|títulos',t,0,'big" style="font-size:150px')}
+   ${L('<span class="ser" style="font-size:120px">virales</span>|con|puntaje',t,.2,'mid')}
+   <div style="width:960px;margin-top:50px;display:flex;flex-direction:column;gap:16px">${T.map(([p,s],i)=>{const k=P(t,.7+i*.28,1.1+i*.28);return `<div class="card" style="display:flex;align-items:center;gap:22px;padding:20px 24px;border-radius:26px;opacity:${k};transform:translateX(${(1-eo(k))*500}px)"><div style="flex:0 0 84px;height:84px;border-radius:50%;background:${p=='9'?'#16a34a':(p=='8'?'#e10600':'#f59e0b')};color:#fff;font:900 46px H;display:flex;align-items:center;justify-content:center;transform:scale(${bo(P(t,1+i*.28,1.35+i*.28))})">${p}</div><div style="font:800 36px HB;line-height:1.15;flex:1">${s}</div><div style="font:800 26px HB;color:#e10600;background:#2a0b0b;padding:10px 14px;border-radius:12px">Copiar</div></div>`}).join('')}</div>
+  </div>`}},
+// 6 descripción con capítulos y hashtags
+{d:4.0,f:t=>{const caps=[['0:00','Lo que necesitas'],['0:42','La mezcla perfecta'],['2:15','El truco final']],hs=['#recetafacil','#postres','#cocinaencasa','#tortas','#emprende'];
+ return `<div class="sc" style="padding-top:300px">
+   ${L('Una|descripción',t,0,'mid')}
+   ${L('<span class="ser" style="font-size:120px">lista para pegar</span>',t,.2,'')}
+   <div class="card" style="width:940px;margin-top:50px;padding:36px;transform:translateY(${(1-eo(P(t,.4,.9)))*400}px)">
+     <div style="font:500 32px M;color:#ccc;line-height:1.45">${typed('Aprende mi receta secreta para hacer una torta deliciosa en solo 5 minutos, sin horno y con ingredientes que ya tienes en casa.',t,.7,60)}</div>
+     <div style="margin-top:26px;font:800 32px HB;color:#fff">⏱️ Capítulos</div>
+     ${caps.map(([a,b],i)=>`<div style="font:600 32px M;margin-top:10px;opacity:${P(t,1.6+i*.25,1.9+i*.25)}"><b style="color:#ff2a1f">${a}</b> ${b}</div>`).join('')}
+     <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px">${hs.map((h,i)=>`<span style="background:#2a0b0b;color:#ff5a50;font:700 30px M;padding:10px 18px;border-radius:999px;transform:scale(${bo(P(t,2.5+i*.15,2.8+i*.15))})">${h}</span>`).join('')}</div>
+   </div>
+  </div>`}},
+// 7 textos para WhatsApp, Instagram y TikTok
+{d:4.0,f:t=>{const tabs=[['WhatsApp','#25D366','¡Nueva receta! 🎂 Te enseño a hacer una torta en 5 minutos, sin horno. Míralo aquí 👇'],['Instagram','#e1306c','Esta torta se hace SIN horno 🤯 ¿La intentas? Guarda este reel 📌'],['TikTok','#111','POV: haces una torta en 5 minutos y todos te piden la receta 😳🎂']];
+ const k=Math.min(2,Math.floor(P(t,1.2,3.6)*3)),cur=tabs[k];
+ return `<div class="sc" style="padding-top:320px">
+   ${L('Y|hasta|los',t,0,'sm')}
+   ${L('textos|para|tus',t,.15,'mid')}
+   <span class="l big" style="font-size:150px"><span class="w box" style="transform:scale(${bo(P(t,.4,.8))})">REDES</span></span>
+   <div class="card" style="width:940px;margin-top:50px;padding:30px;transform:translateY(${(1-eo(P(t,.6,1.1)))*400}px)">
+     <div style="display:flex;gap:12px">${tabs.map((x,i)=>`<div style="flex:1;text-align:center;padding:18px 8px;border-radius:999px;font:800 30px HB;background:${i==k?x[1]:'#1f1f1f'};color:#fff;border:${i==k&&x[1]=='#111'?'3px solid #fff':'3px solid transparent'};transform:scale(${i==k?1.04:1})">${x[0]}</div>`).join('')}</div>
+     <div style="margin-top:26px;border-radius:22px;padding:28px;background:#0f0f0f;border:2px solid #262626;font:600 38px M;line-height:1.4;min-height:200px">${cur[2]}</div>
+   </div>
+  </div>`}},
+// 8 Copiar todo -> YouTube en un minuto
+{d:3.8,f:t=>{const ok=t>1.0,ang=eio(P(t,1.6,3.4))*360;
+ return `<div class="sc">
+   ${L('Tocó',t,0,'mid')}
+   <div style="margin:30px 0 40px;background:${ok?'#16a34a':'#e10600'};color:#fff;border-radius:24px;padding:30px 60px;font:800 60px HB;transform:scale(${t>.8&&t<1?.92:bo(P(t,.1,.5))})">${ok?'✓ ¡Copiado!':'📋 Copiar todo'}</div>
+   ${L('lo|pegó|en|YouTube|y|en',t,1.1,'sm')}
+   <div style="position:relative;width:440px;height:440px;margin-top:40px;border-radius:50%;background:#151515;border:10px solid #262626;transform:scale(${bo(P(t,1.3,1.7))})">
+     ${Array.from({length:12},(_,i)=>`<div style="position:absolute;left:50%;top:50%;width:8px;height:30px;margin:-195px 0 0 -4px;background:#444;border-radius:4px;transform-origin:4px 195px;transform:rotate(${i*30}deg)"></div>`).join('')}
+     <div style="position:absolute;left:50%;top:50%;width:14px;height:170px;margin:-170px 0 0 -7px;background:#e10600;border-radius:7px;transform-origin:7px 170px;transform:rotate(${ang}deg)"></div>
+     <div style="position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:#fff"></div>
+   </div>
+   <span class="l big" style="margin-top:30px;font-size:130px"><span class="w box" style="transform:scale(${bo(P(t,3.0,3.4))})">1 MINUTO</span></span>
+  </div>${cursor(lerp(1000,640,eio(P(t,.3,.8))),lerp(1700,560,eio(P(t,.3,.8))),'Laura',t>.8&&t<1?.85:1)}`}},
+// 9 su video llegó a muchas más personas
+{d:3.6,f:t=>{const n=Math.round(12+834*eo(P(t,.9,2.6)));
+ return `<div class="sc">
+   ${L('Y|por|fin',t,0,'sm')}
+   ${L('su|video|llegó|a',t,.15,'mid')}
+   <span class="l big" style="font-size:112px;white-space:nowrap"><span class="w box" style="transform:scale(${bo(P(t,.4,.8))})">MÁS PERSONAS</span></span>
+   <div class="card" style="width:900px;margin-top:60px;padding:34px;transform:translateY(${(1-eo(P(t,.5,1)))*400}px)">
+     <div style="display:flex;align-items:center;gap:18px">${YT}<div style="font:800 34px HB;flex:1">Mi receta secreta en 5 minutos</div></div>
+     <div style="display:flex;align-items:baseline;gap:16px;margin-top:20px"><div style="font:900 120px H;color:#fff">${n.toLocaleString('es')}</div><div style="font:700 36px M;color:#16a34a">vistas ▲</div></div>
+     <div style="display:flex;align-items:flex-end;gap:12px;height:240px;margin-top:20px;border-bottom:2px solid #333">${[6,8,5,9,7,30,48,64,80,100].map((h,i)=>`<div style="flex:1;height:${h*eo(P(t,.9+i*.12,1.4+i*.12))}%;background:${i>=5?'#e10600':'#444'};border-radius:10px 10px 0 0"></div>`).join('')}</div>
+     <div style="display:flex;justify-content:space-between;font:600 24px M;color:#777;margin-top:10px"><span>Antes</span><span style="color:#ff5a50">Con IA</span></div>
+   </div>
+  </div>`}},
+// 10 membresía: 5 análisis al día y caché gratis
+{d:4.2,f:t=>`<div class="sc">
+   ${L('Con|tu|<span class="ser" style="font-size:120px">membresía</span>',t,0,'mid')}
+   <div style="display:flex;gap:30px;margin-top:80px">${[['⚡','5','análisis al día','#e10600',.8],['♻️','GRATIS','videos ya analizados','#1f1f1f',2.2]].map(([ic,n,s,bg,d])=>`<div class="card" style="width:430px;padding:44px 20px;text-align:center;background:${bg};border-color:${bg};transform:scale(${bo(P(t,d,d+.4))})"><div style="font-size:80px">${ic}</div><div style="font:900 ${n.length>2?96:170}px H;line-height:1.1;margin-top:10px">${n}</div><div style="font:600 36px M;color:${bg=='#e10600'?'#fee2e2':'#aaa'};margin-top:8px">${s}</div></div>`).join('')}</div>
+   <div style="margin-top:60px;font:600 34px M;color:#999;opacity:${P(t,3,3.4)}">Títulos · descripción · hashtags · ganchos</div>
+  </div>`},
+// 11 tu video merece que lo encuentren (light)
+{d:2.8,light:true,f:t=>`<div class="sc" style="padding-top:600px">
+   ${L('Tu|video|merece',t,0,'mid light')}
+   ${L('que|lo',t,.2,'mid light')}
+   <span class="l big" style="font-size:126px;white-space:nowrap"><span class="w box" style="transform:scale(${bo(P(t,.45,.85))})">ENCUENTREN</span></span>
+  </div>`},
+// 12 entra a Videos Random y analiza tu video hoy (light)
+{d:3.6,light:true,f:t=>`<div class="sc" style="padding-top:420px">
+   ${L('Entra|a',t,0,'mid light')}
+   ${L('VIDEOS|RANDOM',t,.15,'big light" style="font-size:118px;letter-spacing:-4px;white-space:nowrap')}
+   <span class="l"><span class="w ser" style="font-size:130px;color:#e10600;transform:translateY(${(1-eo(P(t,.45,.85)))*115}%)">en sumiago.com</span></span>
+   ${L('y|analiza|tu|video',t,1.0,'mid light')}
+   <div style="margin-top:50px;display:flex;align-items:center;gap:28px;transform:scale(${bo(P(t,1.6,2.0))})"><div style="width:120px;height:120px;border-radius:30px;border:8px solid #111;display:flex;align-items:center;justify-content:center;font:900 90px H;color:#e10600">${t>2.2?'✓':''}</div><div style="font:900 190px H;letter-spacing:-6px;color:#111">HOY</div></div>
+  </div>`},
+// 13 logo (sin voz)
+{d:3.2,light:true,end:true,f:t=>`<div class="sc" style="padding-top:0;justify-content:center">
+   <img src="logo-sumiago.png" style="width:900px;transform:scale(${bo(P(t,.1,.6))})">
+   ${L('Analiza|tu|<span class="ser" style="font-size:88px;color:#e10600">video</span>',t,.6,'light" style="font-family:HB;font-size:84px;letter-spacing:-2px')}
+   <div style="margin-top:50px;background:#e10600;color:#fff;border-radius:999px;padding:26px 64px;font:800 50px HB;transform:scale(${bo(P(t,.9,1.3))})">LINK EN MI PERFIL</div>
+  </div>`},
+];
+if(window.DUR)scenes.forEach((s,i)=>{if(DUR[i])s.d=DUR[i];if(window.K&&K[i])s.k=K[i]});
+let acc=0;for(const s of scenes){s.s=acc;acc+=s.d}
+window.TOTAL=acc;
+const bg=document.getElementById('bg'),st=document.getElementById('stage');
+window.render=function(T){
+  let i=scenes.findIndex(s=>T<s.s+s.d);if(i<0)i=scenes.length-1;
+  const s=scenes[i],t=T-s.s;
+  // light/dark background with crossfade at scene boundary
+  const L1=!!s.light;
+  const glowY=1250+Math.sin(T*.6)*120, glowX=540+Math.cos(T*.4)*160;
+  bg.style.background=L1?`radial-gradient(900px 900px at ${glowX}px ${glowY}px, rgba(225,6,0,.10), transparent 70%), #f1f1f1`
+     :`radial-gradient(1000px 1000px at ${glowX}px ${glowY}px, rgba(225,6,0,.33), transparent 70%), #0a0a0a`;
+  const exit=s.end?0:P(t,s.d-.2,s.d), ent=1-P(t,0,.12);
+  const push=1+0.035*(t/s.d);
+  st.innerHTML=`<div style="position:absolute;inset:0;transform:scale(${push}) translateY(${-exit*140+ent*60}px);filter:blur(${exit*22+ent*14}px);opacity:${1-exit*0.9}">${s.f(t*(s.k||1))}</div>`;
+};
+render(0);
+</script></body></html>
