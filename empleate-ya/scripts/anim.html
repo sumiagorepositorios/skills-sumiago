@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:H;src:local('Inter Display Black'),local('Inter Black'),url(fonts/InterDisplay-Black.otf)}
+@font-face{font-family:HB;src:local('Inter Display ExtraBold'),local('Inter ExtraBold'),url(fonts/InterDisplay-ExtraBold.otf)}
+@font-face{font-family:M;src:local('Inter Medium'),url(fonts/Inter-Medium.otf)}
+@font-face{font-family:S;src:local('Crimson Text SemiBold Italic'),local('Crimson Text Italic'),url(fonts/CrimsonText-SemiBoldItalic.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:M;color:#fff}
+.pn{position:absolute;left:0;width:1080px;height:960px;overflow:hidden}
+#top{top:0}#bot{top:960px}
+canvas.nz{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen}
+.chip{position:absolute;background:rgba(0,0,0,.55);border-radius:999px;padding:10px 24px;font:700 30px M;display:flex;align-items:center;gap:12px}
+.dot{width:16px;height:16px;border-radius:50%;background:#22c55e}
+#ui{position:absolute;inset:0;pointer-events:none}
+.cap{position:absolute;left:50%;top:960px;transform:translate(-50%,-50%);text-align:center;white-space:nowrap}
+.cap b{display:inline-block;font:900 74px H;letter-spacing:-2px;padding:10px 30px;border-radius:20px;background:#fff;color:#111;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.cap i{display:block;font:800 26px HB;font-style:normal;letter-spacing:3px;margin-bottom:10px}
+.box{background:#e10600;color:#fff;padding:0 22px;border-radius:14px}
+.card{background:#fff;color:#111;border-radius:24px;box-shadow:0 14px 34px rgba(0,0,0,.25)}
+</style></head>
+<body>
+<div class="pn" id="top"><div id="topc"></div><canvas class="nz" id="nz1" width="270" height="240"></canvas><div id="topo"></div></div>
+<div class="pn" id="bot"><div id="botc"></div><canvas class="nz" id="nz2" width="270" height="240"></canvas><div id="boto"></div></div>
+<div id="ui"></div>
+<script src="tl.js"></script>
+<script>
+const FPS=30;
+const C=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const P=(t,a,b)=>C((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const bo=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const lerp=(a,b,k)=>a+(b-a)*k;
+function rnd(s){let x=Math.sin(s*127.1)*43758.5453;return x-Math.floor(x)}
+const TLD=window.TL, EV=TLD.ev;
+const boca=(who,T)=>{const a=TLD.boca[who];const f=T*FPS;const i=Math.floor(f);return a?C(lerp(a[i]||0,a[i+1]||0,f-i)):0};
+function blink(T,seed){const p=3.1+seed;const ph=(T+seed*1.7)%p;return ph<.14?Math.sin(ph/.14*Math.PI):0}
+function lastIdx(T){let k=0;for(const e of EV)if(T>=e.s-.2)k=e.i;return k}
+const At=(i,f)=>EV[i].s+EV[i].d*f;   // momento dentro de una frase
+
+// ---------- personaje ----------
+// m: -1 triste … 1 feliz · ang: rabia 0-1 · lid: párpado caído 0-1 · laugh: ojos cerrados de risa
+function person(o){
+  const T=o.T,m=o.mood,op=o.mouth,ang=o.ang||0,lid=o.lid||0,lau=o.laugh||0,sk=o.skin,hc=o.hair;
+  const bob=Math.sin(T*9)*op*5+Math.sin(T*1.3+o.seed)*3;
+  let s=`<g transform="translate(${o.x||0},${(o.y||0)+bob}) rotate(${o.tilt||0},540,600)">`;
+  if(o.curly){ // pelo rizado de atrás
+    for(let i=0;i<26;i++){const a=i/26*Math.PI*2,r=205+18*Math.sin(i*2.3);const wx=Math.sin(T*3+i)*o.wind*8;s+=`<circle cx="${540+Math.cos(a)*r*1.05+wx}" cy="${400+Math.sin(a)*r*1.12}" r="${70+10*rnd(i)}" fill="${hc}"/>`;}
+    s+=`<rect x="360" y="380" width="360" height="330" fill="${hc}"/>`;
+  }
+  s+=`<path d="M170 960 C190 770 340 700 540 700 C740 700 890 770 910 960 Z" fill="${o.shirt}"/>`;
+  if(o.collar) s+=`<path d="M470 702 L540 790 L610 702" fill="none" stroke="${o.collar}" stroke-width="16" stroke-linejoin="round"/>`;
+  s+=`<rect x="488" y="560" width="104" height="150" rx="40" fill="${o.skin2}"/>`;
+  s+=`<ellipse cx="392" cy="440" rx="26" ry="40" fill="${o.skin2}"/><ellipse cx="688" cy="440" rx="26" ry="40" fill="${o.skin2}"/>`;
+  if(o.earring) s+=`<circle cx="392" cy="492" r="12" fill="none" stroke="#f2c14e" stroke-width="5"/><circle cx="688" cy="492" r="12" fill="none" stroke="#f2c14e" stroke-width="5"/>`;
+  s+=`<ellipse cx="540" cy="420" rx="150" ry="182" fill="${sk}"/>`;
+  if(o.blush) s+=`<ellipse cx="450" cy="490" rx="34" ry="18" fill="${ang>.4?'#ff4d4d':'#ff7a8a'}" opacity="${.22+.25*Math.max(Math.max(0,m),ang)}"/><ellipse cx="630" cy="490" rx="34" ry="18" fill="${ang>.4?'#ff4d4d':'#ff7a8a'}" opacity="${.22+.25*Math.max(Math.max(0,m),ang)}"/>`;
+  // ojos
+  const eyeY=425+(o.down||0)*16, bl=o.blink;
+  for(const ex of [482,598]){
+    if(lau>.5){s+=`<path d="M${ex-28} ${eyeY+6} Q${ex} ${eyeY-22} ${ex+28} ${eyeY+6}" fill="none" stroke="#2b1a12" stroke-width="9" stroke-linecap="round"/>`;continue;}
+    const open=(1-bl)*(1-lid*.55)*(1-ang*.25);
+    const ry=Math.max(1.5,21*open);
+    s+=`<ellipse cx="${ex}" cy="${eyeY}" rx="30" ry="${ry}" fill="#fff"/>`;
+    if(ry>4) s+=`<circle cx="${ex+(o.look||0)*9}" cy="${eyeY+2+(o.down||0)*6+lid*5}" r="${Math.min(15,ry)}" fill="#2b1a12"/><circle cx="${ex+(o.look||0)*9+5}" cy="${eyeY-3}" r="4" fill="#fff"/>`;
+    if(lid>0) s+=`<path d="M${ex-34} ${eyeY-22} L${ex+34} ${eyeY-22} L${ex+34} ${eyeY-22+lid*20} Q${ex} ${eyeY-22+lid*26} ${ex-34} ${eyeY-22+lid*20}Z" fill="${sk}"/>`;
+    if(o.lashes) s+=`<path d="M${ex-32} ${eyeY-ry*.6} Q${ex} ${eyeY-ry-10} ${ex+32} ${eyeY-ry*.6}" fill="none" stroke="#2b1a12" stroke-width="6" stroke-linecap="round"/>`;
+    if(lid>.4) s+=`<path d="M${ex-26} ${eyeY+26} Q${ex} ${eyeY+36} ${ex+26} ${eyeY+26}" fill="none" stroke="${o.skin2}" stroke-width="5" opacity="${lid}"/>`; // ojeras
+  }
+  // cejas: tristeza sube el interior, rabia lo baja
+  const inner=(m<0?372+m*10:370-m*5)+ang*26-(o.surprise||0)*14, outer=376-Math.max(0,m)*3-ang*8-(o.surprise||0)*10;
+  s+=`<path d="M446 ${outer} L512 ${inner}" stroke="${o.brow}" stroke-width="13" stroke-linecap="round"/><path d="M634 ${outer} L568 ${inner}" stroke="${o.brow}" stroke-width="13" stroke-linecap="round"/>`;
+  if(o.skeptic) s+=`<path d="M634 ${outer-16} L568 ${inner-6}" stroke="${o.brow}" stroke-width="13" stroke-linecap="round"/>`;
+  if(ang>.5) s+=`<path d="M528 ${inner-24} L532 ${inner-8} M552 ${inner-24} L548 ${inner-8}" stroke="${o.skin2}" stroke-width="5" stroke-linecap="round"/>`;
+  s+=`<path d="M540 445 Q528 488 540 492 Q552 494 560 486" fill="none" stroke="${o.skin2}" stroke-width="7" stroke-linecap="round"/>`;
+  // boca
+  const my=535;
+  if(op>.08||lau>.5){
+    const o2=Math.max(op,lau*.6),h=8+o2*30,w=34+o2*6+lau*14+Math.max(0,m)*6;
+    if(lau>.5||m>.5) s+=`<path d="M${540-w} ${my} Q540 ${my+h*2.1} ${540+w} ${my} Z" fill="#4a1414"/><path d="M${540-w*.8} ${my+2} Q540 ${my+10} ${540+w*.8} ${my+2}" stroke="#fff" stroke-width="9" fill="none"/><ellipse cx="540" cy="${my+h*1.15}" rx="${w*.45}" ry="${h*.3}" fill="#d9666e"/>`;
+    else if(ang>.5) s+=`<rect x="${540-w}" y="${my-h*.35}" width="${w*2}" height="${h*1.1+6}" rx="${12}" fill="#4a1414"/><rect x="${540-w+4}" y="${my-h*.35+3}" width="${w*2-8}" height="9" fill="#fff"/><rect x="${540-w+4}" y="${my+h*.75-6}" width="${w*2-8}" height="8" fill="#fff"/>`;
+    else s+=`<ellipse cx="540" cy="${my+h/3}" rx="${w}" ry="${h}" fill="#4a1414"/><ellipse cx="540" cy="${my+h*.9}" rx="${w*.6}" ry="${h*.35}" fill="#d9666e"/><rect x="${540-w*.7}" y="${my+h/3-h}" width="${w*1.4}" height="${Math.min(10,h*.4)}" rx="4" fill="#fff" opacity=".9"/>`;
+  } else if(ang>.5){
+    s+=`<path d="M498 ${my+6} Q540 ${my-8} 582 ${my+6}" fill="none" stroke="#8a3a3a" stroke-width="10" stroke-linecap="round"/>`;
+  } else s+=`<path d="M500 ${my} Q540 ${my+m*24} 580 ${my}" fill="none" stroke="#8a3a3a" stroke-width="9" stroke-linecap="round"/>`;
+  if(o.tear>0){for(const [ex,k] of [[470,0],[612,.5]]){const ph=((T*.55+k)%1);s+=`<path d="M${ex} ${450+ph*120} q-10 18 0 26 q10 -8 0 -26z" fill="#9fd3ff" opacity="${o.tear*(1-ph)}"/>`;}}
+  if(o.sweat) s+=`<path d="M690 330 q-12 22 0 32 q12 -10 0 -32z" fill="#9fd3ff" opacity=".9"/>`;
+  // pelo delante
+  if(o.curly){for(let i=0;i<9;i++){const x=410+i*32,y=255+Math.abs(i-4)*10;s+=`<circle cx="${x+Math.sin(T*3+i)*o.wind*5}" cy="${y}" r="${44+6*rnd(i+3)}" fill="${hc}"/>`;}}
+  else s+=`<path d="M388 410 C370 250 450 205 545 210 C650 205 712 260 694 410 C680 330 650 300 600 296 C560 330 470 320 440 300 C410 320 395 360 388 410 Z" fill="${hc}"/>`;
+  if(o.shades) s+=`<g transform="translate(0,${-40})"><rect x="440" y="232" width="86" height="46" rx="18" fill="#111"/><rect x="554" y="232" width="86" height="46" rx="18" fill="#111"/><rect x="520" y="244" width="40" height="8" fill="#111"/></g>`;
+  s+=`</g>`;
+  return s;
+}
+const DANI={skin:'#b97a52',skin2:'#985f3c',hair:'#1c120d',brow:'#1c120d',curly:true,blush:true,lashes:true,earring:true,shirt:'#3a6fd1',collar:'#2b56a8',seed:1};
+const LEO={skin:'#e2b08b',skin2:'#c48e68',hair:'#3a2416',brow:'#3a2416',shirt:'#f2b632',seed:2.3,shades:true};
+
+// ---------- escenarios ----------
+function street(T,spd){ // calle que pasa a los lados mientras ella camina
+  const x=-T*140*spd; let s=`<rect width="1080" height="960" fill="#9fc6e8"/><rect width="1080" height="960" fill="url(#sky)"/>`;
+  s+=`<circle cx="880" cy="140" r="60" fill="#fff6c8" opacity=".9"/>`;
+  for(let i=0;i<8;i++){const w=230,bx=((i*w+x*.35)%(w*8)+w*8)%(w*8)-w,h=280+rnd(i+40)*220;s+=`<rect x="${bx}" y="${640-h}" width="${w-16}" height="${h}" fill="#8aa3bd"/>`;}
+  for(let i=0;i<6;i++){const w=330,bx=((i*w+x)%(w*6)+w*6)%(w*6)-w,h=420+rnd(i+7)*200,col=['#e8c39e','#d98b6a','#c9d2db','#e6b8b8','#b7c99a','#f0d9a8'][((i%6)+6)%6];
+    s+=`<rect x="${bx}" y="${760-h}" width="${w-20}" height="${h}" fill="${col}"/>`;
+    for(let r=0;r<3;r++)for(let c=0;c<3;c++)s+=`<rect x="${bx+30+c*92}" y="${760-h+40+r*110}" width="56" height="70" rx="6" fill="#5d7a99" opacity=".75"/>`;
+    const sign=['NO HAY VACANTES','CERRADO','SE ALQUILA','PANADERÍA','FARMACIA','NO HAY VACANTES'][((i%6)+6)%6];
+    s+=`<rect x="${bx+20}" y="650" width="${w-60}" height="58" rx="8" fill="${sign=='NO HAY VACANTES'?'#e10600':'#333'}"/><text x="${bx+20+(w-60)/2}" y="690" font-family="HB" font-size="30" fill="#fff" text-anchor="middle">${sign}</text>`;}
+  s+=`<rect y="760" width="1080" height="200" fill="#7d7f86"/><rect y="760" width="1080" height="20" fill="#c9c9c9"/>`;
+  for(let i=0;i<8;i++){const bx=((i*180+x*1.4)%1440+1440)%1440-180;s+=`<rect x="${bx}" y="860" width="100" height="12" fill="#e6e6e6"/>`;}
+  return s;}
+function balcony(T){ // él, tranquilo en su balcón al atardecer
+  let s=`<rect width="1080" height="960" fill="#ffcf8a"/><rect width="1080" height="960" fill="url(#sunset)"/><circle cx="850" cy="300" r="110" fill="#fff1c1" opacity=".85"/>`;
+  s+=`<path d="M0 600 Q270 520 540 590 T1080 560 L1080 960 L0 960Z" fill="#f2a46a" opacity=".6"/>`;
+  s+=`<path d="M40 200 C70 120 140 110 170 180 C200 110 260 130 250 210" fill="#4f8f4c"/><rect x="60" y="200" width="180" height="90" rx="14" fill="#c4683f"/>`;
+  for(let i=0;i<12;i++)s+=`<rect x="${i*95}" y="760" width="20" height="200" fill="#6b4a33"/>`;
+  s+=`<rect y="750" width="1080" height="26" fill="#7d573c"/>`;
+  s+=`<path d="M0 120 Q540 ${170+Math.sin(T*1.2)*8} 1080 120" stroke="#fff" stroke-width="4" fill="none" opacity=".6"/>`;
+  for(let i=0;i<9;i++){const x=60+i*120;s+=`<circle cx="${x}" cy="${142+Math.sin(T*1.2)*4+Math.sin(i/8*Math.PI)*40}" r="10" fill="${['#ffe27a','#ff9b7a','#9be3ff'][i%3]}"/>`;}
+  return s;}
+const DEFS=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6aa7dc"/><stop offset="1" stop-color="#cfe3f2" stop-opacity=".3"/></linearGradient>
+<linearGradient id="sunset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8f6b" stop-opacity=".6"/><stop offset="1" stop-color="#ffd59a" stop-opacity="0"/></linearGradient></defs>`;
+const svg=inner=>`<svg width="1080" height="960" viewBox="0 0 1080 960" style="position:absolute;inset:0">${DEFS}${inner}</svg>`;
+function noise(id,T,amt){const c=document.getElementById(id),x=c.getContext('2d');const im=x.createImageData(270,240);let s=Math.floor(T*FPS)*7.13+(id=='nz1'?1:2);
+  for(let i=0;i<im.data.length;i+=4){s=(s*9301+49297)%233280;const v=s/233280*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}
+  x.putImageData(im,0,0);c.style.opacity=amt}
+function cv(x,y,w,rot,extra=''){return `<g transform="translate(${x},${y}) rotate(${rot})"><rect x="${-w/2}" y="${-w*.65}" width="${w}" height="${w*1.3}" rx="6" fill="#fff" stroke="#ccc" stroke-width="2"/><rect x="${-w/2+w*.1}" y="${-w*.55}" width="${w*.28}" height="${w*.3}" fill="#c9d2db"/><text x="${w*.05}" y="${-w*.38}" font-family="HB" font-size="${w*.1}" fill="#111">HOJA DE</text><text x="${w*.05}" y="${-w*.27}" font-family="HB" font-size="${w*.1}" fill="#111">VIDA</text>${[0,1,2,3,4].map(i=>`<rect x="${-w/2+w*.1}" y="${-w*.12+i*w*.14}" width="${w*.8*(i%2?.7:1)}" height="${w*.05}" fill="#ddd"/>`).join('')}${extra}</g>`}
+
+// ---------- estado por frase ----------
+// ella: [ánimo, rabia, párpado, risa]
+const HER=[[-.3,1,0,0],[-.3,.9,0,0],[-.6,.6,.3,0],[-.9,.2,.6,0],[-1,.1,.7,0],[-.4,.6,.2,0],[-.2,.5,0,0],[-.2,.3,0,0],[-.2,.35,0,0],[0,.1,0,0],[.1,0,0,0],[.3,0,0,0],[-.3,.2,0,0],[.4,0,0,0],[-.3,0,.3,0],[.2,0,0,0],[1,0,0,1],[1,0,0,0]];
+window.TOTAL=TLD.total;
+window.render=function(T){render0(T);if(window.CLEAN){document.getElementById('ui').innerHTML='';document.getElementById('topo').innerHTML='';document.getElementById('boto').innerHTML='';}};
+function render0(T){
+  const top=document.getElementById('topc'),bot=document.getElementById('botc'),to=document.getElementById('topo'),bo_=document.getElementById('boto'),ui=document.getElementById('ui');
+  ui.innerHTML='';to.innerHTML='';bo_.innerHTML='';
+  const k=lastIdx(T),app=TLD.app,pub=TLD.pub,ci=TLD.cierre;
+  // ---- cierre ----
+  if(T>=ci){const t=T-ci;top.innerHTML='';bot.innerHTML='';noise('nz1',T,0);noise('nz2',T,0);
+    ui.innerHTML=`<div style="position:absolute;inset:0;background:#f1f1f1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#111;opacity:${P(t,0,.3)}">
+      <img src="logo-sumiago.png" style="width:800px;transform:scale(${bo(P(t,.1,.6))})">
+      <div style="font:800 62px HB;margin-top:40px;opacity:${P(t,.5,.8)}">¿Buscas empleo?</div>
+      <div style="font:900 110px H;letter-spacing:-4px;opacity:${P(t,.7,1)}">Que te <span class="box">busquen</span></div>
+      <div style="margin-top:60px;background:#111;color:#fff;border-radius:999px;padding:26px 60px;font:800 52px HB;transform:scale(${bo(P(t,1.2,1.6))})">Comenta SUMIAGO</div>
+      <div style="margin-top:26px;font:700 36px M;color:#666;opacity:${P(t,1.6,2)}">Empléate Ya · sumiago.com</div></div>`;return;}
+  // ---- inscripción y perfil publicado (pantalla del celular) ----
+  if(T>=app){const t=T-app;top.innerHTML='';bot.innerHTML='';noise('nz1',T,0);noise('nz2',T,0);
+    const fields=[['Nombre','Daniela R.'],['Profesión','Asistente administrativa'],['Ciudad','Tu ciudad'],['Experiencia','3 años'],['Foto','✓ subida'],['Hoja de vida','✓ hoja-de-vida.pdf']];
+    const done=t>=pub-app;
+    ui.innerHTML=`<div style="position:absolute;inset:0;background:radial-gradient(900px 900px at 50% 45%,#3a0a0c,#0a0a0a)">
+      <div style="position:absolute;left:170px;top:${lerp(1900,170,eo(P(t,0,.5)))}px;width:740px;height:1500px;border-radius:70px;background:#111;border:14px solid #2a2a2a;overflow:hidden">
+        <div style="background:#e10600;padding:44px 40px 30px;font:900 52px H;letter-spacing:-1px">Contrátame <span style="color:#111">Sumiago</span><div style="font:600 28px M;margin-top:6px;opacity:.9">Empléate Ya! · Inscripción gratis</div></div>
+        <div style="padding:30px 36px;background:#f6f6f7;height:100%">
+          ${fields.map(([a,b],i)=>{const st=.6+i*.32;return `<div class="card" style="padding:18px 24px;margin-bottom:18px;opacity:${P(t,st-.1,st)}"><div style="font:600 24px M;color:#888">${a}</div><div style="font:800 34px HB;margin-top:4px">${b.slice(0,Math.floor(C((t-st)*30,0,b.length)))}</div></div>`}).join('')}
+          <div style="margin-top:26px;background:${done?'#16a34a':'#e10600'};color:#fff;border-radius:999px;padding:26px;text-align:center;font:800 40px HB;transform:scale(${t>2.7&&t<2.9?.94:1})">${t<2.9?'Enviar inscripción':(done?'¡Perfil publicado! ✓':'Revisando tu perfil…')}</div>
+        </div></div>
+      ${done?`<div class="card" style="position:absolute;left:110px;right:110px;top:${lerp(-300,120,eo(P(t,pub-app,pub-app+.4)))}px;padding:26px 30px;display:flex;gap:22px;align-items:center"><div style="width:84px;height:84px;border-radius:20px;background:#e10600;display:flex;align-items:center;justify-content:center;font-size:48px">💼</div><div><div style="font:800 32px HB">Contrátame Sumiago</div><div style="font:500 30px M;color:#444">Tu perfil ya está visible para las empresas</div></div></div>`:''}
+    </div>`;
+    if(done)ui.innerHTML+=`<div style="position:absolute;left:0;right:0;bottom:120px;text-align:center;font:900 90px H;letter-spacing:-3px;text-shadow:0 8px 30px #000;transform:scale(${bo(P(t,pub-app+.5,pub-app+.9))})">Ahora <span class="box">la buscan</span> a ella</div>`;
+    return;}
+  // ---- videollamada ----
+  // él arriba: relajado en el balcón
+  const lm=(k==5&&T<At(5,.15))||(k==15&&T>At(15,.8))||k==16?1:0;
+  top.innerHTML=svg(balcony(T)+person({...LEO,T,mood:.85,mouth:boca('el',T),blink:blink(T,.4),laugh:lm&&boca('el',T)<.2?1:0,tilt:Math.sin(T*.9)*4,look:.1}) +
+    `<g transform="translate(830,${780+Math.sin(T*.9)*6})"><path d="M0 0 L70 0 L60 150 L10 150Z" fill="#ffd27a" stroke="#fff" stroke-width="6" opacity=".95"/><rect x="0" y="0" width="70" height="40" fill="#ff9b3c"/><line x1="40" y1="0" x2="70" y2="-70" stroke="#e10600" stroke-width="8"/><circle cx="50" cy="20" r="14" fill="#7cc47a"/></g>`);
+  noise('nz1',T,.04);
+  to.innerHTML=`<div class="chip" style="left:30px;top:30px"><span class="dot"></span>Leo</div>`;
+  // ella abajo: caminando con el celular en la mano
+  const spd=1-eio(P(T,EV[14].s,EV[14].s+1.2));
+  const step=Math.abs(Math.sin(T*5.5))*14*spd, rot=Math.sin(T*2.75)*2.2*spd;
+  const [hm,ha,hl,hla]=HER[Math.min(k,17)];
+  const thr=T>=EV[17].s; // tira las hojas
+  const laugh16=k==16&&T<At(16,.45)?1:hla*0;
+  let b=street(T,spd);
+  b+=`<g transform="translate(0,${step}) rotate(${rot},540,960)">`;
+  b+=person({...DANI,T,mood:hm,ang:ha,lid:hl,laugh:laugh16,mouth:boca('ella',T),blink:blink(T,0),tear:k==4?1:(k==3?.4:0),wind:1,sweat:k<=2,down:k==4?.6:0,skeptic:k==6||k==8,look:0,tilt:k==4?-5:0,surprise:k==10?.6:0});
+  if(!thr) b+=`<g transform="translate(200,770) rotate(-8)">${[0,1,2,3,4].map(i=>`<rect x="${i*4}" y="${-i*6}" width="170" height="220" rx="6" fill="#fff" stroke="#ccc" stroke-width="2"/>`).join('')}<text x="30" y="-10" font-family="HB" font-size="22" fill="#111">HOJA DE VIDA</text><rect x="30" y="10" width="120" height="10" fill="#ddd"/><rect x="30" y="34" width="90" height="10" fill="#ddd"/></g>`;
+  b+=`<path d="M780 820 Q900 760 1080 730 L1080 860 Q950 880 840 930Z" fill="${DANI.skin}"/>`; // brazo con el celular
+  b+=`</g>`;
+  bot.innerHTML=svg(b);
+  noise('nz2',T,.05);
+  bo_.innerHTML=`<div class="chip" style="left:30px;bottom:40px">Tú · Dani</div>`;
+  // café sobre la hoja de vida
+  if(k==4&&T>At(4,.6))bo_.innerHTML+=`<svg width="330" height="380" style="position:absolute;right:40px;top:60px;transform:scale(${bo(P(T,At(4,.6),At(4,.6)+.35))}) rotate(8deg)">${cv(165,200,240,0,`<circle cx="30" cy="40" r="70" fill="none" stroke="#8a5a32" stroke-width="12" opacity=".7"/>`)}<text x="230" y="110" font-size="120">☕</text></svg>`;
+  // hojas al viento
+  if(thr){const t=T-EV[17].s;
+    for(let i=0;i<14;i++){const sx=290,sy=1780,vx=(rnd(i)*2-.6)*700,vy=-(700+rnd(i+5)*900);const x=sx+vx*t,y=sy+vy*t+380*t*t;
+      if(y<-200||t>4)continue;ui.innerHTML+=`<svg width="200" height="240" style="position:absolute;left:${x-100}px;top:${y-120}px;overflow:visible">${cv(100,120,120,t*300*(rnd(i+2)-.5)+i*20)}</svg>`;}}
+  // beneficios sobre la cámara de él
+  const chip=(txt,a,css='')=>`<div class="card" style="padding:14px 26px;font:800 36px HB;display:inline-flex;align-items:center;gap:12px;transform:translateX(${(1-eo(P(T,a,a+.35)))*-800}px);${css}">${txt}</div>`;
+  if(k==7||(k==8&&T<At(8,.5))){to.innerHTML+=`<div style="position:absolute;left:30px;bottom:150px;display:flex;flex-direction:column;gap:14px;align-items:flex-start">
+     ${chip('💼 Empléate Ya!',At(7,.05))}${chip('📄 Contrátame Sumiago',At(7,.4))}${chip('GRATIS',At(7,.85),'background:#16a34a;color:#fff')}</div>`;}
+  if(k==9){const L=['Tus datos','Experiencia','Estudios','Foto','Hoja de vida PDF'],fr=[.12,.22,.32,.42,.52];
+    to.innerHTML+=`<div class="card" style="position:absolute;left:30px;bottom:140px;padding:22px 30px;transform:translateX(${(1-eo(P(T,EV[9].s,EV[9].s+.4)))*-700}px)">${L.map((l,i)=>`<div style="font:800 34px HB;display:flex;gap:16px;align-items:center;margin:6px 0"><span style="width:44px;height:44px;border-radius:12px;background:${T>At(9,fr[i])?'#16a34a':'#ddd'};color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;transform:scale(${T>At(9,fr[i])?bo(P(T,At(9,fr[i]),At(9,fr[i])+.25)):1})">✓</span>${l}</div>`).join('')}
+      <div style="margin-top:12px;font:800 30px HB;color:#e10600;opacity:${P(T,At(9,.75),At(9,.85))}">Revisan y publican tu perfil</div></div>`;}
+  if(k==11){to.innerHTML+=`<div class="card" style="position:absolute;left:30px;right:330px;bottom:140px;padding:22px 26px;transform:translateY(${(1-eo(P(T,EV[11].s,EV[11].s+.4)))*500}px)">
+      <div style="font:800 30px HB;margin-bottom:12px">🔎 Empresas buscando talento</div>
+      ${['Profesión','Ciudad','Experiencia'].map((f,i)=>`<span style="display:inline-block;background:${T>At(11,.1+i*.12)?'#e10600':'#eee'};color:${T>At(11,.1+i*.12)?'#fff':'#666'};border-radius:999px;padding:10px 20px;font:700 28px M;margin:4px">${f}</span>`).join('')}</div>
+      <div style="position:absolute;right:40px;bottom:150px;display:flex;gap:20px">${[['💬','#25D366',.62],['✉️','#4f6fc9',.85]].map(([e,c,f])=>`<div style="width:120px;height:120px;border-radius:30px;background:${c};display:flex;align-items:center;justify-content:center;font-size:66px;transform:scale(${bo(P(T,At(11,f),At(11,f)+.3))})">${e}</div>`).join('')}</div>`;}
+  if(k==13){to.innerHTML+=`<div style="position:absolute;left:30px;bottom:150px;display:flex;flex-direction:column;gap:14px;align-items:flex-start">${chip('🔒 Contacto privado',At(13,.15))}${chip('🏢 Solo empresas registradas',At(13,.35))}${chip('✋ Tú decides qué se publica',At(13,.7),'background:#e10600;color:#fff')}</div>`;}
+  if(k==15&&T>At(15,.45))to.innerHTML+=`<div style="position:absolute;right:60px;bottom:160px;font-size:170px;transform:scale(${bo(P(T,At(15,.45),At(15,.45)+.35))}) rotate(-12deg)">🥖</div><svg width="260" height="300" style="position:absolute;right:120px;bottom:120px;transform:scale(${bo(P(T,At(15,.45),At(15,.45)+.35))}) rotate(14deg)">${cv(130,150,170,0)}</svg>`;
+  // gancho
+  if(T<4.4)ui.innerHTML+=`<div style="position:absolute;left:40px;right:40px;top:110px;text-align:center;opacity:${1-P(T,3.9,4.4)}"><span style="background:#e10600;color:#fff;font:900 54px H;padding:10px 26px;border-radius:16px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.5">Gastó lo de la semana en hojas de vida…</span></div>`;
+  ui.innerHTML+=`<div style="position:absolute;right:30px;top:1810px;display:flex;gap:16px"><div style="background:#e10600;border-radius:999px;padding:16px 34px;font:800 34px HB">📞 Colgar</div></div>`;
+  capsUI(T,ui);
+}
+function capsUI(T,ui){
+  const c=TLD.caps.find(c=>T>=c.t&&T<c.e);if(!c)return;
+  const ella=c.who=='ella',k=bo(P(T,c.t,c.t+.18));
+  ui.innerHTML+=`<div class="cap" style="transform:translate(-50%,-50%) scale(${k})"><i style="color:${ella?'#ff8fa3':'#7cc4ff'}">${ella?'DANI':'LEO'}</i><b style="${ella?'':'background:#e10600;color:#fff'}">${c.txt}</b></div>`;
+}
+render(0);
+</script></body></html>
