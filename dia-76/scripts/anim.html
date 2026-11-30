@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:H;src:local('Inter Display Black'),local('Inter Black'),url(fonts/InterDisplay-Black.otf)}
+@font-face{font-family:HB;src:local('Inter Display ExtraBold'),local('Inter ExtraBold'),url(fonts/InterDisplay-ExtraBold.otf)}
+@font-face{font-family:M;src:local('Inter Medium'),url(fonts/Inter-Medium.otf)}
+@font-face{font-family:S;src:local('Crimson Text SemiBold Italic'),url(fonts/CrimsonText-SemiBoldItalic.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0a0a0a}
+#bg{position:absolute;inset:0}
+#stage{position:absolute;inset:0;font-family:M;color:#f4f4f4}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:360px;transform-origin:50% 40%}
+.lft{align-items:flex-start;padding-left:90px}
+.l{display:block;overflow:hidden;line-height:1.02;padding:0 6px 10px}
+.w{display:inline-block;will-change:transform}
+.big{font-family:H;font-size:190px;letter-spacing:-6px;line-height:.92}
+.mid{font-family:HB;font-size:104px;letter-spacing:-3px}
+.sm{font-family:M;font-size:58px;color:#9a9a9a}
+.ser{font-family:S;font-size:150px;color:#ff3b30;letter-spacing:-1px}
+.red{color:#ff2a1f}
+.box{background:#e10600;color:#fff;padding:0 22px;border-radius:14px}
+.strike{position:relative}
+.strike i{position:absolute;left:-10px;top:52%;height:16px;background:#ff2a1f;border-radius:8px}
+.card{background:#151515;border:2px solid #262626;border-radius:34px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.cur{position:absolute;width:70px;height:70px;z-index:50}
+.cur span{position:absolute;left:46px;top:52px;background:#e10600;color:#fff;font:700 26px M;padding:4px 12px;border-radius:8px;white-space:nowrap}
+.caret{display:inline-block;width:10px;background:#ff2a1f;margin-left:6px;vertical-align:-8px}
+.mono{font-family:'DejaVu Sans Mono',monospace}
+.light{color:#111}
+.sm.light{color:#555}
+.x{width:110px;height:110px;border-radius:24px;display:flex;align-items:center;justify-content:center;font:900 70px H}
+</style></head>
+<body><div id="bg"></div><div id="stage"></div>
+<script src="dur.js"></script>
+<script>
+const W=1080,H=1920;
+const C=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const P=(t,a,b)=>C((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const bo=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+
+// mask reveal: words slide up from inside their line
+function L(words,t,t0,cls='',st=.07){
+  let i=0;
+  const html=words.split('|').map(w=>{
+    const k=eo(P(t,t0+i*st,t0+i*st+.38));i++;
+    return `<span class="w" style="transform:translateY(${(1-k)*115}%)">${w}</span>`;
+  }).join(' ');
+  return `<span class="l ${cls}">${html}</span>`;
+}
+function typed(s,t,t0,cps=18){const n=Math.floor(C((t-t0)*cps,0,s.length));return s.slice(0,n)}
+function caret(t,h=60,on=true){return on?`<span class="caret" style="height:${h}px;opacity:${Math.floor(t*2.4)%2?0:1}"></span>`:''}
+function cursor(x,y,label='Tú',sc=1){
+  return `<div class="cur" style="left:${x}px;top:${y}px;transform:scale(${sc})"><svg width="70" height="70" viewBox="0 0 24 24"><path d="M3 2l16 9-7 1.6-3.4 6.4z" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/></svg><span>${label}</span></div>`;
+}
+function strikeW(t,t0,dur=.3){return `<i style="width:calc(${eio(P(t,t0,t0+dur))*100}% + 20px)"></i>`}
+function lerp(a,b,k){return a+(b-a)*k}
+
+const XC=(t,a,ok=false,sz=110)=>`<div class="x" style="width:${sz}px;height:${sz}px;background:${ok?'#16a34a':'#2a0c0e'};color:${ok?'#fff':'#ff2a1f'};border:3px solid ${ok?'#16a34a':'#5a1215'};transform:scale(${bo(P(t,a,a+.3))})">${ok?'✓':'✕'}</div>`;
+const AV=(txt,bg,sz=150,op=1)=>`<div style="width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};color:#fff;font:900 ${sz*.38}px H;display:flex;align-items:center;justify-content:center;opacity:${op}">${txt}</div>`;
+const scenes=[
+// 0 Este hombre fracasó más de 200 veces seguidas
+{d:3.1,f:t=>{const n=Math.round(200*eio(P(t,.5,2.2)));
+ return `<div class="sc">
+   ${L('Este|hombre|fracasó',t,0,'mid')}
+   ${L('más|de',t,.25,'sm')}
+   <span class="l big" style="font-size:260px;margin-top:10px"><span class="w box" style="transform:scale(${bo(P(t,.35,.75))}) rotate(${(1-eo(P(t,.35,.8)))*-8}deg)">${n}</span></span>
+   ${L('<span class="ser">veces seguidas.</span>',t,.7,'')}
+   <div style="display:grid;grid-template-columns:repeat(6,110px);gap:22px;margin-top:70px">${[...Array(18)].map((_,i)=>XC(t,1+i*.07)).join('')}</div>
+  </div>`}},
+// 1 Se llama David Torres
+{d:1.8,f:t=>`<div class="sc" style="padding-top:460px">
+   <div style="position:relative;transform:scale(${bo(P(t,0,.4))})">${AV('DT','linear-gradient(135deg,#e10600,#3a0a0c)',240)}
+     <svg width="300" height="300" viewBox="0 0 100 100" style="position:absolute;left:-30px;top:-30px;transform:rotate(-90deg)"><circle cx="50" cy="50" r="46" fill="none" stroke="#ff2a1f" stroke-width="3" stroke-dasharray="289" stroke-dashoffset="${289*(1-eo(P(t,.2,1)))}"/></svg></div>
+   <div style="height:60px"></div>
+   ${L('Se|llama',t,.15,'sm')}
+   ${L('DAVID',t,.3,'big')}
+   <span class="l"><span class="w ser" style="font-size:170px;transform:translateY(${(1-eo(P(t,.5,.9)))*115}%)">Torres.</span></span>
+  </div>`},
+// 2 Entraba de negocio en negocio digital de inversiones y los publicaba en sus redes
+{d:4.8,f:t=>{const cards=[['📈','Inversión Plus','+3% diario'],['🪙','CriptoMax','duplica tu dinero'],['💹','TradeKing','gana sin esfuerzo']];
+ return `<div class="sc" style="padding-top:300px">
+   ${L('De|negocio|en|negocio',t,0,'mid')}
+   ${L('digital|de|<span class="red">inversiones</span>',t,.3,'sm')}
+   <div style="position:relative;width:860px;height:620px;margin-top:60px">
+   ${cards.map(([ic,n,s],i)=>{const k=eo(P(t,.7+i*.45,1.15+i*.45));return `<div class="card" style="position:absolute;left:${60+i*40}px;top:${i*150}px;width:720px;padding:30px 34px;display:flex;align-items:center;gap:26px;transform:translateX(${(1-k)*1100}px) rotate(${(i-1)*2}deg)"><div style="font-size:80px">${ic}</div><div><div style="font:800 46px HB">${n}</div><div style="font:500 30px M;color:#888">${s}</div></div><div style="margin-left:auto;background:#e10600;border-radius:14px;padding:10px 20px;font:800 28px HB;transform:scale(${t>2.6+i*.3&&t<2.8+i*.3?.9:1})">Publicar</div></div>`}).join('')}
+   </div>
+   <div style="display:flex;gap:30px;margin-top:10px">${['👍','❤️','🔁','📤'].map((e,i)=>`<div style="font-size:90px;transform:scale(${bo(P(t,2.8+i*.2,3.1+i*.2))}) translateY(${-20*Math.sin(t*5+i)}px)">${e}</div>`).join('')}</div>
+   ${L('y|los|publicaba|en|sus|<span class="ser" style="font-size:110px">redes</span>',t,2.6,'sm" style="margin-top:30px')}
+  </div>`}},
+// 3 Le cerraban las redes por publicar negocios de inversión de riesgo
+{d:3.6,f:t=>{const sh=t>1.1&&t<1.5?Math.sin(t*90)*14:0;
+ return `<div class="sc">
+   ${L('Le|cerraban',t,0,'mid')}
+   <span class="l big" style="font-size:160px"><span class="w box" style="transform:scale(${bo(P(t,.25,.65))})">LAS REDES</span></span>
+   <div class="card" style="width:820px;margin-top:80px;padding:50px 40px;text-align:center;border-color:#5a1215;transform:translateX(${sh}px) translateY(${(1-eo(P(t,.6,1.1)))*500}px)">
+     <div style="font-size:150px;transform:scale(${bo(P(t,1.1,1.5))})">🔒</div>
+     <div style="font:900 64px H;color:#ff2a1f;margin-top:10px">Cuenta suspendida</div>
+     <div style="font:500 34px M;color:#999;margin-top:14px">Infringe nuestras normas</div>
+   </div>
+   ${L('por|publicar|negocios|de|<span class="red">riesgo</span>',t,1.8,'sm" style="margin-top:60px')}
+  </div>`}},
+// 4 y además esos negocios no duraban nada
+{d:2.7,f:t=>`<div class="sc">
+   ${L('y|además|esos|negocios',t,0,'sm')}
+   <span class="l big strike" style="font-size:150px;white-space:nowrap">${'NO DURABAN'.split('').map((c,i)=>`<span class="w" style="transform:translateY(${(1-eo(P(t,.2+i*.03,.55+i*.03)))*115}%)">${c==' '?'&nbsp;':c}</span>`).join('')}</span>
+   <span class="l"><span class="w ser" style="font-size:190px;transform:translateY(${(1-eo(P(t,.6,1)))*115}%)">nada.</span></span>
+   <div style="position:relative;width:900px;height:560px;margin-top:40px">
+   ${['📈','🪙','💹','💰'].map((e,i)=>{const fall=P(t,1+i*.18,2.4+i*.1);return `<div class="card" style="position:absolute;left:${70+i*200}px;top:${40+fall*fall*700}px;width:170px;height:170px;display:flex;align-items:center;justify-content:center;font-size:90px;transform:rotate(${fall*(i%2?70:-60)}deg);opacity:${1-fall*.6}">${e}</div>`}).join('')}
+   </div>
+  </div>`},
+// 5 Y pensó: voy a crear un negocio donde no pierda nadie, ni yo ni nadie que quiera entrar
+{d:5.8,f:t=>`<div class="sc">
+   ${L('Y|pensó:',t,0,'sm')}
+   ${L('<span class="ser" style="font-size:120px;color:#fff">“Voy a crear</span>',t,.3,'')}
+   ${L('<span class="ser" style="font-size:120px;color:#fff">un negocio</span>',t,.55,'')}
+   ${L('donde|no|pierda',t,1.3,'mid" style="margin-top:20px')}
+   <span class="l big" style="font-size:230px"><span class="w box" style="transform:scale(${bo(P(t,1.9,2.3))}) rotate(${(1-eo(P(t,1.9,2.4)))*-8}deg)">NADIE</span></span>
+   <div style="display:flex;gap:40px;margin-top:70px;align-items:center">
+     ${[['Ni yo','DT','linear-gradient(135deg,#e10600,#3a0a0c)',3.2],['ni nadie','👤','#333',3.9],['que entre','👤','#333',4.4]].map(([l,a,bg,d])=>`<div style="text-align:center;transform:scale(${bo(P(t,d,d+.35))})">${AV(a,bg,170)}<div style="font:800 34px HB;margin-top:16px">${l}</div><div style="margin:12px auto 0;width:60px;height:60px;border-radius:50%;background:#16a34a;color:#fff;font:900 36px H;display:flex;align-items:center;justify-content:center;transform:scale(${bo(P(t,d+.3,d+.6))})">✓</div></div>`).join('')}
+   </div>
+  </div>`},
+// 6 Hizo un negocio, lo probó y no funcionó
+{d:2.8,f:t=>{const pr=eio(P(t,.7,1.9)),fail=t>1.9;const sh=t>1.9&&t<2.2?Math.sin(t*90)*12:0;
+ return `<div class="sc" style="padding-top:420px">
+   ${L('Hizo|un|negocio,',t,0,'mid')}
+   ${L('lo|probó…',t,.4,'sm')}
+   <div class="card" style="width:820px;margin-top:80px;padding:44px;transform:translateX(${sh}px) translateY(${(1-eo(P(t,.3,.8)))*400}px);border-color:${fail?'#5a1215':'#262626'}">
+     <div style="display:flex;align-items:center;gap:24px"><div style="font-size:80px">🚀</div><div style="font:800 46px HB">Negocio #1</div><div style="margin-left:auto">${fail?XC(t,1.9,false,100):''}</div></div>
+     <div style="height:34px;border-radius:17px;background:#262626;margin-top:34px;overflow:hidden"><div style="height:100%;width:${(fail?100:pr*100)}%;background:${fail?'#ff2a1f':'#888'};border-radius:17px"></div></div>
+     <div style="font:800 44px HB;color:${fail?'#ff2a1f':'#888'};margin-top:24px">${fail?'No funcionó':'Probando… '+Math.round(pr*100)+'%'}</div>
+   </div>
+  </div>`}},
+// 7 Otro, tampoco
+{d:1.6,f:t=>`<div class="sc" style="padding-top:480px">
+   ${L('OTRO,',t,0,'big')}
+   <span class="l"><span class="w ser" style="font-size:190px;transform:translateY(${(1-eo(P(t,.35,.75)))*115}%)">tampoco.</span></span>
+   <div style="display:flex;gap:40px;margin-top:90px">${XC(t,.1,false,200)}${XC(t,.6,false,200)}</div>
+  </div>`},
+// 8 Diez, cien, doscientos (la cámara se aleja sobre la cuadrícula de intentos)
+{d:2.4,f:t=>{const vals=[[0,10],[.75,100],[1.45,200]];let v=10;for(const [a,n] of vals)if(t>=a)v=n;const z=lerp(3.2,1,eio(P(t,0,2.1)));const shown=Math.round(lerp(10,200,eio(P(t,0,1.7))));
+ return `<div class="sc" style="padding-top:330px">
+   <span class="l big" style="font-size:260px"><span class="w box" style="display:inline-block;transform:scale(${bo(P(t,0,.25))*(1+.12*Math.max(0,1-((t-vals.find(x=>x[1]==v)[0])*5)))})">${v}</span></span>
+   <div style="width:900px;height:900px;margin-top:60px;overflow:hidden;border-radius:30px;position:relative"><div style="display:grid;grid-template-columns:repeat(15,52px);gap:8px;transform:scale(${z});transform-origin:0 0">${[...Array(225)].map((_,i)=>`<div style="width:52px;height:52px;border-radius:10px;background:${i<shown?'#2a0c0e':'#151515'};color:#ff2a1f;font:900 34px H;display:flex;align-items:center;justify-content:center">${i<shown?'✕':''}</div>`).join('')}</div></div>
+  </div>`}},
+// 9 Pasaron 15 años
+{d:1.6,f:t=>{const y=Math.max(1,Math.round(15*eio(P(t,.2,1.3))));
+ return `<div class="sc" style="padding-top:420px">
+   ${L('Pasaron',t,0,'mid')}
+   <div class="card" style="width:520px;margin-top:50px;overflow:hidden;text-align:center;transform:scale(${bo(P(t,.05,.4))})"><div style="background:#e10600;font:800 44px HB;padding:18px">AÑOS</div><div style="font:900 300px H;line-height:1.1;letter-spacing:-10px;transform:rotateX(${(t*40%1)*30}deg)">${y}</div></div>
+   ${L('<span class="ser">años.</span>',t,.6,'" style="margin-top:30px')}
+  </div>`}},
+// 10 En casa vivían del sueldo de su mujer, estilista profesional
+{d:3.8,f:t=>`<div class="sc">
+   ${L('En|casa|vivían|del|sueldo',t,0,'sm')}
+   ${L('de|su|<span class="red">mujer,</span>',t,.4,'mid')}
+   <span class="l"><span class="w ser" style="font-size:150px;transform:translateY(${(1-eo(P(t,1.7,2.1)))*115}%)">estilista profesional</span></span>
+   <div class="card" style="width:640px;height:560px;margin-top:70px;position:relative;overflow:hidden;background:linear-gradient(160deg,#2a0c10,#151515);transform:translateY(${(1-eo(P(t,.9,1.4)))*500}px)">
+     <div style="position:absolute;left:0;right:0;top:110px;text-align:center;font-size:260px">💇‍♀️</div>
+     <div style="position:absolute;right:70px;top:60px;font-size:130px;transform:rotate(${-20+25*Math.sin(t*12)}deg)">✂️</div>
+     <div style="position:absolute;left:30px;bottom:26px;background:rgba(17,17,17,.75);color:#fff;font:800 32px HB;padding:10px 22px;border-radius:16px">Salón · todos los días</div>
+   </div>
+  </div>`},
+// 11 y él, en su oficina en casa, seguía
+{d:2.5,f:t=>`<div class="sc" style="padding-top:330px">
+   ${L('y|él,|en|su|oficina|en|casa,',t,0,'sm')}
+   <div class="card" style="width:780px;height:560px;margin-top:50px;position:relative;overflow:hidden;background:#0d0d10;transform:translateY(${(1-eo(P(t,.2,.7)))*400}px)">
+     <div style="position:absolute;right:60px;top:40px;font-size:110px">🌙</div>
+     <div style="position:absolute;left:140px;top:140px;width:500px;height:310px;border-radius:20px;background:#1b1b22;border:8px solid #333;box-shadow:0 0 120px rgba(225,6,0,${.25+.1*Math.sin(t*4)})"><div style="padding:30px;font:600 30px M;color:#ff6b62" class="mono">${typed('> negocio_202.php',t,.5,14)}${caret(t,30)}</div></div>
+     <div style="position:absolute;left:90px;top:450px;width:600px;height:26px;border-radius:13px;background:#333"></div>
+   </div>
+   <span class="l big" style="margin-top:50px"><span class="w box" style="transform:scale(${bo(P(t,1.3,1.7))})">SEGUÍA</span></span>
+  </div>`},
+// 12 201, y ninguno funcionaba
+{d:2.8,f:t=>`<div class="sc" style="padding-top:420px">
+   <span class="l big" style="font-size:300px"><span class="w" style="transform:translateY(${(1-eo(P(t,0,.4)))*115}%)">201</span></span>
+   ${L('y|ninguno',t,.6,'mid')}
+   <span class="l big strike" style="font-size:150px;color:#777">${L('funcionaba',t,1,'')}${strikeW(t,1.6,.35)}</span>
+   <div style="margin-top:80px">${XC(t,1.4,false,240)}</div>
+  </div>`},
+// 13 Y el siguiente funcionó (la ✕ gira y se vuelve ✓; el círculo crece y se vuelve el mundo)
+{d:1.7,f:t=>{const flip=eio(P(t,.35,.8)),ok=flip>.5,grow=eio(P(t,1.25,1.7));
+ return `<div class="sc" style="padding-top:420px">
+   ${L('Y|el|siguiente…',t,0,'mid')}
+   <div style="margin-top:70px;width:300px;height:300px;border-radius:${lerp(56,150,grow)}px;background:${ok?'#16a34a':'#2a0c0e'};border:4px solid ${ok?'#16a34a':'#5a1215'};color:${ok?'#fff':'#ff2a1f'};font:900 190px H;display:flex;align-items:center;justify-content:center;transform:rotateY(${flip*180+(ok?180:0)}deg) scale(${1+grow*3})">${ok?'✓':'✕'}</div>
+   <span class="l big" style="margin-top:80px;opacity:${1-grow}"><span class="w box" style="background:#16a34a;transform:scale(${bo(P(t,.7,1.05))})">FUNCIONÓ</span></span>
+  </div>`}},
+// 14 una red social internacional de negocios llamada Sumiago
+{d:4.1,f:t=>{const nodes=[[200,170],[560,110],[730,330],[600,600],[250,610],[110,390],[420,360]];
+ return `<div class="sc" style="padding-top:260px">
+   ${L('una|red|social',t,0,'mid')}
+   ${L('<span class="red">internacional</span>|de|negocios',t,.4,'sm')}
+   <div style="position:relative;width:840px;height:740px;margin-top:40px;transform:scale(${lerp(1.6,1,eo(P(t,0,.6)))})">
+     <svg width="840" height="740" style="position:absolute;inset:0">${nodes.slice(0,6).map(([x,y],i)=>`<line x1="420" y1="360" x2="${x}" y2="${y}" stroke="#ff2a1f" stroke-width="5" stroke-dasharray="500" stroke-dashoffset="${500*(1-eo(P(t,.5+i*.12,1+i*.12)))}"/>`).join('')}
+     ${nodes.slice(0,6).map(([x,y],i)=>{const [x2,y2]=nodes[(i+1)%6];return `<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="#444" stroke-width="3" opacity="${P(t,1.3+i*.1,1.6+i*.1)}"/>`}).join('')}</svg>
+     ${nodes.slice(0,6).map(([x,y],i)=>`<div style="position:absolute;left:${x-55}px;top:${y-55}px;transform:scale(${bo(P(t,.6+i*.12,.9+i*.12))})">${AV(['🛒','🎓','📣','💼','🎬','🤝'][i],'#1f1f1f',110)}</div>`).join('')}
+     <div style="position:absolute;left:270px;top:210px;width:300px;height:300px;border-radius:50%;background:#16a34a;transform:scale(${1-eo(P(t,0,.5))})"></div>
+     <div style="position:absolute;left:250px;top:250px;width:340px;height:220px;background:#fff;border-radius:40px;display:flex;align-items:center;justify-content:center;transform:scale(${bo(P(t,2.2,2.7))});box-shadow:0 0 90px rgba(225,6,0,.6)"><img src="logo-sumiago.png" style="width:300px"></div>
+   </div>
+   ${L('llamada',t,2.3,'sm')}
+   <span class="l big" style="font-size:170px"><span class="w box" style="transform:scale(${bo(P(t,2.6,3))})">SUMIAGO</span></span>
+  </div>`}},
+// 15 Pero aquí viene lo bueno
+{d:1.6,f:t=>`<div class="sc" style="padding-top:620px">
+   ${L('Pero|aquí|viene',t,0,'mid')}
+   <span class="l big" style="font-size:210px"><span class="w box" style="transform:scale(${bo(P(t,.3,.65))}) rotate(${(1-eo(P(t,.3,.7)))*8}deg)">LO BUENO</span></span>
+  </div>`},
+// 16 Se lo enseñó a grandes empresarios buscando patrocinio y todos le dijeron que no
+{d:4.6,f:t=>`<div class="sc">
+   ${L('Se|lo|enseñó|a',t,0,'sm')}
+   ${L('grandes|<span class="ser" style="font-size:120px">empresarios</span>',t,.25,'mid')}
+   ${L('buscando|patrocinio',t,.9,'sm')}
+   <div style="display:grid;grid-template-columns:repeat(2,400px);gap:30px;margin-top:70px">${[0,1,2,3].map(i=>{const d=2.5+i*.32;return `<div class="card" style="height:330px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translateY(${(1-eo(P(t,.8+i*.12,1.3+i*.12)))*600}px)">${AV('👔','#2a2a2a',150)}<div style="font:800 34px HB;margin-top:16px;color:#aaa">Empresario ${i+1}</div>
+     <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><div style="border:10px solid #ff2a1f;color:#ff2a1f;border-radius:24px;padding:4px 30px;font:900 120px H;transform:rotate(-14deg) scale(${t<d?0:lerp(2.2,1,eo(P(t,d,d+.2)))});opacity:${P(t,d,d+.1)}">NO</div></div></div>`}).join('')}</div>
+  </div>`},
+// 17 Así que le tocó lanzarlo solo
+{d:2.0,f:t=>{const up=eio(P(t,.6,2));
+ return `<div class="sc" style="padding-top:380px">
+   ${L('Así|que|le|tocó|lanzarlo',t,0,'mid')}
+   <span class="l big" style="font-size:240px"><span class="w box" style="transform:scale(${bo(P(t,.35,.7))})">SOLO</span></span>
+   <div style="position:absolute;left:470px;top:${1700-up*900}px;font-size:170px;transform:rotate(-45deg)">🚀</div>
+   <div style="position:absolute;left:520px;top:${1880-up*900}px;width:40px;height:${up*700}px;background:linear-gradient(#ff2a1f,transparent);border-radius:20px;filter:blur(8px)"></div>
+  </div>`}},
+// 18 Hoy se registran personas de todas partes del mundo, y su comunidad crece cada día
+{d:5.0,f:t=>{const fl=['🇻🇪','🇨🇴','🇲🇽','🇦🇷','🇵🇪','🇨🇱','🇪🇨','🇪🇸','🇺🇸','🇧🇷','🇩🇴','🇵🇦'];
+ return `<div class="sc" style="padding-top:280px">
+   ${L('Hoy|se|registran|personas',t,0,'sm')}
+   ${L('de|todas|partes|del',t,.3,'mid')}
+   <span class="l"><span class="w ser" style="font-size:180px;transform:translateY(${(1-eo(P(t,.55,.95)))*115}%)">mundo</span></span>
+   <div style="position:relative;width:820px;height:560px;margin-top:0px">
+     <div style="position:absolute;left:210px;top:100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#3a0a0c,#120405);border:4px solid #5a1215;transform:rotate(${t*20}deg)"><div style="position:absolute;inset:40px;border-radius:50%;border:3px dashed #5a1215"></div><div style="position:absolute;left:50%;top:0;bottom:0;border-left:3px dashed #5a1215"></div></div>
+     ${fl.map((f,i)=>{const a=i/fl.length*Math.PI*2+t*.3,r=300;return `<div style="position:absolute;left:${410+Math.cos(a)*r-45}px;top:${300+Math.sin(a)*r*.75-45}px;font-size:80px;transform:scale(${bo(P(t,1+i*.12,1.3+i*.12))})">${f}</div>`}).join('')}
+   </div>
+   ${L('y|su|comunidad',t,2.9,'mid')}
+   ${L('<span class="box" style="padding:0 18px">crece</span>|cada|día',t,3.1,'mid')}
+   <div style="display:flex;align-items:flex-end;gap:16px;height:170px;margin-top:30px">${[20,32,30,45,55,52,70,86,100].map((h,i)=>`<div style="width:70px;height:${h*eo(P(t,3.1+i*.1,3.6+i*.1))}%;background:${i==8?'#e10600':'#444'};border-radius:10px 10px 0 0"></div>`).join('')}</div>
+  </div>`}},
+// 19 Ahora imagina a otro que tuvo la misma idea
+{d:2.6,f:t=>`<div class="sc" style="padding-top:400px">
+   ${L('Ahora|imagina|a',t,0,'sm')}
+   ${L('OTRO',t,.2,'big" style="color:#777')}
+   <div style="margin-top:60px;position:relative;transform:scale(${bo(P(t,.4,.8))})">${AV('?','#2a2a2a',300)}<div style="position:absolute;right:-60px;top:-50px;font-size:130px;transform:scale(${bo(P(t,1.2,1.5))}) rotate(${10*Math.sin(t*5)}deg)">💡</div></div>
+   ${L('<span class="ser" style="color:#aaa">con la misma idea</span>',t,1.1,'" style="margin-top:50px')}
+  </div>`},
+// 20 hizo 200 negocios digitales y terminó dejándolo
+{d:3.5,f:t=>{const n=Math.round(200*eio(P(t,.1,1.3))),go=eio(P(t,2,3.3));
+ return `<div class="sc" style="padding-top:360px">
+   ${L('hizo',t,0,'sm')}
+   <span class="l big" style="font-size:260px;color:#777">${n}</span>
+   ${L('negocios|digitales',t,.35,'mid')}
+   <div style="margin-top:70px;display:flex;align-items:center;gap:40px;opacity:${1-go*.85};transform:translateX(${-go*500}px)">${AV('?','#2a2a2a',180)}<div style="font-size:120px">🚶</div></div>
+   <span class="l big" style="margin-top:60px;font-size:170px"><span class="w box" style="background:#444;transform:scale(${bo(P(t,1.9,2.3))})">LO DEJÓ</span></span>
+  </div>`}},
+// 21 No sabes su nombre. Nadie lo sabe
+{d:2.5,f:t=>`<div class="sc" style="padding-top:420px">
+   ${L('No|sabes|su',t,0,'sm')}
+   ${L('nombre',t,.2,'big')}
+   <div class="card" style="width:760px;margin-top:70px;padding:40px;display:flex;align-items:center;gap:30px;transform:translateY(${(1-eo(P(t,.3,.8)))*400}px)">${AV('?','#2a2a2a',130)}<div style="flex:1"><div style="font:600 28px M;color:#777">Nombre</div><div style="height:56px;margin-top:10px;border-radius:12px;background:#333;filter:blur(${6+3*Math.sin(t*6)}px)"></div></div></div>
+   ${L('<span class="ser">Nadie lo sabe.</span>',t,1.3,'" style="margin-top:60px')}
+  </div>`},
+// 22 ¿Qué separa a los dos?
+{d:1.6,f:t=>`<div class="sc" style="padding-top:400px">
+   ${L('¿Qué|separa',t,0,'mid')}
+   ${L('a|los|dos?',t,.2,'big" style="font-size:170px')}
+   <div style="display:flex;align-items:center;gap:60px;margin-top:90px">
+     <div style="transform:translateX(${(1-eo(P(t,.3,.8)))*-500}px)">${AV('DT','linear-gradient(135deg,#e10600,#3a0a0c)',230)}</div>
+     <div style="font:900 80px H;color:#777;opacity:${P(t,.7,1)}">VS</div>
+     <div style="transform:translateX(${(1-eo(P(t,.3,.8)))*500}px)">${AV('?','#2a2a2a',230,.7)}</div></div>
+  </div>`},
+// 23 Uno. Solo un negocio más (la cámara se acerca al 1)
+{d:2.4,f:t=>{const z=1+.25*eio(P(t,0,2.4));
+ return `<div class="sc" style="padding-top:330px;transform:scale(${z})">
+   <span class="l big" style="font-size:620px;line-height:.9"><span class="w box" style="padding:0 70px;border-radius:40px;transform:scale(${bo(P(t,0,.4))})">1</span></span>
+   ${L('Solo|un',t,.6,'mid" style="margin-top:40px')}
+   <span class="l"><span class="w ser" style="font-size:170px;transform:translateY(${(1-eo(P(t,.9,1.3)))*115}%)">negocio más.</span></span>
+  </div>`}},
+// 24 Los que ganan no se caen menos: se caen una vez más de las que se rinden
+{d:4.5,f:t=>`<div class="sc" style="padding-top:300px">
+   ${L('Los|que|ganan',t,0,'mid')}
+   <span class="l mid strike" style="color:#888">${L('no|se|caen|menos',t,.35,'')}${strikeW(t,1.4,.35)}</span>
+   ${L('<span class="ser" style="font-size:140px">se caen</span>',t,1.9,'" style="margin-top:30px')}
+   <span class="l big" style="font-size:135px;white-space:nowrap"><span class="w box" style="transform:scale(${bo(P(t,2.3,2.7))}) rotate(${(1-eo(P(t,2.3,2.8)))*-8}deg)">UNA VEZ MÁS</span></span>
+   ${L('de|las|que|se|rinden',t,3.2,'sm" style="margin-top:20px')}
+   <svg width="900" height="300" viewBox="0 0 900 300" style="margin-top:50px"><polyline points="0,60 120,240 200,120 320,250 400,110 520,240 600,90 720,200 800,40 900,0" fill="none" stroke="#e10600" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2000" stroke-dashoffset="${2000*(1-eio(P(t,.4,4.2)))}"/></svg>
+  </div>`},
+// 25 Envíaselo a ese amigo que ya lo ha intentado 200 veces (claro)
+{d:3.6,light:true,f:t=>{const tap=P(t,2.2,2.7),fly=eio(P(t,2.4,3.4));
+ return `<div class="sc" style="padding-top:330px">
+   ${L('Envíaselo|a|ese',t,0,'mid light')}
+   <span class="l big"><span class="w box" style="transform:scale(${bo(P(t,.3,.7))})">AMIGO</span></span>
+   <div style="width:840px;margin-top:70px;background:#fff;border-radius:36px;padding:34px;box-shadow:0 30px 70px rgba(0,0,0,.12);color:#111;transform:translateY(${(1-eo(P(t,.6,1.1)))*500}px)">
+     <div style="display:flex;align-items:center;gap:24px">${AV('J','#555',110)}<div><div style="font:800 40px HB">Tu amigo</div><div style="font:600 30px M;color:#e10600">${Math.round(200*eo(P(t,1,2)))} intentos</div></div>
+       <div style="margin-left:auto;background:#e10600;color:#fff;border-radius:999px;padding:22px 40px;font:800 36px HB;transform:scale(${t>2.2&&t<2.4?.9:1})">${t>2.4?'Enviado ✓':'Enviar'}</div></div>
+   </div>
+   <div style="position:absolute;left:${720+fly*400}px;top:${1200-fly*700}px;font-size:130px;opacity:${tap>0?1-P(t,3.2,3.5):0};transform:rotate(-20deg)">✈️</div>
+  </div>${cursor(lerp(1000,820,eio(P(t,1.4,2.2))),lerp(1800,1250,eio(P(t,1.4,2.2))),'Tú',t>2.2&&t<2.4?.85:1)}`}},
+// 26 Y si me sigues, me volverás a ver en el siguiente (claro)
+{d:2.8,light:true,f:t=>{const on=t>1.1;
+ return `<div class="sc" style="padding-top:480px">
+   ${L('Y|si|me',t,0,'mid light')}
+   ${L('SIGUES',t,.2,'big light')}
+   <div style="margin-top:60px;background:${on?'#111':'#e10600'};color:#fff;border-radius:999px;padding:30px 80px;font:800 58px HB;transform:scale(${t>.95&&t<1.1?.9:bo(P(t,.3,.7))})">${on?'Siguiendo ✓':'+ Seguir'}</div>
+   ${L('<span class="ser" style="color:#e10600;font-size:120px">me verás en el siguiente</span>',t,1.4,'" style="margin-top:60px')}
+  </div>${t>1.4?'':cursor(lerp(1000,640,eio(P(t,.4,.95))),lerp(1700,1050,eio(P(t,.4,.95))),'Tú',t>.95&&t<1.1?.85:1)}`}},
+// 27 Escribe Sumiago y te envío la red social de negocios que creó David (claro)
+{d:4.3,light:true,f:t=>{const sent=t>2.2;
+ return `<div class="sc" style="padding-top:340px">
+   ${L('Escribe',t,0,'mid light')}
+   <span class="l big"><span class="w box" style="transform:scale(${bo(P(t,.2,.55))})">SUMIAGO</span></span>
+   <div style="width:880px;margin-top:70px;background:#fff;border-radius:36px;padding:30px;box-shadow:0 30px 70px rgba(0,0,0,.12);color:#111">
+     ${sent?`<div style="display:flex;gap:18px;align-items:center;margin-bottom:24px;transform:scale(${bo(P(t,2.2,2.5))});transform-origin:0 50%">${AV('Tú','#e10600',80)}<div style="background:#f2f2f2;border-radius:22px;padding:16px 26px;font:800 40px HB">SUMIAGO</div></div>`:''}
+     <div style="display:flex;align-items:center;gap:20px"><div style="flex:1;border:3px solid ${sent?'#ddd':'#e10600'};border-radius:999px;padding:22px 30px;font:700 40px HB;color:#111">${sent?'<span style="color:#aaa">Añade un comentario…</span>':typed('SUMIAGO',t,.8,8)+caret(t,40)}</div><div style="width:90px;height:90px;border-radius:50%;background:#e10600;color:#fff;font:900 44px H;display:flex;align-items:center;justify-content:center;transform:scale(${t>2&&t<2.2?.85:1})">➤</div></div>
+   </div>
+   ${L('y|te|envío|la|red|social|de|negocios',t,2.4,'sm light" style="margin-top:60px')}
+   ${L('que|creó|<span class="red">David</span>',t,3.1,'mid light')}
+  </div>`}},
+// 28 para que tú también construyas tu negocio con sus herramientas (claro)
+{d:3.4,light:true,f:t=>{const tools=[['🛒','Marketplace'],['📣','Clasificados'],['🎬','Videos'],['🎓','Cursos'],['📇','Tu portada'],['🤝','Comunidad']];
+ return `<div class="sc" style="padding-top:330px">
+   ${L('para|que|tú|también',t,0,'mid light')}
+   <span class="l big" style="font-size:150px"><span class="w box" style="transform:scale(${bo(P(t,.3,.65))})">CONSTRUYAS</span></span>
+   ${L('<span class="ser" style="color:#e10600;font-size:130px">tu negocio</span>',t,.6,'')}
+   <div style="display:grid;grid-template-columns:repeat(3,280px);gap:26px;margin-top:60px">${tools.map(([e,n],i)=>`<div style="background:#fff;border-radius:30px;padding:30px 10px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.1);color:#111;transform:translateY(${(1-bo(P(t,1.3+i*.15,1.7+i*.15)))*-200}px);opacity:${P(t,1.3+i*.15,1.45+i*.15)}"><div style="font-size:90px">${e}</div><div style="font:800 32px HB;margin-top:8px">${n}</div></div>`).join('')}</div>
+  </div>`}},
+// 29 logo (sin voz)
+{d:3.2,light:true,end:true,f:t=>`<div class="sc" style="padding-top:0;justify-content:center">
+   <img src="logo-sumiago.png" style="width:900px;transform:scale(${bo(P(t,.1,.6))})">
+   ${L('Comenta',t,.5,'light" style="font-family:HB;font-size:84px;letter-spacing:-2px')}
+   <span class="l big" style="font-size:150px"><span class="w box" style="transform:scale(${bo(P(t,.8,1.2))})">SUMIAGO</span></span>
+   <div style="margin-top:50px;background:#111;color:#fff;border-radius:999px;padding:26px 64px;font:800 50px HB;transform:scale(${bo(P(t,1.2,1.6))})">LINK EN MI PERFIL</div>
+  </div>`},
+];
+if(window.DUR)scenes.forEach((s,i)=>{if(DUR[i])s.d=DUR[i];if(window.K&&K[i])s.k=K[i]});
+let acc=0;for(const s of scenes){s.s=acc;acc+=s.d}
+window.TOTAL=acc;
+const bg=document.getElementById('bg'),st=document.getElementById('stage');
+window.render=function(T){
+  let i=scenes.findIndex(s=>T<s.s+s.d);if(i<0)i=scenes.length-1;
+  const s=scenes[i],t=T-s.s;
+  // light/dark background with crossfade at scene boundary
+  const L1=!!s.light;
+  const glowY=1250+Math.sin(T*.6)*120, glowX=540+Math.cos(T*.4)*160;
+  bg.style.background=L1?`radial-gradient(900px 900px at ${glowX}px ${glowY}px, rgba(225,6,0,.10), transparent 70%), #f1f1f1`
+     :`radial-gradient(1000px 1000px at ${glowX}px ${glowY}px, rgba(225,6,0,.33), transparent 70%), #0a0a0a`;
+  const exit=s.end?0:P(t,s.d-.2,s.d), ent=1-P(t,0,.12);
+  const push=1+0.035*(t/s.d);
+  st.innerHTML=`<div style="position:absolute;inset:0;transform:scale(${push}) translateY(${-exit*140+ent*60}px);filter:blur(${exit*22+ent*14}px);opacity:${1-exit*0.9}">${s.f(t*(s.k||1))}</div>`;
+};
+render(0);
+</script></body></html>
