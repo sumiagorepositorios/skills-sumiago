@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<script src="dur.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Inter Display','Inter',sans-serif}
+#stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#3a0d0a 0%,#1a0605 38%,#070303 75%,#000 100%)}
+#glow{position:absolute;left:50%;top:44%;width:120vmin;height:120vmin;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(225,6,0,.28),rgba(225,6,0,0) 60%);filter:blur(10px)}
+#grain{position:absolute;inset:0;opacity:.035;background-image:repeating-radial-gradient(circle at 17% 32%,#fff 0 1px,transparent 1px 3px)}
+#handle{position:absolute;display:flex;align-items:center;gap:.4em;color:#fff;font-weight:600;letter-spacing:.01em;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:.35em .9em}
+#handle i{display:inline-block;width:1.1em;height:1.1em;border-radius:.3em;background:linear-gradient(135deg,#ff2d2d,#8a0000)}
+/* portátil */
+#lap{position:absolute;transform-origin:50% 50%}
+#lid{position:absolute;left:0;top:0;border-radius:2.2% / 3.4%;background:#0c0c0e;box-shadow:0 0 0 2px #2b2b30,0 40px 80px rgba(0,0,0,.7)}
+#scr{position:absolute;overflow:hidden;background:#f6f4ef;border-radius:.6%}
+#ui{position:absolute;left:0;top:0;width:1000px;height:625px;transform-origin:0 0}
+#cam{position:absolute;left:0;top:0;width:1000px;height:625px;transform-origin:0 0}
+#base{position:absolute;background:linear-gradient(#cfd0d4,#8d8e93);border-radius:0 0 18px 18px}
+#keys{position:absolute;background:#141416;border-radius:6px;overflow:hidden;display:grid;gap:4px;padding:6px}
+#keys b{background:#26262a;border-radius:3px}
+/* interfaz tipo chat */
+.side{position:absolute;left:0;top:0;width:190px;height:625px;background:#efece5;border-right:1px solid #e2ded5;padding:22px 16px;font-size:15px;color:#3b3a36}
+.side h3{font:700 21px 'Inter Display';color:#1f1e1b;margin-bottom:22px;display:flex;align-items:center;gap:8px}
+.side h3 span{width:22px;height:22px;border-radius:6px;background:#2b2a27;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+.side div{padding:9px 10px;border-radius:8px;margin-bottom:3px}
+.side .on{background:#2b2a27;color:#fff}
+.main{position:absolute;left:190px;top:0;right:0;bottom:0;padding:34px 40px;color:#2b2a27}
+.hola{position:absolute;left:0;right:0;top:215px;text-align:center;font:500 30px Georgia,serif;color:#2b2a27}
+.box{position:absolute;left:120px;right:120px;top:275px;height:86px;background:#fff;border:1px solid #dcd8cf;border-radius:16px;padding:16px 18px;font-size:16px;color:#9a968c;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.ttl{font:600 30px Georgia,serif;margin-bottom:16px}
+.tabs{display:flex;gap:26px;font-size:16px;color:#6b675e;border-bottom:1px solid #e2ded5;padding-bottom:10px;margin-bottom:22px}
+.tabs .on{color:#1f1e1b;font-weight:700;position:relative}
+.tabs .on:after{content:'';position:absolute;left:0;right:0;bottom:-11px;height:3px;background:#e10600;border-radius:2px}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.hd b{font-size:19px}
+.add{background:#1f1e1b;color:#fff;font-size:14.5px;font-weight:600;padding:10px 16px;border-radius:10px}
+.vacio{border:1.5px dashed #d6d2c8;border-radius:14px;padding:30px;text-align:center;color:#9a968c;font-size:15px}
+.row{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid #e10600;border-radius:14px;padding:16px 18px;box-shadow:0 8px 24px rgba(225,6,0,.15)}
+.row .ic{width:46px;height:46px;border-radius:12px;background:#0a0a0a url(assets/logo-sumiago-light.png) no-repeat;background-size:150px auto;background-position:-6px 2px}
+.row .t{font-weight:700;font-size:18px}.row .s{font-size:13.5px;color:#16a34a;font-weight:700}
+.dim{position:absolute;inset:0;background:rgba(20,18,15,.45)}
+.modal{position:absolute;left:250px;top:120px;width:500px;background:#fff;border-radius:18px;padding:26px 28px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.modal h4{font:600 23px Georgia,serif;margin-bottom:18px;color:#1f1e1b}
+.lb{font-size:13px;color:#6b675e;margin:10px 0 6px}
+.in{height:44px;border:1.5px solid #dcd8cf;border-radius:10px;padding:11px 12px;font-size:16px;color:#1f1e1b;white-space:nowrap;overflow:hidden}
+.in.f{border-color:#e10600;box-shadow:0 0 0 3px rgba(225,6,0,.15)}
+.car{display:inline-block;width:2px;height:19px;background:#1f1e1b;vertical-align:-3px;margin-left:1px}
+.btn{display:inline-block;margin-top:20px;float:right;background:#e10600;color:#fff;font-weight:700;padding:11px 26px;border-radius:10px;font-size:16px}
+/* página de Sumiago */
+.sg{position:absolute;inset:0;background:radial-gradient(circle at 15% 10%,rgba(225,6,0,.12),transparent 40%),#f4f4f5;display:flex;align-items:center;justify-content:center}
+.sgc{width:380px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -20px rgba(0,0,0,.4)}
+.sgt{background:linear-gradient(135deg,#0a0a0a,#3a0000 60%,#e10600);padding:16px;text-align:center}
+.sgt img{height:34px}
+.sgt p{color:#fff;font-weight:700;font-size:12.5px;margin-top:8px}
+.sgb{padding:16px 20px}
+.sgb h5{font-size:17px;font-weight:800;line-height:1.3;margin-bottom:8px;color:#0a0a0a}
+.sgb li{list-style:none;font-size:12.5px;background:#fafafa;border:1px solid #e4e4e7;border-radius:9px;padding:6px 9px;margin-bottom:5px;color:#27272a}
+.sgb li b{color:#e10600}
+.perm{display:block;text-align:center;margin-top:10px;background:linear-gradient(135deg,#ff2d2d,#b80000);color:#fff;font-weight:800;padding:11px;border-radius:12px;font-size:15px}
+.canc{display:block;text-align:center;margin-top:7px;background:#f4f4f5;color:#3f3f46;font-weight:700;padding:9px;border-radius:12px;font-size:14px}
+/* chat */
+.msgs{position:absolute;left:40px;right:40px;top:30px;bottom:110px}
+.yo{position:absolute;right:0;top:0;max-width:470px;background:#e8e4da;border-radius:16px 16px 4px 16px;padding:13px 16px;font-size:16px;color:#1f1e1b;line-height:1.4}
+.res{position:absolute;left:0;top:96px;width:520px;font-size:15px;color:#2b2a27;line-height:1.45}
+.tool{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;color:#6b675e;background:#efece5;border-radius:8px;padding:4px 9px;margin-bottom:9px}
+.card{margin-top:9px;background:#fff;border:2px solid #e10600;border-radius:14px;padding:13px 14px;display:flex;gap:13px;box-shadow:0 10px 24px rgba(225,6,0,.14)}
+.foto{width:84px;height:100px;border-radius:10px;background:#f4f4f5;border:1.5px dashed #c4c4c8;display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0;overflow:hidden;position:relative}
+.card .n{font-weight:800;font-size:17px;color:#0a0a0a}
+.card .p{font-weight:800;color:#16a34a;font-size:16px;margin:2px 0}
+.card .l{font-size:13px;color:#52525b}
+.card .d{font-size:12.5px;color:#71717a;margin-top:3px}
+.sube{display:inline-block;margin-top:8px;background:#e10600;color:#fff;font-weight:700;font-size:13px;padding:7px 12px;border-radius:9px}
+.ok{display:inline-block;margin-top:8px;background:#16a34a;color:#fff;font-weight:800;font-size:13px;padding:7px 12px;border-radius:9px}
+.inb{position:absolute;left:40px;right:40px;bottom:26px;height:62px;background:#fff;border:1px solid #dcd8cf;border-radius:14px;padding:19px 16px;font-size:15px;color:#9a968c}
+/* capas grandes */
+#hook,#close,#chips{position:absolute;inset:0;pointer-events:none}
+.tile{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:22%;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.t1{background:linear-gradient(145deg,#2b2a27,#0f0f0e);color:#fff;font-weight:900;border:2px solid rgba(255,255,255,.15)}
+.t2{background:#0a0a0a url(assets/corazon.png) no-repeat center/78% auto;border:2px solid rgba(225,6,0,.6)}
+.sym{position:absolute;color:#fff;font-weight:900;text-align:center}
+.big{position:absolute;left:0;right:0;text-align:center;color:#fff;font-weight:900;line-height:1.02;letter-spacing:-.01em;text-transform:uppercase}
+.mask{display:block;overflow:hidden}
+.mask span{display:inline-block}
+.red{color:#ff2d2d}
+#caps{position:absolute;left:0;right:0;text-align:center;pointer-events:none}
+#caps .w{display:inline-block;color:#fff;font-weight:900;margin:0 .14em;text-shadow:0 .06em 0 #000,0 0 .35em rgba(0,0,0,.9);-webkit-text-stroke:.035em #000;paint-order:stroke fill}
+#caps .h{background:#e10600;border-radius:.16em;padding:0 .18em;-webkit-text-stroke:0;text-shadow:0 .05em .2em rgba(0,0,0,.5)}
+#cursor{position:absolute;left:0;top:0;width:26px;height:26px;z-index:50}
+#ripple{position:absolute;width:60px;height:60px;border-radius:50%;border:4px solid #e10600;z-index:49}
+#arrow{position:absolute;z-index:48}
+#stamp{position:absolute;color:#ff2d2d;border:.09em solid #ff2d2d;border-radius:.18em;font-weight:900;padding:.08em .35em;letter-spacing:.04em;background:rgba(10,10,10,.75);box-shadow:0 0 0 .05em #000}
+.chip{position:absolute;background:#fff;color:#0a0a0a;font-weight:800;border-radius:999px;padding:.45em .9em;box-shadow:0 14px 30px rgba(0,0,0,.45);white-space:nowrap;border:3px solid #e10600}
+#flash{position:absolute;inset:0;background:#fff;pointer-events:none}
+</style></head>
+<body><div id="stage">
+<div id="glow"></div><div id="grain"></div>
+<div id="lap"><div id="lid"><div id="scr"><div id="ui"><div id="cam"><div id="view"></div>
+<svg id="arrow" width="120" height="90" viewBox="0 0 120 90"><path d="M8 10 C 60 0, 100 20, 104 70" fill="none" stroke="#e10600" stroke-width="9" stroke-linecap="round"/><path d="M84 58 L104 82 L116 52" fill="none" stroke="#e10600" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div id="ripple"></div>
+<svg id="cursor" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.5 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/></svg>
+</div></div></div></div><div id="base"></div><div id="keys"></div></div>
+<div id="chips"></div>
+<div id="hook"></div>
+<div id="close"></div>
+<div id="stamp">CONECTADO</div>
+<div id="handle"><i></i>@sumiagolatam</div>
+<div id="caps"></div>
+<div id="flash"></div>
+</div>
+<script>
+const Q = new URLSearchParams(location.search);
+const W = +(Q.get('w') || 1080), H = +(Q.get('h') || 1920), PC = W > H;
+document.getElementById('stage').style.cssText += `width:${W}px;height:${H}px`;
+const $ = id => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, u) => a + (b - a) * u;
+const eo = u => 1 - Math.pow(1 - cl(u), 3);
+const eio = u => { u = cl(u); return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const back = u => { u = cl(u); const c = 1.7; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const ESCI = {}; ESC.forEach((e, i) => ESCI[e.id] = i);
+const S = id => ESC[ESCI[id]];
+
+/* ---------- geometría ---------- */
+const U = Math.min(W, H) / 1080;              // unidad
+const LW = PC ? H * 1.04 : W * 0.9;           // ancho de la pantalla del portátil
+const LH = LW * 0.625;
+const LX = (W - LW) / 2, LY = PC ? H * 0.075 : H * 0.25;
+const BZ = LW * 0.028;                        // bisel
+function geo() {
+  const lap = $('lap'); lap.style.left = LX + 'px'; lap.style.top = LY + 'px'; lap.style.width = LW + 'px'; lap.style.height = (LH * 1.12) + 'px';
+  const lid = $('lid'); lid.style.width = LW + 'px'; lid.style.height = LH + 'px';
+  const s = $('scr'); s.style.left = BZ + 'px'; s.style.top = BZ + 'px'; s.style.width = (LW - 2 * BZ) + 'px'; s.style.height = (LH - 2 * BZ) + 'px';
+  $('ui').style.transform = `scale(${(LW - 2 * BZ) / 1000})`;
+  const b = $('base'); b.style.left = (-LW * .06) + 'px'; b.style.top = LH + 'px'; b.style.width = (LW * 1.12) + 'px'; b.style.height = (LH * .045) + 'px';
+  const k = $('keys'); k.style.left = (LW * .02) + 'px'; k.style.top = (LH * 1.045) + 'px'; k.style.width = (LW * .96) + 'px'; k.style.height = (PC ? 0 : LH * .5) + 'px';
+  k.style.gridTemplateColumns = 'repeat(14,1fr)'; k.innerHTML = PC ? '' : '<b></b>'.repeat(14 * 5);
+  k.style.transform = 'perspective(600px) rotateX(48deg)'; k.style.transformOrigin = '50% 0';
+  const h = $('handle'); h.style.fontSize = (30 * U) + 'px'; h.style.left = '50%'; h.style.top = (PC ? 26 * U : 70 * U) + 'px'; h.style.transform = 'translateX(-50%)';
+  const c = $('caps'); c.style.fontSize = (PC ? 74 : 84) * U + 'px'; c.style.top = (PC ? H * .83 : H * .80) + 'px';
+  $('stamp').style.fontSize = (PC ? 96 : 104) * U + 'px';
+}
+geo();
+
+/* ---------- vistas de la pantalla ---------- */
+const SIDE = on => `<div class="side"><h3><span>✳</span>Claude</h3>${['Nuevo chat', 'Chats', 'Proyectos', 'Artefactos', 'Configuración'].map(x => `<div class="${x === on ? 'on' : ''}">${x}</div>`).join('')}</div>`;
+const TABS = on => `<div class="tabs">${['General', 'Cuenta', 'Privacidad', 'Conectores'].map(x => `<span class="${x === on ? 'on' : ''}">${x}</span>`).join('')}</div>`;
+const V = {
+  home: () => SIDE('') + `<div class="main"><div class="hola">Buenas tardes, David</div><div class="box">¿En qué te ayudo hoy?</div></div>`,
+  ajustes: () => SIDE('Configuración') + `<div class="main"><div class="ttl">Configuración</div>${TABS('General')}<div style="color:#9a968c;font-size:15px;line-height:2.2">Nombre completo · David<br>Idioma · Español<br>Tema · Claro</div></div>`,
+  conectores: () => SIDE('Configuración') + `<div class="main"><div class="ttl">Configuración</div>${TABS('Conectores')}<div class="hd"><b>Conectores</b><span class="add">+ Agregar conector personalizado</span></div><div class="vacio">Aún no tienes conectores personalizados</div></div>`,
+  modal: (n, u, f) => V.conectores() + `<div class="dim"></div><div class="modal"><h4>Agregar conector personalizado</h4><div class="lb">Nombre</div><div class="in ${f === 1 ? 'f' : ''}">${n}${f === 1 ? '<i class="car"></i>' : ''}</div><div class="lb">URL del servidor MCP remoto</div><div class="in ${f === 2 ? 'f' : ''}">${u}${f === 2 ? '<i class="car"></i>' : ''}</div><span class="btn">Agregar</span></div>`,
+  permitir: () => `<div class="sg"><div class="sgc"><div class="sgt"><img src="assets/logo-sumiago-light.png"><p>Claude 🔗 Sumiago</p></div><div class="sgb"><h5>¿Conectar Claude con tu cuenta de Sumiago?</h5><li><b>✓</b> Buscar anuncios del Marketplace</li><li><b>✓</b> Crear tus anuncios</li><li><b>✓</b> Cambiar precios y marcar vendidos</li><span class="perm">Permitir</span><span class="canc">Cancelar</span></div></div></div>`,
+  conectado: () => SIDE('Configuración') + `<div class="main"><div class="ttl">Configuración</div>${TABS('Conectores')}<div class="hd"><b>Conectores</b><span class="add">+ Agregar conector personalizado</span></div><div class="row"><div class="ic"></div><div><div class="t">Sumiago</div><div class="s">● Conectado</div></div></div></div>`,
+  chat: (txt, fase, inp = '') => SIDE('Nuevo chat') + `<div class="main" style="padding:0"><div class="msgs">${txt ? `<div class="yo">${txt}</div>` : ''}${fase >= 1 ? `<div class="res"><span class="tool">⚙ Sumiago · crear_anuncio</span>${fase >= 2 ? `<div>Listo, tu anuncio quedó así:</div><div class="card"><div class="foto">${fase >= 4 ? FRIDGE : '📷'}</div><div><div class="n">Nevera Samsung 300L</div><div class="p">COP 800.000</div><div class="l">📍 Soacha, Colombia · Poco uso</div><div class="d">No frost, 300 litros, funcionando perfecto.</div>${fase >= 4 ? '<span class="ok">✓ Publicado en Sumiago</span>' : '<span class="sube">📷 Sube la foto y publica</span>'}</div></div>` : ''}</div>` : ''}</div><div class="inb" style="${inp ? 'color:#1f1e1b;border-color:#e10600;box-shadow:0 0 0 3px rgba(225,6,0,.15)' : ''}">${inp ? inp + '<i class="car"></i>' : (txt ? 'Responde a Claude…' : 'Escribe a Claude…')}</div></div>`,
+};
+const FRIDGE = `<svg viewBox="0 0 84 100" width="84" height="100"><rect width="84" height="100" fill="#dfe3e8"/><rect x="18" y="8" width="48" height="86" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><line x1="18" y1="38" x2="66" y2="38" stroke="#94a3b8" stroke-width="2"/><rect x="58" y="16" width="3" height="14" rx="1.5" fill="#64748b"/><rect x="58" y="46" width="3" height="20" rx="1.5" fill="#64748b"/></svg>`;
+let ultimaVista = '';
+function vista(html) { if (html !== ultimaVista) { $('view').innerHTML = html; ultimaVista = html; } }
+
+/* ---------- cursor y clics (también generan los efectos de sonido) ---------- */
+// [escena, fracción, x, y, clic?] en coordenadas de la pantalla 1000x625
+const RUTA = [
+  ['ajustes', 0.00, 520, 470, 0], ['ajustes', 0.30, 94, 248, 1], ['ajustes', 0.62, 94, 248, 0], ['ajustes', 0.80, 529, 96, 1],
+  ['nombre', 0.00, 529, 96, 0], ['nombre', 0.25, 833, 156, 1], ['nombre', 0.48, 600, 236, 1],
+  ['enlace', 0.00, 600, 236, 0], ['enlace', 0.12, 600, 312, 1], ['enlace', 0.80, 666, 374, 1],
+  ['permitir', 0.00, 666, 374, 0], ['permitir', 0.70, 520, 420, 1],
+  ['conectado', 0.00, 520, 420, 0], ['conectado', 1.0, 760, 560, 0],
+  ['pedido', 0.00, 760, 560, 0], ['pedido', 0.15, 500, 585, 1],
+  ['anuncio', 0.00, 900, 560, 0], ['anuncio', 0.55, 438, 338, 1], ['anuncio', 1.0, 470, 380, 0],
+];
+const PTS = RUTA.map(([e, f, x, y, c]) => ({ t: S(e).start + f * S(e).dur, x, y, c }));
+const EVENTS = [];
+PTS.forEach(p => { if (p.c) EVENTS.push({ t: p.t, k: 'click' }); });
+ESC.forEach((e, i) => { if (i) EVENTS.push({ t: e.start, k: 'whoosh' }); });
+EVENTS.push({ t: S('conectado').start + .35, k: 'stamp' });
+EVENTS.push({ t: S('gancho').start + 1.0, k: 'pop' }, { t: S('gancho').start + 1.35, k: 'pop' }, { t: S('gancho').start + 1.7, k: 'pop' });
+['extras'].forEach(id => [0.08, 0.36, 0.64].forEach(f => EVENTS.push({ t: S(id).start + f * S(id).dur, k: 'pop' })));
+EVENTS.push({ t: S('cierre').start + S('cierre').dur * 0.30, k: 'pop' }, { t: S('anuncio').start + S('anuncio').dur * 0.62, k: 'ding' });
+// tecleo
+const TECLEO = [['nombre', .52, .86], ['enlace', .16, .72], ['pedido', .18, .88]];
+TECLEO.forEach(([e, a, b]) => { const s = S(e); for (let t = s.start + a * s.dur; t < s.start + b * s.dur; t += .075) EVENTS.push({ t, k: 'key' }); });
+window.EVENTS = EVENTS.sort((a, b) => a.t - b.t);
+
+function cursor(t) {
+  let a = PTS[0], b = PTS[0];
+  for (let i = 0; i < PTS.length; i++) { if (PTS[i].t <= t) { a = PTS[i]; b = PTS[i + 1] || PTS[i]; } }
+  const u = b.t > a.t ? eio(seg(t, a.t, b.t)) : 1;
+  const x = lerp(a.x, b.x, u), y = lerp(a.y, b.y, u);
+  let rip = 0, rx = 0, ry = 0;
+  PTS.forEach(p => { if (p.c && t >= p.t && t < p.t + .45) { rip = (t - p.t) / .45; rx = p.x; ry = p.y; } });
+  const press = rip > 0 && rip < .3 ? .85 : 1;
+  $('cursor').style.transform = `translate(${x - 4}px,${y - 2}px) scale(${press})`;
+  const r = $('ripple'); r.style.opacity = rip ? 1 - rip : 0; r.style.transform = `translate(${rx - 30}px,${ry - 30}px) scale(${.3 + rip * 1.2})`;
+  return { x, y };
+}
+
+/* ---------- cámara (sigue lo importante) ---------- */
+// [escena, fracción, centroX, centroY, zoom]
+const CAMS = [
+  ['gancho', 0, 500, 312, 1], ['ajustes', 0.0, 500, 312, 1], ['ajustes', 0.25, 330, 300, 1.25], ['ajustes', 0.7, 520, 200, 1.45],
+  ['nombre', 0.15, 640, 220, 1.35], ['nombre', 0.6, 520, 240, 1.75], ['enlace', 0.15, 520, 310, 1.75], ['enlace', 0.75, 640, 360, 1.6],
+  ['permitir', 0.1, 500, 312, 1.15], ['permitir', 0.6, 500, 400, 1.55], ['conectado', 0.1, 560, 230, 1.35], ['conectado', 0.9, 560, 240, 1.25],
+  ['pedido', 0.1, 520, 560, 1.5], ['pedido', 0.85, 520, 560, 1.5], ['anuncio', 0.0, 650, 90, 1.4], ['anuncio', 0.15, 420, 260, 1.45], ['anuncio', 0.55, 380, 300, 1.7], ['anuncio', 0.95, 380, 300, 1.6],
+  ['extras', 0.3, 500, 312, 1], ['cierre', 1, 500, 312, 1],
+].map(([e, f, x, y, z]) => ({ t: S(e).start + f * S(e).dur, x, y, z }));
+function camara(t) {
+  let a = CAMS[0], b = CAMS[0];
+  for (let i = 0; i < CAMS.length; i++) if (CAMS[i].t <= t) { a = CAMS[i]; b = CAMS[i + 1] || CAMS[i]; }
+  const u = b.t > a.t ? eio(seg(t, a.t, b.t)) : 1;
+  const z = lerp(a.z, b.z, u), cx = lerp(a.x, b.x, u), cy = lerp(a.y, b.y, u);
+  let tx = 500 - cx * z, ty = 312.5 - cy * z;
+  tx = cl(tx, 1000 - 1000 * z, 0); ty = cl(ty, 625 - 625 * z, 0);
+  $('cam').style.transform = `translate(${tx}px,${ty}px) scale(${z})`;
+}
+
+/* ---------- subtítulos (suben desde una máscara) ---------- */
+function subs(t) {
+  const c = CAPS.find(c => t >= c.t0 && t < c.t1 + .05);
+  const el = $('caps');
+  if (!c) { el.innerHTML = ''; return; }
+  const u = eo(seg(t, c.t0, c.t0 + .18));
+  const largo = c.w.join(' ').length, fz = largo > 19 ? 19 / largo : 1;
+  el.innerHTML = `<div style="overflow:hidden;padding:.12em 0;font-size:${fz}em"><div style="transform:translateY(${(1 - u) * 100}%)">${c.w.map((w, k) => `<span class="w ${c.hl.includes(k) ? 'h' : ''}">${w}</span>`).join('')}</div></div>`;
+}
+
+/* ---------- capas ---------- */
+function gancho(t) {
+  const s = S('gancho'), lt = t - s.start, el = $('hook');
+  const fin = seg(lt, s.dur - .55, s.dur); // las fichas vuelan a la pantalla
+  if (t > s.start + s.dur) { el.innerHTML = ''; return; }
+  const tz = (PC ? 190 : 205) * U, cy = PC ? H * .36 : H * .3, sp = tz + (PC ? 170 : 110) * U;
+  const xs = [W / 2 - sp, W / 2, W / 2 + sp];
+  const fly = eio(fin), tgtX = LX + LW / 2, tgtY = LY + LH / 2;
+  const tile = (i, cls, inner, ap) => {
+    const a = back(seg(lt, ap, ap + .35)); const x = lerp(xs[i], tgtX, fly), y = lerp(cy, tgtY, fly), sc = a * (1 - fly * .75);
+    return `<div class="tile ${cls}" style="width:${tz}px;height:${tz}px;left:${x - tz / 2}px;top:${y - tz / 2}px;transform:scale(${sc});opacity:${1 - fly * .9};font-size:${tz * .3}px;">${inner}</div>`;
+  };
+  const sy = (x, txt, ap) => `<div class="sym" style="left:${x - 40 * U}px;width:${80 * U}px;top:${cy - 50 * U}px;font-size:${86 * U}px;opacity:${seg(lt, ap, ap + .2) * (1 - fly)}">${txt}</div>`;
+  const ty = PC ? H * .56 : H * .5, fs = (PC ? 104 : 118) * U;
+  const l1 = eo(seg(lt, 1.9, 2.25)), l2 = eo(seg(lt, 2.15, 2.5));
+  el.innerHTML = tile(0, 't1', 'IA<small style="position:absolute;bottom:-1.35em;font-size:.42em;font-weight:700">Claude</small>', .55)
+    + sy((xs[0] + xs[1]) / 2, '+', .85) + tile(1, 't2', '', 1.0) + sy((xs[1] + xs[2]) / 2, '=', 1.25)
+    + `<div class="tile" style="width:${tz}px;height:${tz}px;left:${lerp(xs[2], tgtX, fly) - tz / 2}px;top:${lerp(cy, tgtY, fly) - tz / 2}px;transform:scale(${back(seg(lt, 1.6, 1.95)) * (1 - fly * .75)});font-size:${tz * .62}px;box-shadow:none;opacity:${1 - fly}">🔥</div>`
+    + `<div class="big" style="top:${ty}px;font-size:${fs}px;opacity:${1 - fly}"><span class="mask"><span style="transform:translateY(${(1 - l1) * 105}%)">Tu IA publica</span></span><span class="mask"><span class="red" style="transform:translateY(${(1 - l2) * 105}%)">tus anuncios</span></span></div>`;
+}
+
+function portatil(t) {
+  const g = S('gancho'), c = S('cierre');
+  const ap = eo(seg(t, g.start + g.dur - .45, g.start + g.dur + .25));           // aparece
+  const sa = eio(seg(t, c.start + c.dur * .12, c.start + c.dur * .32));             // se va al cierre
+  const sc = lerp(.55, 1, ap) * lerp(1, .35, sa);
+  $('lap').style.transform = `translateY(${(1 - ap) * 120 * U + sa * -150 * U}px) scale(${sc}) rotateX(${(1 - ap) * 25}deg)`;
+  $('lap').style.opacity = ap * (1 - sa);
+}
+
+function chips(t) {
+  const s = S('extras'), el = $('chips');
+  if (t < s.start || t > s.start + s.dur + .4) { el.innerHTML = ''; return; }
+  const lt = (t - s.start) / s.dur;
+  const items = PC ? [['🔎 Busca productos', W * .2, H * .25], ['💲 Cambia precios', W * .8, H * .45], ['✅ Marca vendido', W * .22, H * .62]]
+                   : [['🔎 Busca productos', W * .34, H * .22], ['💲 Cambia precios', W * .66, H * .43], ['✅ Marca vendido', W * .38, H * .64]];
+  const salir = eio(seg(t, s.start + s.dur, s.start + s.dur + .4));
+  el.innerHTML = items.map(([txt, x, y], i) => {
+    const a = back(seg(lt, .08 + i * .28, .08 + i * .28 + .14));
+    return `<div class="chip" style="font-size:${(PC ? 50 : 58) * U}px;left:${x}px;top:${y}px;transform:translate(-50%,-50%) scale(${a * (1 - salir)}) rotate(${(i % 2 ? 3 : -3)}deg)">${txt}</div>`;
+  }).join('');
+}
+
+function sello(t) {
+  const s = S('conectado'), a = seg(t, s.start + .35, s.start + .6), out = seg(t, s.start + s.dur - .3, s.start + s.dur);
+  const st = $('stamp');
+  st.style.opacity = a > 0 ? 1 - out : 0;
+  st.style.left = '50%'; st.style.top = (PC ? H * .5 : LY + LH * .55) + 'px';
+  st.style.transform = `translate(-50%,-50%) rotate(-9deg) scale(${a > 0 ? lerp(2.6, 1, eo(a)) : 0})`;
+}
+
+function cierre(t) {
+  const s = S('cierre'), lt = t - s.start, el = $('close');
+  if (t < s.start + s.dur * .15) { el.innerHTML = ''; return; }
+  const u = (t - s.start) / s.dur;
+  const lg = back(seg(u, .2, .36)), cm = back(seg(u, .3, .44)), rg = eo(seg(u, .5, .62)), ln = eo(seg(u, .7, .8));
+  const lw = (PC ? 760 : 880) * U;
+  el.innerHTML = `<img src="assets/logo-sumiago-light.png" style="position:absolute;left:50%;top:${PC ? H * .1 : H * .2}px;width:${lw}px;transform:translateX(-50%) scale(${lg})">`
+    + `<div style="position:absolute;left:50%;top:${PC ? H * .38 : H * .42}px;transform:translate(-50%,0) scale(${cm});background:#fff;border-radius:${40 * U}px;padding:${26 * U}px ${44 * U}px;display:flex;gap:${20 * U}px;align-items:center;box-shadow:0 20px 50px rgba(225,6,0,.45);border:${6 * U}px solid #e10600"><span style="font-size:${70 * U}px">💬</span><div style="text-align:left"><div style="font-size:${34 * U}px;color:#52525b;font-weight:700">Comenta</div><div style="font-size:${92 * U}px;font-weight:900;color:#e10600;line-height:1">SUMIAGO</div></div></div>`
+    + `<div style="position:absolute;left:0;right:0;top:${PC ? H * .6 : H * .6}px;text-align:center;color:#fff;font-weight:800;font-size:${(PC ? 50 : 56) * U}px;opacity:${rg};transform:translateY(${(1 - rg) * 30 * U}px)">Regístrate gratis en<br><span style="font-size:1.45em;font-weight:900;color:#fff;background:#e10600;padding:0 .3em;border-radius:.15em;display:inline-block;margin-top:.15em;transform:scale(${lerp(.8, 1, ln)})">sumiago.com</span></div>`;
+}
+
+/* ---------- vista de la pantalla según el tiempo ---------- */
+function pantalla(t) {
+  const L = id => (t - S(id).start) / S(id).dur;
+  const typ = (txt, u) => txt.slice(0, Math.round(txt.length * cl(u)));
+  let h;
+  if (t < S('ajustes').start) h = V.home();
+  else if (t < S('nombre').start) h = L('ajustes') < .3 ? V.home() : L('ajustes') < .8 ? V.ajustes() : V.conectores();
+  else if (t < S('enlace').start) { const u = L('nombre'); h = u < .25 ? V.conectores() : V.modal(typ('Sumiago', seg(u, .52, .86)), '', u < .48 ? 0 : 1); }
+  else if (t < S('permitir').start) { const u = L('enlace'); h = V.modal('Sumiago', typ('https://sumiago.com/claude/mcp', seg(u, .16, .72)), u < .12 ? 0 : u < .8 ? 2 : 0); }
+  else if (t < S('conectado').start) h = V.permitir();
+  else if (t < S('pedido').start) h = V.conectado();
+  else if (t < S('anuncio').start) { const u = L('pedido'); const P = 'Publica en Sumiago mi nevera Samsung a 800.000 pesos en Soacha'; h = u < .92 ? V.chat('', 0, typ(P, seg(u, .18, .86))) : V.chat(P, 0); }
+  else { const u = L('anuncio'); h = V.chat('Publica en Sumiago mi nevera Samsung a 800.000 pesos en Soacha', u < .1 ? 0 : u < .22 ? 1 : u < .62 ? 2 : 4); }
+  vista(h);
+  // flecha que señala (Configuración, Conectores, Agregar, Permitir)
+  const A = [['ajustes', .05, .3, 95, 175], ['ajustes', .62, .8, 430, 30], ['nombre', .05, .25, 790, 70], ['enlace', .72, .8, 600, 295], ['permitir', .35, .7, 226, 330]];
+  const ar = $('arrow'); let on = 0;
+  A.forEach(([e, a, b, x, y]) => { const u = L(e); if (u >= a && u < b) { on = 1; const k = Math.sin((u - a) * 18) * 6; ar.style.transform = `translate(${x + k}px,${y + k}px)`; } });
+  ar.style.opacity = on;
+}
+
+window.render = function (t) {
+  pantalla(t); camara(t); cursor(t); portatil(t); gancho(t); chips(t); sello(t); cierre(t); subs(t);
+  const c = S('cierre'), fl = seg(t, c.start + c.dur * .12, c.start + c.dur * .2);
+  $('flash').style.opacity = fl > 0 && fl < 1 ? (1 - Math.abs(fl * 2 - 1)) * .55 : 0;
+  $('cursor').style.opacity = t > S('ajustes').start && t < S('extras').start ? 1 : 0;
+  $('glow').style.transform = `translate(-50%,-50%) scale(${1 + .05 * Math.sin(t * 1.3)})`;
+};
+window.render(0);
+</script></body></html>

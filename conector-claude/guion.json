@@ -1,0 +1,16 @@
+{
+  "titulo": "Claude + Sumiago (Día 79)",
+  "voz": "bd35c17b29c54d3e9d2663863a28d212",
+  "escenas": [
+    {"id": "gancho",    "voz": "Tu inteligencia artificial ya puede publicar tus anuncios en Sumiago.", "sub": "Tu IA ya publica tus *anuncios* en Sumiago"},
+    {"id": "ajustes",   "voz": "Paso uno: en Claude entra a Configuración y luego a Conectores.", "sub": "*Paso uno* · Configuración → Conectores"},
+    {"id": "nombre",    "voz": "Toca Agregar conector personalizado, y de nombre escribe Sumiago.", "sub": "Agregar conector · nombre *Sumiago*"},
+    {"id": "enlace",    "voz": "En el enlace pega sumiago punto com, barra claude, barra mcp, y toca Agregar.", "sub": "Pega *sumiago.com/claude/mcp*"},
+    {"id": "permitir",  "voz": "Se abre Sumiago: inicias sesión con tu cuenta y tocas Permitir.", "sub": "Inicia sesión y toca *Permitir*"},
+    {"id": "conectado", "voz": "Y listo. Claude ya está conectado a Sumiago.", "sub": "Y listo · *conectado*"},
+    {"id": "pedido",    "voz": "Ahora solo le escribes: publica mi nevera Samsung a ochocientos mil pesos en Soacha.", "sub": "Solo *escríbele* lo que vendes"},
+    {"id": "anuncio",   "voz": "Claude te arma el anuncio con título, descripción y precio. Tú solo subes la foto y publicas.", "sub": "Te arma el *anuncio* · tú subes la foto"},
+    {"id": "extras",    "voz": "También busca productos por ti, cambia precios y marca lo que ya vendiste.", "sub": "Busca · cambia precios · marca *vendido*"},
+    {"id": "cierre",    "voz": "¿Quieres que te ayude a conectarlo? Comenta SUMIAGO y regístrate gratis en sumiago punto com.", "sub": "Comenta *SUMIAGO*"}
+  ]
+}
