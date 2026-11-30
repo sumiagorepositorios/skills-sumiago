@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:H;src:local('Inter Display Black'),local('Inter Black'),url(fonts/InterDisplay-Black.otf)}
+@font-face{font-family:HB;src:local('Inter Display ExtraBold'),local('Inter ExtraBold'),url(fonts/InterDisplay-ExtraBold.otf)}
+@font-face{font-family:M;src:local('Inter Medium'),url(fonts/Inter-Medium.otf)}
+@font-face{font-family:S;src:local('Crimson Text SemiBold Italic'),url(fonts/CrimsonText-SemiBoldItalic.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0a0a0a}
+#bg{position:absolute;inset:0}
+#stage{position:absolute;inset:0;font-family:M;color:#f4f4f4}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:360px;transform-origin:50% 40%}
+.lft{align-items:flex-start;padding-left:90px}
+.l{display:block;overflow:hidden;line-height:1.02;padding:0 6px 10px}
+.w{display:inline-block;will-change:transform}
+.big{font-family:H;font-size:190px;letter-spacing:-6px;line-height:.92}
+.mid{font-family:HB;font-size:104px;letter-spacing:-3px}
+.sm{font-family:M;font-size:58px;color:#9a9a9a}
+.ser{font-family:S;font-size:150px;color:#ff3b30;letter-spacing:-1px}
+.red{color:#ff2a1f}
+.box{background:#e10600;color:#fff;padding:0 22px;border-radius:14px}
+.strike{position:relative}
+.strike i{position:absolute;left:-10px;top:52%;height:16px;background:#ff2a1f;border-radius:8px}
+.card{background:#151515;border:2px solid #262626;border-radius:34px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.cur{position:absolute;width:70px;height:70px;z-index:50}
+.cur span{position:absolute;left:46px;top:52px;background:#e10600;color:#fff;font:700 26px M;padding:4px 12px;border-radius:8px;white-space:nowrap}
+.caret{display:inline-block;width:10px;background:#ff2a1f;margin-left:6px;vertical-align:-8px}
+.mono{font-family:'DejaVu Sans Mono',monospace}
+.light{color:#111}
+</style></head>
+<body><div id="bg"></div><div id="stage"></div>
+<script src="dur.js"></script>
+<script>
+const W=1080,H=1920;
+const C=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const P=(t,a,b)=>C((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const bo=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+
+// mask reveal: words slide up from inside their line
+function L(words,t,t0,cls='',st=.07){
+  let i=0;
+  const html=words.split('|').map(w=>{
+    const k=eo(P(t,t0+i*st,t0+i*st+.38));i++;
+    return `<span class="w" style="transform:translateY(${(1-k)*115}%)">${w}</span>`;
+  }).join(' ');
+  return `<span class="l ${cls}">${html}</span>`;
+}
+function typed(s,t,t0,cps=18){const n=Math.floor(C((t-t0)*cps,0,s.length));return s.slice(0,n)}
+function caret(t,h=60,on=true){return on?`<span class="caret" style="height:${h}px;opacity:${Math.floor(t*2.4)%2?0:1}"></span>`:''}
+function cursor(x,y,label='Tú',sc=1){
+  return `<div class="cur" style="left:${x}px;top:${y}px;transform:scale(${sc})"><svg width="70" height="70" viewBox="0 0 24 24"><path d="M3 2l16 9-7 1.6-3.4 6.4z" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/></svg><span>${label}</span></div>`;
+}
+function strikeW(t,t0,dur=.3){return `<i style="width:calc(${eio(P(t,t0,t0+dur))*100}% + 20px)"></i>`}
+function lerp(a,b,k){return a+(b-a)*k}
+
+const scenes=[
+// 0 Doña Carmen hace las mejores tortas de su barrio
+{d:3.4,f:t=>`<div class="sc">
+   ${L('Doña|Carmen',t,0,'mid')}
+   ${L('hace|las|mejores',t,.2,'sm')}
+   <span class="l big" style="margin-top:8px"><span class="w box" style="transform:scale(${bo(P(t,.45,.85))}) rotate(${(1-eo(P(t,.45,.9)))*-8}deg)">TORTAS</span></span>
+   ${L('<span class="ser">de su barrio.</span>',t,.75,'')}
+   <div class="card" style="width:620px;height:520px;margin-top:60px;position:relative;overflow:hidden;transform:translateY(${(1-eo(P(t,.7,1.2)))*400}px);background:linear-gradient(160deg,#2a0c10,#151515)">
+     <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:${300+10*Math.sin(t*3)}px">🎂</div>
+     ${[0,1,2,3,4].map(i=>{const k=P(t,1.2+i*.15,1.9+i*.15);return `<div style="position:absolute;left:${80+i*110}px;top:${110+(i%2)*60-k*40}px;font-size:54px;opacity:${k*(1-P(t,2.6+i*.1,3.2))};transform:scale(${bo(k)})">✨</div>`}).join('')}
+     <div style="position:absolute;left:30px;bottom:26px;background:rgba(17,17,17,.7);color:#fff;font:800 30px HB;padding:10px 22px;border-radius:16px">Tortas Doña Carmen</div>
+   </div>
+  </div>`},
+// 1 pero solo las ven sus amigos
+{d:3.4,f:t=>{const likes=Math.min(3,Math.floor(P(t,.9,1.8)*4));
+ return `<div class="sc">
+   ${L('Pero|en|sus|redes',t,0,'sm')}
+   ${L('solo|las|ven',t,.2,'mid')}
+   <span class="l big" style="font-size:150px"><span class="w box" style="transform:scale(${bo(P(t,.5,.9))})">SUS AMIGOS</span></span>
+   <div class="card" style="width:760px;margin-top:70px;padding:30px;transform:translateY(${(1-eo(P(t,.6,1.1)))*400}px)">
+     <div style="display:flex;align-items:center;gap:18px"><div style="width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#e10600,#555)"></div><div><div style="font:800 34px HB">carmen.tortas</div><div style="font:500 24px M;color:#888">hace 2 días</div></div></div>
+     <div style="height:300px;border-radius:22px;margin:24px 0;background:linear-gradient(160deg,#2a2a2a,#151515);display:flex;align-items:center;justify-content:center;font-size:170px">🎂</div>
+     <div style="display:flex;align-items:center;gap:20px;font:800 44px HB"><span style="color:#ff2a1f">♥</span> ${likes} <span style="font:500 30px M;color:#888">Me gusta</span>
+       <div style="margin-left:auto;display:flex">${['A','L','R'].map((c,i)=>`<div style="width:62px;height:62px;border-radius:50%;margin-left:-14px;border:4px solid #151515;background:${['#555','#777','#999'][i]};color:#fff;font:800 28px HB;display:flex;align-items:center;justify-content:center;transform:scale(${bo(P(t,1+i*.25,1.3+i*.25))})">${c}</div>`).join('')}</div></div>
+   </div>
+   <div style="font:500 32px M;color:#888;margin-top:34px;opacity:${P(t,2.2,2.6)}">Ana, Luis y la tía Rosa… y nadie más</div>
+  </div>`}},
+// 2 descubrió los Anuncios Clasificados de Sumiago
+{d:3.2,f:t=>`<div class="sc" style="padding-top:420px">
+   ${L('Un|día|descubrió',t,0,'sm')}
+   ${L('ANUNCIOS',t,.2,'big')}
+   <span class="l"><span class="w ser" style="font-size:190px;transform:translateY(${(1-eo(P(t,.4,.85)))*115}%)">Clasificados</span></span>
+   ${L('de|<span class="red">Sumiago</span>',t,.6,'mid')}
+   <div style="margin-top:80px;font-size:${220*bo(P(t,1,1.5))}px;transform:rotate(${-10+6*Math.sin(t*6)}deg)">📣</div>
+  </div>`},
+// 3 escribió un título
+{d:3.2,f:t=>`<div class="sc">
+   <div class="box" style="font:800 40px HB;padding:8px 24px;transform:scale(${bo(P(t,0,.35))})">PASO 1</div>
+   ${L('Un',t,.15,'mid')}
+   ${L('título',t,.3,'big')}
+   <div class="card" style="width:920px;margin-top:80px;padding:40px;transform:translateY(${(1-eo(P(t,.4,.9)))*300}px)">
+     <div style="font:700 32px M;color:#aaa;margin-bottom:18px">Título del anuncio</div>
+     <div style="border:3px solid #e10600;border-radius:20px;padding:26px 28px;font:800 50px HB;min-height:120px">${typed('Tortas por encargo Doña Carmen',t,.8,16)}${caret(t,50,t<3)}</div>
+     <div style="text-align:right;font:500 26px M;color:#777;margin-top:12px">${typed('Tortas por encargo Doña Carmen',t,.8,16).length} / 70</div>
+   </div>
+  </div>`},
+// 4 descripción, foto real y enlace
+{d:4.4,f:t=>{const fld=(lab,html,a,ok)=>`<div style="margin-bottom:26px;opacity:${P(t,a-.3,a)};transform:translateY(${(1-eo(P(t,a-.3,a)))*40}px)"><div style="display:flex;align-items:center;gap:14px;font:700 30px M;color:#aaa;margin-bottom:12px">${lab}<span style="margin-left:auto;width:44px;height:44px;border-radius:50%;background:#16a34a;color:#fff;font:800 28px M;display:flex;align-items:center;justify-content:center;transform:scale(${bo(P(t,ok,ok+.3))})">✓</span></div><div style="border:2px solid #333;border-radius:18px;padding:20px 24px;font:700 38px HB;min-height:84px">${html}</div></div>`;
+ return `<div class="sc" style="padding-top:300px">
+   ${L('PASOS|2,|3|y|4',t,0,'mid')}
+   <div class="card" style="width:940px;margin-top:50px;padding:40px">
+     ${fld('2. Qué vendes',typed('Tortas para cumpleaños y bodas',t,.5,22),.4,1.9)}
+     ${fld('3. Foto real',`<span style="display:inline-flex;align-items:center;gap:16px"><span style="font-size:54px">🎂</span>${typed('foto-tortas.jpg',t,2.1,20)}</span>`,2,2.9)}
+     ${fld('4. Enlace de tu página',`<span class="mono" style="font-size:36px">${typed('carmentortas.com',t,3.1,18)}</span>`,3,4)}
+   </div>
+  </div>`}},
+// 5 enviar y en 5 minutos al aire
+{d:3.6,f:t=>{const pr=eio(P(t,1.1,2.5)),aire=t>2.6;
+ return `<div class="sc">
+   ${L('Tocó',t,0,'mid')}
+   <div style="margin-top:30px;background:#e10600;color:#fff;border-radius:22px;padding:30px 60px;font:800 56px HB;transform:scale(${t>.7&&t<.9?.92:bo(P(t,.1,.5))})">Enviar a revisión</div>
+   <div style="position:relative;width:420px;height:420px;margin-top:80px">
+     <svg width="420" height="420" viewBox="0 0 100 100" style="transform:rotate(-90deg)"><circle cx="50" cy="50" r="44" fill="none" stroke="#262626" stroke-width="8"/><circle cx="50" cy="50" r="44" fill="none" stroke="${aire?'#16a34a':'#e10600'}" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="${276.5*(1-pr)}"/></svg>
+     <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><div style="font:900 130px H">${aire?'✓':Math.max(0,5-Math.floor(pr*5))}</div><div style="font:700 34px M;color:#888">${aire?'publicado':'minutos'}</div></div>
+   </div>
+   <span class="l big" style="margin-top:50px"><span class="w box" style="background:#16a34a;transform:scale(${bo(P(t,2.6,3))})">¡AL AIRE!</span></span>
+  </div>${cursor(lerp(980,720,eio(P(t,.2,.7))),lerp(1500,520,eio(P(t,.2,.7))),'Carmen',t>.7&&t<.9?.85:1)}`}},
+// 6 así aparece: foto, título y Contáctame
+{d:4.0,f:t=>{const pulse=t>2.6?1+.05*Math.sin((t-2.6)*10):1;
+ return `<div class="sc" style="padding-top:250px">
+   ${L('Así|aparece',t,0,'mid')}
+   <div style="width:820px;margin-top:50px;background:#fff;border:5px solid #e10600;border-radius:44px;padding:26px;color:#111;transform:translateY(${(1-eo(P(t,.3,.8)))*500}px)">
+     <div style="height:440px;border-radius:30px;background:linear-gradient(160deg,#fbcfe8,#fde68a);position:relative;display:flex;align-items:center;justify-content:center;font-size:250px;box-shadow:inset 0 0 0 ${t>.9&&t<1.6?8:0}px #e10600">🎂
+       <div style="position:absolute;left:24px;bottom:24px;background:rgba(17,17,17,.65);color:#fff;font:800 32px HB;padding:10px 24px;border-radius:18px">carmentortas</div></div>
+     <div style="font:900 52px H;margin:26px 6px 10px;letter-spacing:-1px;background:${t>1.5&&t<2.3?'#fee2e2':'transparent'};border-radius:12px">Tortas por encargo Doña Carmen</div>
+     <div style="font:500 34px M;color:#333;margin:0 6px 20px">Tortas para cumpleaños y bodas</div>
+     <div style="display:inline-block;margin:0 6px 26px;background:#f2f2f2;border-radius:12px;padding:10px 18px" class="mono"><span style="font-size:30px">carmentortas.com</span></div>
+     <div style="background:#25D366;color:#fff;border-radius:22px;padding:26px;text-align:center;font:800 44px HB;transform:scale(${pulse});box-shadow:0 12px 30px rgba(37,211,102,.4)">◉ Contáctame</div>
+     <div style="background:#e10600;color:#fff;border-radius:22px;padding:26px;text-align:center;font:800 44px HB;margin-top:16px">Visitar sitio web ↗</div>
+   </div>
+  </div>`}},
+// 7 Andrés buscaba un regalo y tocó Contáctame
+{d:3.8,f:t=>{const tap=P(t,2.4,3.0);
+ return `<div class="sc">
+   ${L('Esa|misma|tarde,',t,0,'sm')}
+   ${L('<span class="red">Andrés</span>',t,.2,'big')}
+   ${L('buscaba|un|<span class="ser" style="font-size:120px">regalo</span>|🎁',t,.4,'mid')}
+   <div style="width:760px;margin-top:70px;background:#fff;border:4px solid #e10600;border-radius:36px;padding:22px;color:#111;position:relative;transform:translateY(${(1-eo(P(t,.9,1.4)))*500}px)">
+     <div style="display:flex;gap:22px;align-items:center"><div style="width:220px;height:160px;border-radius:22px;background:linear-gradient(160deg,#fbcfe8,#fde68a);display:flex;align-items:center;justify-content:center;font-size:110px">🎂</div>
+       <div style="font:900 40px H;line-height:1.1">Tortas por encargo Doña Carmen</div></div>
+     <div style="background:#25D366;color:#fff;border-radius:20px;padding:22px;text-align:center;font:800 40px HB;margin-top:20px;transform:scale(${t>2.4&&t<2.6?.94:1})">◉ Contáctame</div>
+     ${tap>0&&tap<1?`<div style="position:absolute;left:${300-90*tap}px;top:${210-90*tap}px;width:${180*tap}px;height:${180*tap}px;border-radius:50%;border:8px solid rgba(37,211,102,${1-tap})"></div>`:''}
+   </div>
+  </div>${cursor(lerp(1000,520,eio(P(t,1.5,2.4))),lerp(1850,1050,eio(P(t,1.5,2.4))),'Andrés',t>2.4&&t<2.6?.85:1)}`}},
+// 8 WhatsApp
+{d:4.2,f:t=>{const msg='Hola, me interesa tu negocio que vi en sumiago.com';
+ return `<div class="sc" style="padding-top:280px">
+   ${L('A|Carmen|le|llegó',t,0,'sm')}
+   ${L('un|<span style="color:#25D366">WhatsApp</span>',t,.2,'mid')}
+   <div style="width:760px;height:900px;margin-top:50px;border-radius:60px;border:10px solid #333;background:#0b141a;overflow:hidden;position:relative;transform:translateY(${(1-eo(P(t,.3,.8)))*600}px)">
+     <div style="background:#1f2c34;padding:30px 34px;display:flex;align-items:center;gap:20px"><div style="width:70px;height:70px;border-radius:50%;background:#555;color:#fff;font:800 32px HB;display:flex;align-items:center;justify-content:center">A</div><div><div style="font:800 36px HB;color:#fff">Andrés</div><div style="font:500 24px M;color:#8aa">en línea</div></div></div>
+     <div style="position:absolute;left:30px;top:180px;max-width:560px;background:#1f2c34;color:#e9edef;border-radius:0 26px 26px 26px;padding:24px 28px;font:600 38px M;line-height:1.3;opacity:${P(t,.9,1.1)};transform:scale(${bo(P(t,.9,1.2))});transform-origin:0 0">${typed(msg,t,1.1,24)}${t<3.2&&t>1?caret(t,36):''}<div style="font:500 22px M;color:#8aa;text-align:right;margin-top:8px">4:12 p. m.</div></div>
+     <div style="position:absolute;right:30px;top:520px;max-width:520px;background:#005c4b;color:#e9edef;border-radius:26px 0 26px 26px;padding:24px 28px;font:600 38px M;opacity:${P(t,3.3,3.5)};transform:scale(${bo(P(t,3.3,3.6))});transform-origin:100% 0">¡Claro! ¿Para cuándo la necesitas? 🎂</div>
+   </div>
+   <div style="position:absolute;right:120px;top:${560+0*t}px;width:110px;height:110px;border-radius:50%;background:#25D366;color:#fff;font:900 54px H;display:flex;align-items:center;justify-content:center;transform:scale(${bo(P(t,.8,1.1))*(t<2.8?1:1-P(t,2.8,3.1))})">1</div>
+  </div>`}},
+// 9 panel: impresiones y clics
+{d:3.8,f:t=>{const n=(v,a)=>Math.round(v*eo(P(t,a,a+1.4)));
+ return `<div class="sc">
+   ${L('Y|en|su|panel|ve',t,0,'sm')}
+   ${L('quién|la|<span class="ser" style="font-size:120px">vio</span>',t,.2,'mid')}
+   <div class="card" style="width:940px;margin-top:60px;padding:40px;transform:translateY(${(1-eo(P(t,.4,.9)))*400}px)">
+     <div style="font:800 34px HB;color:#aaa;margin-bottom:26px">Mis anuncios clasificados</div>
+     <div style="display:flex;gap:20px">${[['Impresiones',n(640,.7),'#111'],['Clics',n(38,1.6),'#111'],['CTR',(n(59,2.2)/10).toFixed(1)+'%','#e10600']].map(([l,v,c],i)=>`<div style="flex:1;border-radius:24px;padding:26px 18px;background:${i==0?'#e10600':'#1f1f1f'};text-align:center"><div style="font:900 72px H;color:#fff">${v}</div><div style="font:600 28px M;color:${i==0?'#fee2e2':'#999'}">${l}</div></div>`).join('')}</div>
+     <div style="display:flex;align-items:flex-end;gap:12px;height:260px;margin-top:40px;border-bottom:2px solid #333">${[30,45,38,60,52,75,68,90,82,100].map((h,i)=>`<div style="flex:1;height:${h*eo(P(t,1+i*.12,1.5+i*.12))}%;background:${i==9?'#e10600':'#555'};border-radius:10px 10px 0 0"></div>`).join('')}</div>
+   </div>
+  </div>`}},
+// 10 gratis con tu membresía
+{d:4.2,f:t=>`<div class="sc">
+   ${L('Publicar|es',t,0,'mid')}
+   <span class="l big"><span class="w box" style="transform:scale(${bo(P(t,.3,.7))}) rotate(${(1-eo(P(t,.3,.75)))*-8}deg)">GRATIS</span></span>
+   ${L('con|tu|<span class="ser" style="font-size:120px">membresía</span>',t,.6,'mid')}
+   <div style="display:flex;gap:30px;margin-top:80px">${[['Mensual','1','anuncio','#1f1f1f','📅',1.4],['Anual','12','anuncios','#e10600','👑',2.4]].map(([a,n,s,bg,ic,d])=>`<div class="card" style="width:420px;padding:44px 20px;text-align:center;background:${bg};border-color:${bg=='#e10600'?'#e10600':'#262626'};transform:scale(${bo(P(t,d,d+.4))})"><div style="font-size:70px">${ic}</div><div style="font:800 46px HB;margin-top:10px">${a}</div><div style="font:900 170px H;line-height:1">${n}</div><div style="font:600 36px M;color:${bg=='#e10600'?'#fee2e2':'#999'}">${s}</div></div>`).join('')}</div>
+  </div>`},
+// 11 tu negocio merece que lo descubran (light)
+{d:2.8,light:true,f:t=>`<div class="sc" style="padding-top:600px">
+   ${L('Tu|negocio|merece',t,0,'mid light')}
+   ${L('que|lo',t,.2,'mid light')}
+   <span class="l big" style="font-size:150px"><span class="w box" style="transform:scale(${bo(P(t,.45,.85))})">DESCUBRAN</span></span>
+  </div>`},
+// 12 entra a Clasificados y publica el tuyo hoy (light)
+{d:3.4,light:true,f:t=>`<div class="sc" style="padding-top:440px">
+   ${L('Entra|a',t,0,'mid light')}
+   ${L('CLASIFICADOS',t,.15,'big light" style="font-size:150px;letter-spacing:-5px')}
+   <span class="l"><span class="w ser" style="font-size:130px;color:#e10600;transform:translateY(${(1-eo(P(t,.45,.85)))*115}%)">en sumiago.com</span></span>
+   ${L('y|publica|el|tuyo',t,1.0,'mid light')}
+   <div style="margin-top:50px;display:flex;align-items:center;gap:28px;transform:scale(${bo(P(t,1.6,2.0))})"><div style="width:120px;height:120px;border-radius:30px;border:8px solid #111;display:flex;align-items:center;justify-content:center;font:900 90px H;color:#e10600">${t>2.2?'✓':''}</div><div style="font:900 190px H;letter-spacing:-6px;color:#111">HOY</div></div>
+  </div>`},
+// 13 logo (sin voz)
+{d:3.2,light:true,end:true,f:t=>`<div class="sc" style="padding-top:0;justify-content:center">
+   <img src="logo-sumiago.png" style="width:900px;transform:scale(${bo(P(t,.1,.6))})">
+   ${L('Publica|tu|<span class="ser" style="font-size:88px;color:#e10600">negocio</span>',t,.6,'light" style="font-family:HB;font-size:84px;letter-spacing:-2px')}
+   <div style="margin-top:50px;background:#e10600;color:#fff;border-radius:999px;padding:26px 64px;font:800 50px HB;transform:scale(${bo(P(t,.9,1.3))})">LINK EN MI PERFIL</div>
+  </div>`},
+];
+if(window.DUR)scenes.forEach((s,i)=>{if(DUR[i])s.d=DUR[i];if(window.K&&K[i])s.k=K[i]});
+let acc=0;for(const s of scenes){s.s=acc;acc+=s.d}
+window.TOTAL=acc;
+const bg=document.getElementById('bg'),st=document.getElementById('stage');
+window.render=function(T){
+  let i=scenes.findIndex(s=>T<s.s+s.d);if(i<0)i=scenes.length-1;
+  const s=scenes[i],t=T-s.s;
+  // light/dark background with crossfade at scene boundary
+  const L1=!!s.light;
+  const glowY=1250+Math.sin(T*.6)*120, glowX=540+Math.cos(T*.4)*160;
+  bg.style.background=L1?`radial-gradient(900px 900px at ${glowX}px ${glowY}px, rgba(225,6,0,.10), transparent 70%), #f1f1f1`
+     :`radial-gradient(1000px 1000px at ${glowX}px ${glowY}px, rgba(225,6,0,.33), transparent 70%), #0a0a0a`;
+  const exit=s.end?0:P(t,s.d-.2,s.d), ent=1-P(t,0,.12);
+  const push=1+0.035*(t/s.d);
+  st.innerHTML=`<div style="position:absolute;inset:0;transform:scale(${push}) translateY(${-exit*140+ent*60}px);filter:blur(${exit*22+ent*14}px);opacity:${1-exit*0.9}">${s.f(t*(s.k||1))}</div>`;
+};
+render(0);
+</script></body></html>
