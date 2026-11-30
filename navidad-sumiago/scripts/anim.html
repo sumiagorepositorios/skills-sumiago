@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:H;src:local('Inter Display Black'),local('Inter Black')}
+@font-face{font-family:HB;src:local('Inter Display ExtraBold'),local('Inter ExtraBold')}
+@font-face{font-family:M;src:local('Inter Medium')}
+@font-face{font-family:S;src:local('Crimson Text SemiBold Italic')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0a0a0a}
+#bg,#snow,#cam,#ly,#ui{position:absolute;inset:0}
+#cam{transform-origin:540px 1120px}
+.ab{position:absolute}
+.ln{position:absolute;left:60px;right:60px;text-align:center;font-family:HB;color:#fff;letter-spacing:-2px;line-height:1.08}
+.lm{display:inline-block;overflow:hidden;vertical-align:top;padding:0 4px 8px}
+.lw{display:inline-block}
+.r{color:#ff2a1f}.g{color:#ffd166}
+.chip{position:absolute;background:#151515;border:2px solid #2a2a2a;border-radius:999px;color:#fff;font:800 40px HB;padding:16px 34px;white-space:nowrap;display:flex;align-items:center;gap:14px}
+.card{background:#151515;border:2px solid #262626;border-radius:34px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.ctr{display:flex;align-items:center;justify-content:center}
+</style></head>
+<body><div id="bg"></div><div id="cam"></div><div id="snow"></div><div id="ly"></div><div id="ui"></div>
+<script src="lineas.js"></script>
+<script>
+const C=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const P=(t,a,b)=>C((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const bo=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const lerp=(a,b,k)=>a+(b-a)*k;
+const RED='#e10600',GOLD='#ffd166';
+
+// ---------- tiempos de la letra ----------
+// LINES: [{b,txt,t}] (t = segundo en que empieza a cantarse)
+const LN=LINES.map((l,i)=>({...l}));
+LN.forEach((l,i)=>{const nx=i+1<LN.length?LN[i+1].t:l.t+4.2;l.e=Math.min(nx,l.t+5.5);l.w=l.txt.split(' ');});
+const NB=13, BS=[];  // inicio de cada bloque (0.6 s antes de cantar su primera línea)
+for(let b=0;b<NB;b++){const f=LN.find(l=>l.b===b);BS[b]=b===0?0:f.t-0.7;}
+const END=171.2; BS[NB]=END;
+const BL=b=>LN.filter(l=>l.b===b);
+// tiempo de la palabra j de la línea k del bloque b (relativo al bloque)
+function wt(b,k,j){const l=BL(b)[k];const n=l.w.length;return l.t-BS[b]+(l.e-l.t)*0.82*(j/n);}
+function lt(b,k){return BL(b)[k].t-BS[b]}
+
+// ---------- palabras destacadas ----------
+const KEY=/^(¡?Sumiago[.,!]*|Sumiago\.com[.,]*|Navidad[.,!]*|IA[.,]*|WhatsApp|membresía|anual|Doce|uno[.!]*|marketing[.,]*|florece\.|despegar\.|brillar,|especial[.,]*)$/i;
+
+// ---------- letra con máscara ----------
+function lyrics(T){
+  let i=-1;for(let k=0;k<LN.length;k++)if(T>=LN[k].t-0.25)i=k;
+  let h='';
+  const fs=74;
+  for(let k=Math.max(0,i-1);k<=i;k++){
+    const l=LN[k],cur=k===i;
+    const out=cur?0:eo(P(T,LN[i].t-0.25,LN[i].t+0.25));
+    const y=cur?360:lerp(360,250,out);
+    const n=l.w.length;
+    const words=l.w.map((w,j)=>{
+      const tw=l.t-0.25+(l.e-l.t)*0.82*(j/n);
+      const k1=eo(P(T,tw,tw+0.32));
+      const sung=P(T,tw+0.05,tw+0.3);
+      const key=KEY.test(w.replace(/[¡!]/g,'').length?w:w);
+      const col=key?`color:${sung>.5?'#ff2a1f':'#fff'}`:`color:rgba(255,255,255,${0.55+0.45*sung})`;
+      return `<span class="lm"><span class="lw" style="transform:translateY(${(1-k1)*135}%);${col}">${w}</span></span>`;
+    }).join(' ');
+    const sc=cur?1:lerp(1,.62,out);
+    h+=`<div class="ln" style="top:${y}px;font-size:${fs}px;opacity:${cur?1:1-out*.75};transform:scale(${sc});transform-origin:50% 0">${words}</div>`;
+    if(cur&&T>l.e+0.4&&k===LN.length-1){}
+  }
+  return h;
+}
+
+// ---------- nieve ----------
+function snow(T){
+  let h='';
+  for(let i=0;i<70;i++){
+    const sp=40+(i*37)%60, x0=(i*157)%1080, ph=(i*0.61)%1;
+    const y=((T*sp+ph*2200)%2200)-140;
+    const x=x0+Math.sin(T*0.8+i)*30;
+    const s=3+(i%5)*2;
+    h+=`<div class="ab" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;border-radius:50%;background:#fff;opacity:${0.25+(i%4)*0.12}"></div>`;
+  }
+  return h;
+}
+
+// ---------- objeto que se transforma (héroe) ----------
+// forma de cada bloque: x,y (centro), w,h, r(radio), rot, bg
+const HS=[
+ {x:540,y:840,w:120,h:120,r:60,rot:0,bg:GOLD},        //0 estrella del árbol
+ {x:540,y:1130,w:470,h:860,r:60,rot:0,bg:'#111111'},      //1 celular
+ {x:540,y:1180,w:560,h:440,r:30,rot:0,bg:RED},         //2 regalo
+ {x:540,y:1000,w:300,h:300,r:150,rot:0,bg:GOLD},       //3 campana (círculo)
+ {x:540,y:1120,w:820,h:620,r:40,rot:0,bg:'#151515'},   //4 calendario
+ {x:540,y:1110,w:700,h:880,r:44,rot:0,bg:'#ffffff'},      //5 anuncio
+ {x:540,y:1250,w:760,h:120,r:20,rot:0,bg:RED},         //6 escalera (peldaño)
+ {x:540,y:1180,w:560,h:440,r:30,rot:0,bg:RED},         //7 regalo
+ {x:540,y:1130,w:820,h:700,r:44,rot:0,bg:'#151515'},   //8 tarjeta membresía
+ {x:540,y:1100,w:240,h:240,r:120,rot:0,bg:GOLD},       //9 campana / cohete
+ {x:540,y:1120,w:180,h:180,r:90,rot:0,bg:RED},         //10 fuegos / flor
+ {x:540,y:1120,w:900,h:200,r:100,rot:0,bg:RED},        //11 barra URL
+ {x:540,y:1000,w:300,h:300,r:150,rot:0,bg:'#ffffff'},     //12 logo final
+];
+function mixc(a,b,k){const p=c=>[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];const A=p(a),B=p(b);return `rgb(${A.map((v,i)=>Math.round(lerp(v,B[i],k))).join(',')})`}
+function hero(b,t,inner,ov={}){
+  const a=HS[Math.max(0,b-1)],z=HS[b],k=b===0?1:eio(P(t,0,.75));
+  const s={};for(const q of ['x','y','w','h','r','rot'])s[q]=lerp(a[q],z[q],k);
+  Object.assign(s,ov);
+  const spin=b===0?0:Math.sin(k*Math.PI)*12;
+  return `<div class="ab" style="left:${s.x-s.w/2}px;top:${s.y-s.h/2}px;width:${s.w}px;height:${s.h}px;border-radius:${s.r}px;background:${ov.bg||mixc(a.bg,z.bg,k)};transform:rotate(${s.rot+spin}deg) scale(${ov.sc||1});overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.5)">
+     <div style="position:absolute;inset:0;opacity:${b===0?1:P(t,.55,.9)}">${inner||''}</div></div>`;
+}
+const beat=(t,t0)=>1+0.07*Math.exp(-Math.max(0,t-t0)*7)*(t>=t0?1:0);
+
+// ---------- elementos ----------
+function star(x,y,s,rot=0,op=1){return `<svg class="ab" style="left:${x-s/2}px;top:${y-s/2}px;opacity:${op};transform:rotate(${rot}deg)" width="${s}" height="${s}" viewBox="0 0 100 100"><path d="M50 4l13 30 33 3-25 22 8 33-29-17-29 17 8-33L4 37l33-3z" fill="${GOLD}"/></svg>`}
+function logo(x,y,w,op=1,sc=1){return `<img class="ab" src="logo-sumiago.png" style="left:${x-w/2}px;top:${y-w*0.2}px;width:${w}px;opacity:${op};transform:scale(${sc})">`}
+function avatar(x,y,s,c,l){return `<div class="ab ctr" style="left:${x-s/2}px;top:${y-s/2}px;width:${s}px;height:${s}px;border-radius:50%;background:${c};color:#fff;font:800 ${s*.42}px HB;border:5px solid #0a0a0a">${l}</div>`}
+function waBtn(w,fs,pulse=1){return `<div style="background:#25D366;color:#fff;border-radius:22px;padding:22px;text-align:center;font:800 ${fs}px HB;transform:scale(${pulse});box-shadow:0 12px 30px rgba(37,211,102,.35)">◉ Contáctame</div>`}
+
+// ---------- bloques ----------
+const B=[];
+// 0 Llegó diciembre: árbol, luces en cadena, casa
+B[0]=(t,T)=>{
+  const tree=eo(P(t,.2,1.4));
+  let h='';
+  // casa
+  const hk=eo(P(t,lt(0,2)-.3,lt(0,2)+.5));
+  h+=`<div class="ab" style="left:120px;top:${1520+(1-hk)*500}px;width:300px;height:230px;background:#1b1b1b;border:3px solid #333;border-radius:14px"><div class="ab" style="left:110px;top:70px;width:80px;height:80px;background:${hk>.9?GOLD:'#333'};border-radius:8px;box-shadow:0 0 ${hk>.9?60:0}px ${GOLD}"></div></div>
+     <div class="ab" style="left:100px;top:${1380+(1-hk)*500}px;width:0;height:0;border-left:170px solid transparent;border-right:170px solid transparent;border-bottom:150px solid #e10600"></div>`;
+  // árbol: 3 capas que crecen encadenadas
+  [[1240,360,0],[1080,300,.25],[940,230,.5]].forEach(([y,w,d])=>{const k=eo(P(t,.2+d,.9+d));
+    h+=`<div class="ab" style="left:${640-w/2}px;top:${y}px;width:0;height:0;border-left:${w/2*k}px solid transparent;border-right:${w/2*k}px solid transparent;border-bottom:${300*k}px solid #f1f1f1;transform:translateX(${(1-k)*w/2}px)"></div>`;});
+  h+=`<div class="ab" style="left:615px;top:1540px;width:50px;height:${70*tree}px;background:#555"></div>`;
+  // luces que se encienden una tras otra (cadena) sobre la línea 0
+  const pts=[];for(let i=0;i<16;i++){const row=Math.floor(i/6);const yy=1010+row*170+ (i%6)*22;const xx=640+((i%6)-2.5)*(70+row*20);pts.push([xx,yy]);}
+  pts.forEach(([x,y],i)=>{const on=P(t,lt(0,0)+.2+i*.12,lt(0,0)+.35+i*.12);const tw=.6+.4*Math.sin(T*6+i);
+    h+=`<div class="ab" style="left:${x-14}px;top:${y-14}px;width:28px;height:28px;border-radius:50%;background:${on>.5?(i%2?RED:GOLD):'#444'};box-shadow:0 0 ${on*30*tw}px ${i%2?RED:GOLD}"></div>`;});
+  // sueños: estrellas que suben (línea 1)
+  for(let i=0;i<5;i++){const k=P(t,lt(0,1)+i*.25,lt(0,1)+2.2+i*.25);if(k>0&&k<1)h+=star(300+i*130,1500-k*900,40+i*6,k*200,1-k);}
+  // motivos: flechas "avanzar" (línea 3)
+  const ak=eo(P(t,lt(0,3),lt(0,3)+.8));
+  h+=`<div class="ab" style="left:700px;top:1580px;font:900 120px H;color:${RED};opacity:${ak};transform:translateX(${(1-ak)*-200}px)">➜</div>`;
+  // héroe: estrella en la punta
+  h+=hero(0,t,'',{x:640,y:900,w:130*bo(P(t,1.2,1.7)),h:130*bo(P(t,1.2,1.7)),r:65,rot:T*30,bg:GOLD});
+  h+=star(640,900,150*bo(P(t,1.2,1.7)),T*30);
+  return h;
+};
+// 1 Hoy tengo un espacio: celular, video, IA
+B[1]=(t,T)=>{
+  const c=HS[1];
+  let inner=`<div class="ab" style="left:24px;top:24px;right:24px;bottom:24px;border-radius:44px;background:#0d0d0d;overflow:hidden">`;
+  // crecer: barras
+  const g=P(t,lt(1,0),lt(1,0)+1.5);
+  inner+=`<div class="ab" style="left:40px;right:40px;top:60px;display:flex;align-items:flex-end;gap:14px;height:200px">${[30,48,40,66,58,85].map((v,i)=>`<div style="flex:1;height:${v*eo(C(g*1.6-i*.12))}%;background:${i==5?RED:'#444'};border-radius:8px 8px 0 0"></div>`).join('')}</div>`;
+  // ideas: bombillos encadenados
+  for(let i=0;i<3;i++){const k=bo(P(t,lt(1,1)+i*.2,lt(1,1)+.4+i*.2));inner+=`<div class="ab" style="left:${60+i*120}px;top:300px;font-size:${70*k}px">💡</div>`;}
+  // video
+  const vk=eo(P(t,lt(1,2),lt(1,2)+.6));
+  inner+=`<div class="ab ctr" style="left:40px;right:40px;top:440px;height:220px;border-radius:26px;background:linear-gradient(135deg,#2a0a0a,#111);transform:scale(${vk})"><div class="ctr" style="width:110px;height:110px;border-radius:50%;background:${RED};font-size:54px;color:#fff">▶</div><div class="ab" style="left:20px;bottom:16px;right:20px;height:8px;background:#333;border-radius:4px"><div style="height:100%;width:${C((t-lt(1,2))/3)*100}%;background:${RED};border-radius:4px"></div></div></div>`;
+  // IA
+  const ik=bo(P(t,lt(1,3)+.6,lt(1,3)+1.1));
+  inner+=`<div class="ab ctr" style="left:40px;right:40px;top:690px;height:110px;border-radius:24px;border:3px solid ${RED};color:#fff;font:900 56px H;transform:scale(${ik})">✦ IA crea</div>`;
+  inner+='</div>';
+  return hero(1,t,inner,{sc:beat(t,lt(1,0))*beat(t,lt(1,2))});
+};
+// 2 coro: regalo que se abre, logo, #1
+function giftScene(b,t,T){
+  let h='';
+  const open=eo(P(t,lt(b,0)+.3,lt(b,0)+1));
+  // cinta
+  const inner=`<div class="ab" style="left:250px;top:0;width:60px;height:100%;background:${GOLD}"></div>`;
+  h+=hero(b,t,inner,{y:1250,h:lerp(440,360,0)});
+  // tapa
+  h+=`<div class="ab" style="left:${230}px;top:${980-open*330}px;width:620px;height:110px;border-radius:24px;background:#b80500;transform:rotate(${-open*24}deg);opacity:${P(t,.6,.9)}"><div class="ab" style="left:280px;top:0;width:60px;height:100%;background:${GOLD}"></div></div>`;
+  // logo que sale
+  const lk=eo(P(t,lt(b,0)+.6,lt(b,0)+1.4));
+  h+=`<div class="ab ctr" style="left:190px;top:${1050-lk*420}px;width:700px;height:260px;background:#fff;border-radius:40px;opacity:${lk};transform:scale(${lerp(.4,1,lk)})"><img src="logo-sumiago.png" style="width:560px"></div>`;
+  // #1
+  const nk=bo(P(t,lt(b,1)+1.3,lt(b,1)+1.8));
+  h+=`<div class="ab ctr" style="left:790px;top:560px;width:200px;height:200px;border-radius:50%;background:${GOLD};color:#111;font:900 92px H;transform:scale(${nk}) rotate(${(1-C(nk))*-90}deg)">#1</div>`;
+  // brillar: estrellas
+  for(let i=0;i<8;i++){const k=P(t,lt(b,2)+i*.1,lt(b,2)+1.2+i*.1);if(k>0&&k<1){const a=i/8*Math.PI*2;h+=star(540+Math.cos(a)*420*eo(k),700+Math.sin(a)*240*eo(k),50,k*300,1-k*k);}}
+  // emprendedores
+  const av=['#e10600','#555','#777','#b80500','#999'];
+  for(let i=0;i<5;i++){const k=bo(P(t,lt(b,3)+i*.15,lt(b,3)+.45+i*.15));h+=`<div class="ab" style="transform:scale(${k});transform-origin:${190+i*175}px 1600px">${avatar(190+i*175,1600,130,av[i],'ABCDE'[i])}</div>`;}
+  return h;
+}
+B[2]=(t,T)=>giftScene(2,t,T);
+// 3 ¡Sumiago llegó Navidad! campana + 4 chips encadenados
+B[3]=(t,T)=>{
+  let h='';
+  const sw=Math.sin(T*7)*18*(t>lt(3,0)?1:0);
+  h+=`<div class="ab" style="left:390px;top:760px;width:300px;height:330px;transform-origin:150px 0;transform:rotate(${sw}deg)">
+     <div class="ab" style="left:0;top:0;width:300px;height:300px;background:${GOLD};border-radius:150px 150px 40px 40px"></div>
+     <div class="ab" style="left:110px;top:270px;width:80px;height:80px;border-radius:50%;background:#b8860b"></div></div>`;
+  h+=hero(3,t,'',{x:540,y:745,w:lerp(HS[2].w,40,eio(P(t,0,.75))),h:lerp(HS[2].h,40,eio(P(t,0,.75))),r:20,bg:'#c49a2c'});
+  // ondas de sonido
+  for(let i=0;i<3;i++){const k=((T*1.2+i/3)%1);if(t>lt(3,0))h+=`<div class="ab" style="left:${540-180-k*200}px;top:${920-180-k*200}px;width:${360+k*400}px;height:${360+k*400}px;border-radius:50%;border:6px solid rgba(225,6,0,${1-k})"></div>`;}
+  // lugar especial: pin
+  const pk=bo(P(t,lt(3,1)+.4,lt(3,1)+.9));
+  h+=`<div class="ab ctr" style="left:420px;top:1240px;width:240px;height:120px;border-radius:60px;background:#fff;color:#111;font:900 44px H;transform:scale(${pk})">⭐ Tu lugar</div>`;
+  // chips sincronizados con palabras
+  const ch=[['📤','Comparte'],['📢','Publica'],['🎓','Aprende'],['📈','Crece']];
+  ch.forEach(([e,s],i)=>{const k=bo(P(t,wt(3,2,i),wt(3,2,i)+.35));const x=i%2?560:90,y=1440+Math.floor(i/2)*150;
+    h+=`<div class="chip" style="left:${x}px;top:${y}px;width:430px;justify-content:center;transform:scale(${k});background:${i==3?RED:'#151515'}">${e} ${s}</div>`;});
+  // nunca se detiene: barra infinita
+  const nk=P(t,lt(3,3),lt(3,3)+3);
+  h+=`<div class="ab" style="left:120px;top:1760px;width:840px;height:16px;border-radius:8px;background:#222;opacity:${P(t,lt(3,3),lt(3,3)+.3)}"><div style="width:${nk*100}%;height:100%;background:${RED};border-radius:8px"></div></div>`;
+  return h;
+};
+// 4 Tareas diarias
+B[4]=(t,T)=>{
+  let inner=`<div class="ab" style="left:40px;top:30px;font:900 52px H;color:#fff">📅 Tareas Diarias</div>`;
+  for(let i=0;i<14;i++){const d=lt(4,0)+.15+i*.13;const k=bo(P(t,d,d+.3));const done=t>d+.3;
+    inner+=`<div class="ab ctr" style="left:${40+(i%7)*108}px;top:${120+Math.floor(i/7)*110}px;width:92px;height:92px;border-radius:20px;background:${done?RED:'#262626'};color:#fff;font:800 36px HB;transform:scale(${k})">${done?'✓':i+1}</div>`;}
+  // video que inspira
+  const vk=eo(P(t,lt(4,1),lt(4,1)+.6));
+  inner+=`<div class="ab" style="left:40px;top:360px;width:360px;height:220px;border-radius:24px;background:linear-gradient(135deg,#3a0b0b,#151515);transform:translateY(${(1-vk)*300}px)"><div class="ab ctr" style="left:125px;top:55px;width:110px;height:110px;border-radius:50%;background:${RED};color:#fff;font-size:50px">▶</div></div>`;
+  // marketing + IA
+  const mk=bo(P(t,wt(4,2,1),wt(4,2,1)+.4)), ik=bo(P(t,wt(4,2,5),wt(4,2,5)+.4));
+  inner+=`<div class="ab ctr" style="left:430px;top:360px;width:350px;height:100px;border-radius:24px;background:${RED};color:#fff;font:900 44px H;transform:scale(${mk})">Marketing</div>`;
+  inner+=`<div class="ab ctr" style="left:430px;top:480px;width:350px;height:100px;border-radius:24px;border:3px solid ${GOLD};color:${GOLD};font:900 44px H;transform:scale(${ik})">✦ Videos IA</div>`;
+  let h=hero(4,t,inner);
+  // poco a poco se da a conocer: ojos / vistas suben
+  const ck=P(t,lt(4,3),lt(4,3)+2.5);
+  h+=`<div class="ab ctr" style="left:240px;top:1500px;width:600px;height:150px;border-radius:30px;background:#fff;color:#111;font:900 70px H;opacity:${P(t,lt(4,3),lt(4,3)+.3)};transform:scale(${bo(P(t,lt(4,3),lt(4,3)+.5))})">👀 ${Math.round(eo(ck)*1250).toLocaleString('es')}</div>`;
+  return h;
+};
+// 5 Anuncio + WhatsApp (cámara sigue al avión) + página
+B[5]=(t,T)=>{
+  const ty=(s,t0,cps=22)=>s.slice(0,Math.floor(C((t-t0)*cps,0,s.length)));
+  let inner=`<div class="ab ctr" style="left:24px;top:24px;right:24px;height:380px;border-radius:30px;background:linear-gradient(160deg,#fde2e2,#ffd8a8);font-size:${200*bo(P(t,lt(5,0)+.3,lt(5,0)+.8))}px">🛍️</div>
+   <div class="ab" style="left:34px;top:430px;right:34px;font:900 52px H;color:#111">${ty('Tu Negocio',lt(5,0)+.3,14)}</div>
+   <div class="ab" style="left:34px;top:500px;right:34px;font:500 32px M;color:#444">${ty('Descripción de lo que vendes',lt(5,0)+1,24)}</div>
+   <div class="ab" style="left:24px;right:24px;top:600px">${waBtn(0,46,t>lt(5,1)&&t<lt(5,2)?1+.05*Math.sin(t*10):1)}</div>
+   <div class="ab ctr" style="left:24px;right:24px;top:730px;height:100px;border-radius:22px;background:${RED};color:#fff;font:800 42px HB">Visitar sitio web ↗</div>`;
+  // cámara: sigue al avión de papel del botón al celular (línea 1)
+  const fk=eio(P(t,lt(5,1)+.6,lt(5,1)+2.4));
+  const px=lerp(540,1700,fk),py=lerp(1430,900,fk)-Math.sin(fk*Math.PI)*300;
+  const cam=C(fk*1.4)*1160*(1-eio(P(t,lt(5,2)-.2,lt(5,2)+.8)));
+  let h=`<div class="ab" style="left:0;top:0;width:3000px;height:1920px;transform:translateX(${-cam}px)">`;
+  h+=hero(5,t,inner,{sc:beat(t,lt(5,1))});
+  if(fk>0&&fk<1)h+=`<div class="ab" style="left:${px-50}px;top:${py-50}px;font-size:100px;transform:rotate(${-20+fk*30}deg)">✈️</div>`;
+  // celular con WhatsApp
+  const mk=P(t,lt(5,1)+2,lt(5,1)+2.4);
+  h+=`<div class="ab" style="left:1450px;top:600px;width:520px;height:900px;border-radius:60px;border:10px solid #333;background:#0b141a;overflow:hidden">
+     <div style="background:#1f2c34;padding:30px;font:800 38px HB;color:#fff">◉ WhatsApp</div>
+     <div class="ab" style="left:24px;top:170px;right:60px;background:#1f2c34;color:#e9edef;border-radius:0 26px 26px 26px;padding:24px;font:600 36px M;opacity:${mk};transform:scale(${bo(mk)});transform-origin:0 0">Hola, me interesa tu negocio que vi en sumiago.com</div></div>`;
+  h+='</div>';
+  // página propia + clientes (línea 2-3)
+  const pk=eo(P(t,lt(5,2)+.2,lt(5,2)+.8));
+  if(pk>0){
+    h+=`<div class="ab card" style="left:140px;top:${1640+(1-pk)*400}px;width:800px;height:150px;display:flex;align-items:center;gap:20px;padding:0 30px"><div style="font:900 40px H;color:${RED}">🌐</div><div style="font:800 40px HB;color:#fff">sumiago.com/<span style="color:${RED}">tunombre</span></div></div>`;
+    for(let i=0;i<4;i++){const k=bo(P(t,lt(5,3)+.3+i*.2,lt(5,3)+.7+i*.2));h+=`<div class="ab" style="transform:scale(${k});transform-origin:${180+i*240}px 450px">${avatar(180+i*240,450,0,'#555','')}</div>`;}
+  }
+  return h;
+};
+// 6 Comunidad, rangos, escalera, futuro digital
+B[6]=(t,T)=>{
+  let h='';
+  // red de avatares conectados
+  const nodes=[[220,800],[540,700],[860,800],[330,1000],[750,1000],[540,920]];
+  const nk=P(t,lt(6,0),lt(6,0)+1.6);
+  nodes.forEach(([x,y],i)=>{nodes.slice(i+1).forEach(([x2,y2],j)=>{if((i+j)%2)return;const k=C(nk*2-i*.2);h+=`<svg class="ab" style="left:0;top:0" width="1080" height="1920"><line x1="${x}" y1="${y}" x2="${lerp(x,x2,k)}" y2="${lerp(y,y2,k)}" stroke="#444" stroke-width="5"/></svg>`;});});
+  nodes.forEach(([x,y],i)=>{const k=bo(P(t,lt(6,0)+i*.12,lt(6,0)+.4+i*.12));h+=`<div class="ab" style="transform:scale(${k});transform-origin:${x}px ${y}px">${avatar(x,y,i==5?130:100,i==5?RED:['#555','#777','#999','#666','#888'][i],'❤')}</div>`;});
+  // escalera de rangos (encadenada) y avatar que sube
+  const steps=['Bronce','Plata','Oro','Platino','Corona'];
+  steps.forEach((s,i)=>{const k=eo(P(t,lt(6,1)+i*.18,lt(6,1)+.5+i*.18));
+    h+=`<div class="ab ctr" style="left:${90+i*180}px;top:${1700-i*90-k*0}px;width:170px;height:${80+i*90}px;border-radius:14px 14px 0 0;background:${i==4?GOLD:RED};opacity:${k};transform:translateY(${(1-k)*200}px);color:${i==4?'#111':'#fff'};font:800 26px HB;align-items:flex-start;padding-top:14px">${s}</div>`;});
+  const ck=eio(P(t,lt(6,2),lt(6,2)+2.6));const si=Math.min(4,Math.floor(ck*5));
+  h+=`<div class="ab" style="opacity:${P(t,lt(6,1)+.6,lt(6,1)+1)};left:${175+ck*720-50}px;top:${1700-si*90-120-Math.abs(Math.sin(ck*5*Math.PI))*40}px">${avatar(50,50,100,'#fff','<span style="color:#e10600">Tú</span>')}</div>`;
+  // héroe = primer peldaño morph
+  h+=hero(6,t,'',{y:1800,h:24,w:940,r:12,bg:'#2a2a2a'});
+  // futuro digital: grid
+  const fk=P(t,lt(6,3),lt(6,3)+1);
+  if(fk>0)h+=`<div class="ab" style="left:0;top:540px;width:1080px;height:140px;opacity:${fk};background:repeating-linear-gradient(90deg,rgba(225,6,0,.35) 0 4px,transparent 4px 60px);"></div>`;
+  return h;
+};
+B[7]=(t,T)=>{
+  let h=giftScene(7,t,T);
+  // oportunidades: puertas/estrellas extra
+  for(let i=0;i<3;i++){const k=bo(P(t,lt(7,3)+i*.2,lt(7,3)+.5+i*.2));h+=`<div class="ab ctr" style="left:${150+i*290}px;top:1760px;width:200px;height:90px;border-radius:20px;background:${GOLD};color:#111;font:800 34px HB;transform:scale(${k})">✨ Nueva</div>`;}
+  return h;
+};
+// 8 Membresía mensual / anual
+B[8]=(t,T)=>{
+  let inner='';
+  const m=eo(P(t,lt(8,0),lt(8,0)+.6)),a=eo(P(t,lt(8,1),lt(8,1)+.6));
+  inner+=`<div class="ab ctr" style="left:40px;top:${60+(1-m)*600}px;width:340px;height:420px;border-radius:30px;background:#222;flex-direction:column;color:#fff"><div style="font-size:70px">📅</div><div style="font:800 46px HB">Mensual</div><div style="font:600 30px M;color:#aaa;margin-top:8px">Para comenzar</div></div>`;
+  inner+=`<div class="ab ctr" style="left:410px;top:${30+(1-a)*640}px;width:370px;height:480px;border-radius:30px;background:${RED};flex-direction:column;color:#fff;transform:scale(${1+.04*Math.sin(T*4)*(t>lt(8,1)+.6?1:0)})"><div style="font-size:80px">👑</div><div style="font:900 56px H">Anual</div><div style="font:600 30px M;color:#ffe;margin-top:8px">Todo el año</div></div>`;
+  // doce anuncios contador
+  const ck=P(t,wt(8,2,0),wt(8,2,0)+1.4);
+  inner+=`<div class="ab ctr" style="left:40px;right:40px;top:540px;height:130px;border-radius:26px;background:#0d0d0d;color:#fff;font:900 70px H;opacity:${P(t,wt(8,2,0)-.1,wt(8,2,0)+.2)}">📣 ${Math.max(1,Math.round(eo(ck)*12))} <span style="font:700 38px HB;color:#aaa;margin-left:16px">anuncios</span></div>`;
+  let h=hero(8,t,inner);
+  // anillo del año sin interrupciones
+  const yk=P(t,lt(8,3),lt(8,3)+3);
+  if(yk>0){h+=`<svg class="ab" style="left:370px;top:1500px" width="340" height="340" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#262626" stroke-width="9"/><circle cx="50" cy="50" r="40" fill="none" stroke="${RED}" stroke-width="9" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="${251*(1-yk)}" transform="rotate(-90 50 50)"/><text x="50" y="57" fill="#fff" text-anchor="middle" font-family="H" font-size="22">${Math.max(1,Math.ceil(yk*12))}/12</text></svg>`;}
+  return h;
+};
+// 9 Campanas, corazón, casa, cohete (cámara sigue al cohete)
+B[9]=(t,T)=>{
+  let h='';
+  const rk=eio(P(t,lt(9,3),lt(9,3)+2.6));   // despegue
+  const cam=rk*900;
+  h+=`<div class="ab" style="left:0;top:0;width:1080px;height:1920px;transform:translateY(${cam}px)">`;
+  for(let i=0;i<2;i++){const sw=Math.sin(T*7+i*Math.PI)*20*(t>lt(9,0)?1:0);
+    h+=`<div class="ab" style="left:${230+i*400}px;top:700px;width:220px;height:240px;transform-origin:110px 0;transform:rotate(${sw}deg) scale(${bo(P(t,.3+i*.2,.7+i*.2))})"><div class="ab" style="left:0;top:0;width:220px;height:220px;background:${GOLD};border-radius:110px 110px 30px 30px"></div><div class="ab" style="left:80px;top:200px;width:60px;height:60px;border-radius:50%;background:#b8860b"></div></div>`;}
+  const hk=bo(P(t,lt(9,1)+.5,lt(9,1)+1));
+  h+=`<div class="ab" style="left:440px;top:1020px;font-size:${170*hk*(1+.06*Math.sin(T*8))}px">❤️</div>`;
+  const ck=eo(P(t,lt(9,2),lt(9,2)+.6));
+  h+=`<div class="ab" style="left:160px;top:${1500+(1-ck)*500}px;width:260px;height:200px;background:#1b1b1b;border:3px solid #333;border-radius:12px"><div class="ab" style="left:90px;top:60px;width:80px;height:80px;background:${GOLD};border-radius:8px"></div></div><div class="ab" style="left:140px;top:${1370+(1-ck)*500}px;width:0;height:0;border-left:150px solid transparent;border-right:150px solid transparent;border-bottom:130px solid ${RED}"></div>`;
+  h+='</div>';
+  // cohete: héroe que se transforma y la cámara lo sigue
+  const ry=lerp(1500,900,rk);
+  const shake=rk>0&&rk<1?Math.sin(T*60)*4:0;
+  h+=`<div class="ab" style="left:${660+shake}px;top:${ry-rk*0}px;font-size:${200*bo(P(t,lt(9,2)+.4,lt(9,2)+.9))}px;transform:rotate(-45deg)">🚀</div>`;
+  if(rk>0){for(let i=0;i<8;i++){const k=(T*2+i/8)%1;h+=`<div class="ab" style="left:${700+Math.sin(i*3)*30}px;top:${ry+250+k*300}px;width:${50-k*30}px;height:${50-k*30}px;border-radius:50%;background:${i%2?GOLD:RED};opacity:${1-k}"></div>`;}}
+  return h+hero(9,t,'',{x:-500});
+};
+// 10 coro final: fuegos artificiales, logo, chips, flor
+B[10]=(t,T)=>{
+  let h='';
+  for(let f=0;f<4;f++){const t0=.1+f*.9;const k=P(t,t0,t0+1.4);if(k>0&&k<1){const cx=[300,780,540,220][f],cy=[800,700,1000,1100][f];for(let i=0;i<14;i++){const a=i/14*Math.PI*2;const r=eo(k)*240;h+=`<div class="ab" style="left:${cx+Math.cos(a)*r}px;top:${cy+Math.sin(a)*r+k*k*80}px;width:16px;height:16px;border-radius:50%;background:${i%2?GOLD:RED};opacity:${1-k}"></div>`;}}}
+  const lk=eo(P(t,lt(10,0),lt(10,0)+.7));
+  h+=`<div class="ab ctr" style="left:190px;top:${880+(1-lk)*300}px;width:700px;height:240px;background:#fff;border-radius:40px;opacity:${lk}"><img src="logo-sumiago.png" style="width:540px"></div>`;
+  const nk=bo(P(t,lt(10,1)+1,lt(10,1)+1.5));
+  h+=`<div class="ab ctr" style="left:790px;top:780px;width:180px;height:180px;border-radius:50%;background:${GOLD};color:#111;font:900 84px H;transform:scale(${nk})">#1</div>`;
+  const ch=[['📤','Comparte'],['📢','Publica'],['🎓','Aprende'],['📈','Crece']];
+  ch.forEach(([e,s],i)=>{const k=bo(P(t,wt(10,2,i),wt(10,2,i)+.35));h+=`<div class="chip" style="left:${i%2?560:90}px;top:${1220+Math.floor(i/2)*150}px;width:430px;justify-content:center;transform:scale(${k});background:${i==3?RED:'#151515'}">${e} ${s}</div>`;});
+  // flor que florece
+  const fk=eo(P(t,wt(10,3,5),wt(10,3,5)+1));
+  if(fk>0){for(let i=0;i<8;i++){const a=i/8*Math.PI*2;h+=`<div class="ab" style="left:${540-40+Math.cos(a)*70*fk}px;top:${1640-60+Math.sin(a)*70*fk}px;width:80px;height:120px;border-radius:50%;background:${RED};transform:rotate(${a*57+90}deg);opacity:${fk}"></div>`;}h+=`<div class="ab" style="left:500px;top:1600px;width:80px;height:80px;border-radius:50%;background:${GOLD};transform:scale(${fk})"></div>`;}
+  return h+hero(10,t,'',{x:-500});
+};
+// 11 Mejor Sumiago.com
+B[11]=(t,T)=>{
+  const ty=(s,t0,cps=16)=>s.slice(0,Math.floor(C((t-t0)*cps,0,s.length)));
+  let inner=`<div class="ctr" style="width:100%;height:100%;font:900 78px H;color:#fff;letter-spacing:-2px">🔍 ${ty('mejorsumiago.com',lt(11,0)-.1)}</div>`;
+  let h=hero(11,t,inner,{sc:beat(t,lt(11,0))*beat(t,lt(11,1))});
+  const k2=bo(P(t,lt(11,1),lt(11,1)+.5));
+  h+=`<div class="ab ctr" style="left:120px;top:1320px;width:840px;height:150px;border-radius:75px;background:#fff;color:#111;font:900 70px H;transform:scale(${k2})">sumiago.com ✓</div>`;
+  const nk=bo(P(t,lt(11,2)+1.2,lt(11,2)+1.8));
+  h+=`<div class="ab ctr" style="left:410px;top:1510px;width:260px;height:260px;border-radius:50%;background:${GOLD};color:#111;font:900 130px H;transform:scale(${nk})">#1</div>`;
+  return h;
+};
+// 12 Feliz Navidad, logo
+B[12]=(t,T)=>{
+  let h='';
+  const k=eo(P(t,.2,1));
+  h+=hero(12,t,'',{x:540,y:1000,w:lerp(900,960,k),h:lerp(200,420,k),r:lerp(100,60,k),bg:'#ffffff'});
+  h+=`<img class="ab" src="logo-sumiago.png" style="left:150px;top:890px;width:780px;opacity:${k};transform:scale(${bo(P(t,.3,.9))})">`;
+  const lk=bo(P(t,1.4,1.9));
+  h+=`<div class="ab ctr" style="left:240px;top:1300px;width:600px;height:120px;border-radius:60px;background:${RED};color:#fff;font:800 50px HB;transform:scale(${lk})">LINK EN MI PERFIL</div>`;
+  for(let i=0;i<6;i++){const s=P(t,.5+i*.15,1.3+i*.15);h+=star(150+i*156,700+Math.sin(i)*60,60*bo(s),T*40+i*30,s);}
+  return h;
+};
+
+// ---------- render ----------
+const bg=document.getElementById('bg'),cam=document.getElementById('cam'),sn=document.getElementById('snow'),ly=document.getElementById('ly'),ui=document.getElementById('ui');
+window.TOTAL=END;
+window.render=function(T){
+  let b=0;for(let i=0;i<NB;i++)if(T>=BS[i])b=i;
+  const t=T-BS[b];
+  const gx=540+Math.cos(T*.4)*160,gy=1300+Math.sin(T*.6)*140;
+  bg.style.background=`radial-gradient(1000px 1000px at ${gx}px ${gy}px, rgba(225,6,0,.30), transparent 70%), #0a0a0a`;
+  // cámara: acercamiento lento + golpe en cada línea
+  let bump=1;for(const l of LN){if(T>=l.t&&T<l.t+.4)bump=1+0.018*(1-(T-l.t)/.4);}
+  const push=1+0.04*(t/((BS[b+1]-BS[b])||1));
+  const ent=1-P(t,0,.35);
+  cam.style.transform=`scale(${push*bump})`;
+  cam.innerHTML=`<div style="position:absolute;inset:0;filter:blur(${ent*10}px)">${B[b](t,T)}</div>`;
+  sn.innerHTML=snow(T);
+  ly.innerHTML=lyrics(T);
+  ui.innerHTML=`<div class="ab" style="left:0;right:0;top:110px;text-align:center;font:800 34px HB;color:#fff;letter-spacing:6px;opacity:.85">🎄 MEJOR <span style="color:#ff2a1f">SUMIAGO</span>.COM</div>
+   <div class="ab" style="left:60px;right:60px;bottom:70px;height:8px;border-radius:4px;background:#222"><div style="height:100%;width:${T/END*100}%;background:${RED};border-radius:4px"></div></div>`;
+};
+render(0);
+</script></body></html>
