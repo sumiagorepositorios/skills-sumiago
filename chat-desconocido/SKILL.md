@@ -13,7 +13,8 @@ Copyright © Sumiago. Uso solo con autorización (ver LICENSE del repositorio).
 
 - Python 3.10+, FFmpeg y Google Chrome. `pip install playwright numpy pillow`
 - Fuentes Inter Display / Inter / Crimson Text y una fuente de emojis a color.
-- Tu clave de Fish Audio en `FISH_API_KEY` (nunca en los archivos). Voces: chica `65c2169f8afc4766a1dae5c6400e379e`, chico `ac3a6d071a1e402eb0455c69aa931d3b` (cámbialas en `voz.py`).
+- Tu clave de Fish Audio en `FISH_API_KEY` (nunca en los archivos). Voces: chica «chica» de Algodón De azúcar (https://fish.audio/m/65c2169f8afc4766a1dae5c6400e379e), chico «Chico» de Vale O (https://fish.audio/m/ac3a6d071a1e402eb0455c69aa931d3b); se cambian en `voz.py`.
+- El modelo a veces cambia el tono en una línea. Mide el tono de cada línea con `python ruta/scripts/f0.py` (chica ≈ 250 Hz, chico ≈ 138 Hz) y rehaz con `voz.py N` las que se alejen más de 20 Hz.
 
 ## Pasos
 
