@@ -1,9 +1,9 @@
 ---
 name: volumen-absurdo
-description: Crea el video "Volumen absurdo" (Día 80 de Tareas Diarias de Sumiago): reflexión al estilo de los reels de motivación con frase de Alex Hormozi ("haz tanto volumen que sea absurdo que no te salga bien") con escenas de canasta y balones, cerebro con red de neuronas, pesas y 66 días seguidos, currículums que vuelan, cuadrícula de llamadas, cartel NO y gráfica del dolor de cada no, cuadrícula de videos que despega, Tareas Diarias de 90 días que construyen un equipo con comisiones recurrentes y el Sueldo Mensual, gráfica de la carrera de un científico (Science), escalera de lunes a domingo y comunidad con el logo de Sumiago; cierra con "Comenta SUMIAGO". Subtítulos arriba palabra por palabra con la palabra clave en recuadro rojo con tiradores. Dibujado en canvas, móvil 9:16 y PC 16:9, narrador de Fish, música y efectos. Úsala para rehacer este video o hacer reflexiones motivacionales con este estilo.
+description: Crea el video "Volumen absurdo" (Día 81 de Tareas Diarias de Sumiago): reflexión al estilo de los reels de motivación con frase de Alex Hormozi ("haz tanto volumen que sea absurdo que no te salga bien") con escenas de canasta y balones, cerebro con red de neuronas, pesas y 66 días seguidos, currículums que vuelan, cuadrícula de llamadas, cartel NO y gráfica del dolor de cada no, cuadrícula de videos que despega, Tareas Diarias de 90 días que construyen un equipo con comisiones recurrentes y el Sueldo Mensual, gráfica de la carrera de un científico (Science), escalera de lunes a domingo y comunidad con el logo de Sumiago; cierra con "Comenta SUMIAGO". Subtítulos arriba palabra por palabra con la palabra clave en recuadro rojo con tiradores. Dibujado en canvas, móvil 9:16 y PC 16:9, narrador de Fish, música y efectos. Úsala para rehacer este video o hacer reflexiones motivacionales con este estilo.
 ---
 
-# Volumen absurdo (Día 80)
+# Volumen absurdo (Día 81)
 
 Reel de unos 70 s (30 fps) dibujado en un solo `<canvas>` (`anim.html`, función `render(t)`), sobre fondo oscuro con estrellas y brillo de color por escena. Cada escena es una función `escXxx(lt, u, dur)` en coordenadas 1080x1920; en PC se escala al centro.
 
@@ -27,7 +27,7 @@ python tl.py                        # escenas, palabras y bloques de subtítulos
 python shoot.py full movil_tmp.mp4  # 1080x1920 + eventos.json
 python shoot.py full pc pc_tmp.mp4  # 1920x1080
 python sound.py                     # música, efectos y voz -> fx.wav
-ffmpeg -y -i movil_tmp.mp4 -i fx.wav -map 0:v -map 1:a -c:v libx264 -b:v 2400k -c:a aac -b:a 160k -shortest dia-80.mp4
+ffmpeg -y -i movil_tmp.mp4 -i fx.wav -map 0:v -map 1:a -c:v libx264 -b:v 2400k -c:a aac -b:a 160k -shortest dia-81.mp4
 ```
 
 - `python tl.py --sin-voz` estima tiempos sin la voz. `python shoot.py test 3,20,45` saca cuadros sueltos.
