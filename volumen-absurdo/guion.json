@@ -1,0 +1,18 @@
+{
+  "titulo": "Volumen absurdo (Día 80)",
+  "voz": "bd35c17b29c54d3e9d2663863a28d212",
+  "escenas": [
+    {"id": "canasta",   "voz": "Alex Hormozi dice que hagas tanto volumen, que sea absurdo que no te salga bien. Absurdo.", "clave": ["volumen", "Absurdo."]},
+    {"id": "cerebro",   "voz": "¿Y qué significa esto en tu cerebro?", "clave": ["cerebro?"]},
+    {"id": "gimnasio",  "voz": "Significa ir al gimnasio tantos días, que sea absurdo que no se vuelva automático: a tu cerebro le cuesta unos sesenta y seis días de media.", "clave": ["automático:", "66"]},
+    {"id": "cv",        "voz": "Mandar tantos currículums, que sea absurdo que nadie te llame.", "clave": ["currículums,"]},
+    {"id": "llamadas",  "voz": "Hacer tantas llamadas de ventas, que sea absurdo que nadie te diga que sí.", "clave": ["llamadas"]},
+    {"id": "no",        "voz": "El primer no duele. El vigésimo, casi nada: tu cerebro se acostumbra a lo que repite.", "clave": ["«no»", "repite."]},
+    {"id": "videos",    "voz": "Publicar tantos videos, que sea absurdo que ninguno despegue.", "clave": ["despegue."]},
+    {"id": "tareas",    "voz": "Hacer las Tareas Diarias de Sumiago tantas veces durante noventa días, que sea absurdo que no construyas un equipo que te dé comisiones recurrentes, y te acerque al Sueldo Mensual.", "clave": ["Tareas", "Diarias", "90", "equipo", "Sueldo", "Mensual."]},
+    {"id": "science",   "voz": "En Science vieron que el mejor trabajo de un científico puede llegar en cualquier momento.", "clave": ["Science"]},
+    {"id": "escalera",  "voz": "Diseña tus días alrededor de lo que quieres, y repite tanto, que sea absurdo que tu vida no vaya hacia ahí.", "clave": ["quieres,"]},
+    {"id": "repites",   "voz": "Porque tu cerebro se vuelve bueno en lo que repites, no en lo que planeas.", "clave": ["repites,"]},
+    {"id": "comunidad", "voz": "Comenta SUMIAGO para conectar con personas así, mientras tienes sesiones grupales conmigo cada semana.", "clave": ["«SUMIAGO»"]}
+  ]
+}
