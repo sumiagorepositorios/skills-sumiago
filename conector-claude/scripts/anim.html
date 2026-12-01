@@ -220,6 +220,18 @@ function subs(t) {
   const el = $('caps');
   if (!c) { el.innerHTML = ''; return; }
   const u = eo(seg(t, c.t0, c.t0 + .18));
+  const iu = c.w.findIndex(w => w.includes('/claude/mcp'));
+  if (iu >= 0) {
+    // Enlace: "PEGA" arriba centrado y el enlace grande abajo, sin tocar los bordes
+    const otras = c.w.filter((w, k) => k !== iu).join(' ').toUpperCase(), url = c.w[iu].replace(/[.,;:]+$/, '');
+    el.innerHTML = `<div style="overflow:hidden;padding:.12em 0"><div style="transform:translateY(${(1 - u) * 100}%)">${otras ? `<div><span class="w">${otras}</span></div>` : ''}<div style="margin-top:.12em"><span class="w h" id="capurl">${url}</span></div></div></div>`;
+    el.style.top = (PC ? H * .775 : H * .80) + 'px';
+    const cu = $('capurl'); let fz = PC ? 1 : 1.25; cu.style.fontSize = fz + 'em';
+    const max = W * (PC ? .5 : .88);
+    if (cu.offsetWidth > max) cu.style.fontSize = (fz * max / cu.offsetWidth) + 'em';
+    return;
+  }
+  el.style.top = (PC ? H * .83 : H * .80) + 'px';
   const largo = c.w.join(' ').length, fz = largo > 19 ? 19 / largo : 1;
   el.innerHTML = `<div style="overflow:hidden;padding:.12em 0;font-size:${fz}em"><div style="transform:translateY(${(1 - u) * 100}%)">${c.w.map((w, k) => `<span class="w ${c.hl.includes(k) ? 'h' : ''}">${w}</span>`).join('')}</div></div>`;
 }
