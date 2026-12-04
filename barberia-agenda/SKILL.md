@@ -63,6 +63,12 @@ ffmpeg -y -ss 3 -i dia-86.mp4 -frames:v 1 -vf scale=540:960 dia-86.jpg
 ffmpeg -y -ss 3 -i dia-86-pc.mp4 -frames:v 1 -vf scale=960:540 dia-86-pc.jpg
 ```
 
+Portada para redes (`portada-redes.png` vertical y `portada-redes-16x9.png` horizontal):
+
+```
+python ruta/barberia-agenda/scripts/portada_redes.py
+```
+
 **Escúchalo completo** antes de publicarlo.
 
 ## Escenas (línea del guion → lo que se ve)
@@ -75,7 +81,7 @@ ffmpeg -y -ss 3 -i dia-86-pc.mp4 -frames:v 1 -vf scale=960:540 dia-86-pc.jpg
 | 3 | Y tú contestando, con la máquina en la mano. | Cliente molesto en la silla roja; el barbero con la máquina en una mano y el celular en la otra; gota de sudor. |
 | 4 | Mientras tanto, la fila crece… y el que tiene prisa, se va. | Bancas que se llenan, cartel "FILA", uno mira el reloj y se va: "−1 cliente". |
 | 5 | El sábado, todos a la misma hora. Y el martes, la silla vacía. | Calendario SÁB con muchos clientes a las 10:00; pasa a MAR con la silla vacía, reloj y "0 clientes". |
-| 6 | Por eso yo pondría una portada con tres cosas. | Portada "Barbería Norte" y las tarjetas 1 Agenda, 2 Precios, 3 Reseñas. |
+| 6 | Por eso yo crearía una portada en Sumiago con tres cosas. | Portada "Barbería Norte" y las tarjetas 1 Agenda, 2 Precios, 3 Reseñas. |
 | 7 | Una: agenda. El cliente elige el día y la hora, sin escribirte. | Teléfono "Reserva tu turno": toca MAR y 4:30, "Turno reservado" y aviso "Carlos reservó el martes 4:30". |
 | 8 | Dos: precios a la vista. Nadie vuelve a preguntar cuánto. | Lista "Cortes y precios"; burbuja "¿Cuánto?" que se tacha. |
 | 9 | Tres: reseñas. Cinco estrellas convencen más que cualquier anuncio. | Tres reseñas con estrellas que se llenan; un "ANUNCIO" gris que se tacha. |
