@@ -49,6 +49,12 @@ ffmpeg -y -i v.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -sh
 
 Para la versión de PC 16:9, las versiones livianas y las miniaturas, usa los mismos comandos de la skill `barberia-agenda` cambiando `dia-86` por `dia-87`.
 
+Portada para redes (`portada-redes.png` vertical y `portada-redes-16x9.png` horizontal):
+
+```
+python ruta/red-de-mercadeo/scripts/portada_redes.py
+```
+
 **Escúchalo completo** antes de publicarlo.
 
 ## Escenas
