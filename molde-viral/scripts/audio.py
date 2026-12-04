@@ -1,0 +1,27 @@
+"""voz + música pop suave + efectos sincronizados con los eventos del render -> mix.wav"""
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sonido import *
+
+m = musica('pop')
+for i in range(1, len(T.lines)): add(sfx, whoosh(), L(i) - 0.15, 0.3)
+for k in range(8): add(sfx, pop(800 + k * 60), 0.2 + k * 0.12, 0.15)
+for k in range(22): add(sfx, pop(900 + (k % 8) * 70), EV['miles0'] + k * 0.06, 0.1)
+add(sfx, thud(), EV['sin0'] - 0.1, 0.4)
+add(sfx, thud(), EV['adiv1'] + 0.4, 0.3); add(sfx, ding(1318, 0.6), EV['molde1'] - 0.2, 0.3); add(sfx, ding(1760, 0.5), EV['func1'], 0.25)
+for k in range(6): add(sfx, pop(700 + k * 90), EV['segui2'] - 0.2 + k * 0.08, 0.2)
+add(sfx, pop(1200), EV['atrapa2'], 0.35); add(sfx, riser(0.8), EV['empu2'] - 0.4, 0.2)
+for k in range(26): add(sfx, pop(1000 + (k % 9) * 60), EV['empu2'] + k * 0.07, 0.08)
+add(sfx, sad_tone(), EV['mal3'], 0.25); add(sfx, ding(1568, 0.6), EV['peq3'] + 0.3, 0.3)
+for n, e in ((4, 'palabra4'), (5, 'elige5'), (6, 'graba6'), (7, 'abre7')): add(sfx, pop(700), L(n), 0.35)
+for k in range(12): add(sfx, click(), EV['comprar4'] - 0.1 + k * 0.05, 0.2)
+add(sfx, click(), EV['elige5'] + 0.3, 0.4); add(sfx, whoosh(), EV['millon5'] + 0.2, 0.35); add(sfx, thud(), EV['numero5'], 0.35)
+add(sfx, ding(1046, 0.4), EV['graba6'], 0.3)
+add(sfx, pop(1000), EV['subele7'], 0.3)
+for e in ('gancho7', 'avanza7', 'dura7', 'cierra7'): add(sfx, pop(1100), EV[e] - 0.1, 0.3)
+for k in range(2): add(sfx, pop(900 + k * 150), EV['tema8'] + k * 0.35, 0.3)
+add(sfx, ding(1568, 0.6), EV['estru8'] - 0.2, 0.3)
+add(sfx, thud(), EV['copias9'] + 0.1, 0.35); add(sfx, ding(1760, 0.7), EV['molde9'] - 0.15, 0.3)
+for k in range(5): add(sfx, pop(900 + k * 100), EV['palabra10'] + k * 0.25, 0.25)
+add(sfx, ding(1046, 1.0), L(11, 0.1), 0.25); add(sfx, ding(1568, 1.0), EV['link11'] - 0.1, 0.3)
+mezclar(m)

@@ -1,0 +1,27 @@
+"""voz + música lo-fi suave (barbería) + efectos sincronizados con los eventos del render -> mix.wav"""
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sonido import *
+
+m = musica('lofi')
+for i in range(1, len(T.lines)): add(sfx, whoosh(), L(i) - 0.15, 0.3)
+add(sfx, buzz(min(3.0, L(1) - 0.3)), 0.2, 0.06)
+for k in range(20): add(sfx, pop(700 + (k % 6) * 80), L(1) + k * 0.04, 0.1)
+add(sfx, thud(), EV['desc1'] + 0.1, 0.35)
+for k in range(3): add(sfx, pop(900 + k * 200), EV['tres2'] + k * 0.18, 0.35)
+add(sfx, pop(800), L(3), 0.3); add(sfx, pop(1000), EV['qr3'] - 0.1, 0.3); add(sfx, ding(1318, 0.5), EV['sumi3'] - 0.1, 0.25)
+add(sfx, ding(1568, 0.5), EV['most3'], 0.25); add(sfx, pop(1200), EV['apps3'] - 0.1, 0.35)
+add(sfx, vibra(), EV['aviso4'] - 0.1, 0.3); add(sfx, msg(), EV['aviso4'] - 0.1, 0.35); add(sfx, ding(1760, 0.6), EV['gratis4'], 0.3)
+add(sfx, pop(800), L(5), 0.3); add(sfx, whoosh(), EV['amigo5'], 0.3)
+for k in range(2): add(sfx, ding(1568 + k * 200, 0.5), EV['doble5'] - 0.2 + k * 0.1, 0.25)
+for k in range(13): add(sfx, pop(600 + k * 60), L(6, 0.1) + k * 0.1, 0.18)
+add(sfx, thud(), EV['anuncios6'] + 0.25, 0.35)
+add(sfx, pop(800), L(7), 0.3)
+for k in range(4): add(sfx, click(), EV['semanas7'] + k * 0.35, 0.2)
+add(sfx, vibra(), EV['solo7'], 0.3); add(sfx, msg(), EV['solo7'], 0.4)
+for k in range(6): add(sfx, ding(1318 + k * 60, 0.3), EV['dificil8'] + k * 0.9, 0.15)
+add(sfx, ding(1046, 1.0), L(9, 0.15), 0.25)
+for k in range(7): add(sfx, click(), EV['sumi9'] - 0.25 + k * 0.07, 0.2)
+add(sfx, msg(), EV['ense9'] - 0.1, 0.4)
+add(sfx, ding(1568, 1.2), EV['virtual9'] + 0.2, 0.3); add(sfx, ding(2093, 1.2), EV['virtual9'] + 0.28, 0.2)
+mezclar(m)
