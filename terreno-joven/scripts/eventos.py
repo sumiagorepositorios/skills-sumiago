@@ -1,0 +1,17 @@
+"""Eventos sincronizados: nombre -> (línea del guion, palabra)."""
+E = dict(joven0=(0, 'joven'), terreno0=(0, 'terreno'), esperar0=(0, 'esperar'), casa0=(0, 'casa?'),
+  mira1=(1, 'Mira'), diez1=(1, 'diez'), casas1=(1, 'casas'), doble1=(1, 'doble'), ingresos1=(1, 'ingresos'), cuarta1=(1, 'cuarta'),
+  sector2=(2, 'sector'), primera2=(2, 'primera'), cerca2=(2, 'cerca'), n39_2=(2, '39'), anos2=(2, 'años'),
+  esperas3=(3, 'esperas'), precio3=(3, 'precio'), corre3=(3, 'corre'), rapido3=(3, 'rápido'), tu3=(3, 'tú.'),
+  terreno4=(4, 'terreno'), puerta4=(4, 'puerta'), entrada4=(4, 'entrada'), cuesta4=(4, 'cuesta'), menos4=(4, 'menos'),
+  venden4=(4, 'venden'), inicial4=(4, 'inicial'), mensual4=(4, 'mensualidades'),
+  ventaja5=(5, 'ventaja'), dinero5=(5, 'dinero'), tiempo5=(5, 'tiempo'),
+  compras6=(6, 'compras'), n25_6=(6, '25'), zona6=(6, 'zona'), creciendo6=(6, 'creciendo'), anos6=(6, 'años'), delante6=(6, 'delante'),
+  ciudad6=(6, 'ciudad'), alrededor6=(6, 'alrededor'),
+  pagas7=(7, 'pagas'), poco7=(7, 'poco'), construir7=(7, 'construir'), tuyo7=(7, 'tuyo'),
+  revisa8=(8, 'revisa'), ubic8=(8, 'ubicación'), escrit8=(8, 'escrituras'), mensual8=(8, 'mensualidad'), ahogue8=(8, 'ahogue'),
+  renta9=(9, 'renta'), mes9=(9, 'mes'), regresa9=(9, 'regresa'), pero9=(9, 'pero'), pagado9=(9, 'pagado'), contigo9=(9, 'contigo'),
+  aprender10=(10, 'aprender'), ganar10=(10, 'ganar'), drop10=(10, 'dropshipping'), terrenos10=(10, 'terrenos'), casas10=(10, 'casas'),
+  aptos10=(10, 'apartamentos'), carros10=(10, 'carros'),
+  comenta11=(11, 'comenta'), sumi11=(11, 'SUMIAGO'), clic11=(11, 'clic'), enlace11=(11, 'enlace'), perfil11=(11, 'perfil'),
+  envio11=(11, 'envío'), info11=(11, 'información'))
