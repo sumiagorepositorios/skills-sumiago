@@ -1,0 +1,20 @@
+"""Eventos sincronizados: nombre -> (línea del guion, palabra[, ocurrencia])."""
+E = dict(
+  network0=(0, 'network'), marketing0=(0, 'marketing'),
+  imagina1=(1, 'Imagina'), pagas1=(1, 'Pagas'), super1=(1, 'supermercado'), cajera1=(1, 'cajera'), dice1=(1, 'dice'),
+  dejamos2=(2, 'Dejamos'), tele2=(2, 'televisión'), cliente2=(2, 'cliente'), pref2=(2, 'preferente'), d21=(2, '21'),
+  pct2=(2, '100%'), desc2=(2, 'descuento'), todo2=(2, 'todo'), hoy2=(2, 'hoy'),
+  piensas3=(3, 'piensas'), igual3=(3, 'igual'), conviene3=(3, 'conviene'),
+  agrega4=(4, 'agrega'), recom4=(4, 'recomiendas'), otros4=(4, 'otros'), clientes4=(4, 'clientes'), desc4=(4, 'descuento'),
+  tu4=(4, 'tú'), pct4=(4, 'porcentaje'), compren4=(4, 'compren'),
+  recom5=(5, 'recomiendas'), gratis5=(5, 'gratis'), series5=(5, 'series'), gusta5=(5, 'gusta'), esto5=(5, 'esto'),
+  network6=(6, 'network'), empresa6=(6, 'empresa'), paga6=(6, 'paga'), antes6=(6, 'antes'), publi6=(6, 'publicidad'),
+  ensenas7=(7, 'enseñas'), mismo7=(7, 'mismo'), pct7=(7, 'porcentaje'), equipo7=(7, 'equipo'),
+  no8=(8, 'no'), registrar8=(8, 'registrar'), ofreciendo8=(8, 'ofreciendo'), fisico8=(8, 'físico'), virtual8=(8, 'virtual'), servicio8=(8, 'servicio'),
+  facil9=(9, 'fácil'), mayoria9=(9, 'mayoría'), poco9=(9, 'poco'),
+  serio10=(10, 'serio'), construyen10=(10, 'construyen'), propio10=(10, 'propio'), crecer10=(10, 'crecer'), pais10=(10, 'país'),
+  crecen11=(11, 'crecen'), semi11=(11, 'semiautomático'), auto11=(11, 'automático', 1),
+  sumiago12=(12, 'Sumiago'), semi12=(12, 'semiautomático'), market12=(12, 'Marketplace'), anuncios12=(12, 'anuncios'),
+  landing12=(12, 'landing'), crm12=(12, 'CRM'), vsl12=(12, 'VSL'), cursos12=(12, 'cursos'), herram12=(12, 'herramientas'),
+  negocio12=(12, 'negocio'), enlace12=(12, 'enlace'),
+  comenta13=(13, 'Comenta'), sumi13=(13, 'SUMIAGO'), info13=(13, 'información'), perfil13=(13, 'perfil'), clic13=(13, 'clic'), enlace13=(13, 'enlace'))
