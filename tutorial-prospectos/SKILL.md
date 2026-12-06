@@ -19,6 +19,7 @@ Copyright © Sumiago. Uso solo con autorización (ver LICENSE del repositorio).
 - `guion.txt`: 13 líneas, una por escena (guion aprobado).
 - `scripts/voz.py`, `scripts/timing.py`, `scripts/eventos.py`, `scripts/motor.py`, `scripts/sonido.py`: voz, tiempos, eventos por palabra, motor y sonido (iguales a los de otros días).
 - `scripts/render.py`: piezas de interfaz (tarjeta de prospecto, columna, teléfono, Landing VSL con formulario, panel Mis Landing Page, aviso, chat de WhatsApp, editor de nota) y las 13 escenas.
+- `scripts/render16.py`: versión de computadora diseñada en horizontal (1920x1080): a la izquierda "PASO n DE 13", el título de la explicación, subtítulos grandes y barra de progreso; a la derecha la demostración (las mismas escenas, a escala). `python render16.py test 3 20` saca `test16_*.jpg`.
 - `scripts/audio.py`: música lofi suave y efectos (clics al escribir, toques, aviso). Crea `mix.wav`.
 
 ## Pasos
@@ -34,12 +35,16 @@ python ruta/tutorial-prospectos/scripts/render.py seg MITAD N b.mp4
 (echo file 'a.mp4' & echo file 'b.mp4') > cc.txt
 ffmpeg -y -f concat -i cc.txt -c copy v.mp4
 ffmpeg -y -i v.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -shortest -movflags +faststart prospectos-9x16.mp4
-ffmpeg -y -i prospectos-9x16.mp4 -filter_complex "[0:v]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,boxblur=30:5,eq=brightness=-0.05[bg];[0:v]scale=-2:1080[fg];[bg][fg]overlay=(W-w)/2:0" -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p -c:a copy -movflags +faststart prospectos-16x9.mp4
+python ruta/tutorial-prospectos/scripts/render16.py seg 0 MITAD h1.mp4
+python ruta/tutorial-prospectos/scripts/render16.py seg MITAD N h2.mp4
+(echo file 'h1.mp4' & echo file 'h2.mp4') > hc.txt
+ffmpeg -y -f concat -i hc.txt -c copy hv.mp4
+ffmpeg -y -i hv.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -shortest -movflags +faststart prospectos-16x9.mp4
 ffmpeg -y -ss 25.8 -i prospectos-9x16.mp4 -frames:v 1 -vf scale=540:960 prospectos-9x16.jpg
 ffmpeg -y -ss 25.8 -i prospectos-16x9.mp4 -frames:v 1 -vf scale=960:540 prospectos-16x9.jpg
 ```
 
-En el sitio, los cuatro archivos van en `sumiago/assets/tutoriales/` y el botón **Tutorial** de `sumiago/app/prospectos.php` abre el de 9:16 en celular (pantalla angosta o vertical) y el de 16:9 en computadora. Si cambias el video, sube el número `?v=` en `prTutorial()` para que no salga el viejo guardado en caché.
+En el sitio, los cuatro archivos van en `sumiago/assets/tutoriales/` y el botón **Tutorial** de `sumiago/app/prospectos.php` abre el de 9:16 en celular (pantalla angosta o vertical) y el de 16:9 en computadora. Si cambias el video, sube el número `?v=` (va en 2) en `prTutorial()` para que no salga el viejo guardado en caché.
 
 ## Escenas
 
