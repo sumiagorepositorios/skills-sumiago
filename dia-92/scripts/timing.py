@@ -3,7 +3,7 @@ import json, wave, re, os
 import numpy as np
 
 FPS = 30
-GUION = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'guion.txt')
+GUION = 'guion.txt' if os.path.isfile('guion.txt') else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'guion.txt')
 lines = [l for l in open(GUION, encoding='utf-8').read().strip().split('\n') if l.strip()]
 durs = json.load(open('durs.json'))
 starts = np.cumsum([0] + durs[:-1]).tolist()

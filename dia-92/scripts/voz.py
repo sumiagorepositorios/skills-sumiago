@@ -15,7 +15,7 @@ FILTRO = ('silenceremove=start_periods=1:start_threshold=-45dB,areverse,'
           'silenceremove=start_periods=1:start_threshold=-45dB,areverse,'
           'aresample=44100,asetrate=44100*1.0905,aresample=44100,atempo=0.954,apad=pad_dur=0.3')
 
-guion = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'guion.txt')
+guion = 'guion.txt' if os.path.isfile('guion.txt') else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'guion.txt')
 lineas = [l for l in open(guion, encoding='utf-8').read().strip().split('\n') if l.strip()]
 os.makedirs('vo', exist_ok=True)
 durs = []
