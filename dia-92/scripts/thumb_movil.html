@@ -6,13 +6,13 @@ const t=1.2;
 const T1=(x,y,s,fs,bg,fg)=>`<g transform="translate(${x},${y})"><rect x="${-(s.length*fs*.31+40)}" y="${-fs*.85}" width="${2*(s.length*fs*.31+40)}" height="${fs*1.5}" rx="24" fill="${bg}"/><text y="${fs*.33}" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="${fs}" fill="${fg}">${s}</text></g>`;
 let g='';
 if(1080<1920){
- g=bgDark(t,540,1050,700)+T1(540,200,'IGNORÓ 2 VIDEOS…',80,'#111','#fff')+T1(540,340,'EL 3.º LE CAMBIÓ TODO',68,'#e10600','#fff')+
+ g=BG(3,t)+T1(540,200,'IGNORÓ 2 VIDEOS…',80,'#111','#fff')+T1(540,340,'EL 3.º LE CAMBIÓ TODO',68,'#e10600','#fff')+
   vcard(190,700,170,{x:1})+vcard(190,1060,170,{x:1})+vcard(620,880,320,{glow:1})+
   [0,1,2,3,4,5].map(j=>mcard(140+(j%3)*175,1330+Math.floor(j/3)*200,.85,j,j<3?1:0)).join('')+
   person(760,1900,.6,Object.assign({},AND,{t,mood:'happy'}))+person(960,1900,.6,Object.assign({},CAR,{t,pose:'up',mood:'happy'}))+
   T1(300,1790,'+10 LLAMADAS AL DÍA',44,'#facc15','#111');
 }else{
- g=`<g transform="scale(1.7778,0.5625)">${bgDark(t,540,1100,800)}</g>`+T1(520,190,'IGNORÓ 2 VIDEOS…',80,'#111','#fff')+T1(520,330,'EL 3.º LE CAMBIÓ TODO',72,'#e10600','#fff')+
+ g=`<g transform="scale(1.7778,0.5625)">${BG(3,t)}</g>`+T1(520,190,'IGNORÓ 2 VIDEOS…',80,'#111','#fff')+T1(520,330,'EL 3.º LE CAMBIÓ TODO',72,'#e10600','#fff')+
   vcard(1270,560,300,{glow:1})+vcard(1000,500,140,{x:1})+vcard(1000,800,140,{x:1})+
   [0,1,2].map(j=>mcard(170+j*175,620,.85,j,1)).join('')+T1(450,860,'+10 LLAMADAS AL DÍA',48,'#facc15','#111')+
   person(1580,1080,.55,Object.assign({},AND,{t,mood:'happy'}))+person(1790,1080,.55,Object.assign({},CAR,{t,pose:'up',mood:'happy'}))+

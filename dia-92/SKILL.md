@@ -1,14 +1,28 @@
 ---
 name: dia-92
-description: Crea el video del Día 92 de Tareas Diarias de Sumiago, "El tercer video" (historia de Andrés y Carlos, de un video de Sumiago al Marketplace con dropshipping, 40 carros y +10 llamadas al día; cierre "Comenta SUMIAGO"), con el estilo del Día 91 (muñecos 2D y fondo oscuro con brillo rojo), en móvil 9:16 y PC 16:9 con miniaturas. Úsala cuando pidan hacer, rehacer o adaptar el video del Día 92.
+description: Crea el video del Día 92 de Tareas Diarias de Sumiago, "El tercer video" (historia de Andrés y Carlos, de un video de Sumiago al Marketplace con dropshipping, 40 carros y +10 llamadas al día; cierre "Comenta SUMIAGO"), con muñecos 2D estilo Día 91 y fondos de colores por escena, en móvil 9:16 y PC 16:9 con miniaturas. Úsala cuando pidan hacer, rehacer o adaptar el video del Día 92.
 ---
 
 # Día 92 — "El tercer video"
 
-Historia narrada de unos 81 s, con el mismo estilo que el Día 91 (`westcol-lamborghini`):
+Historia narrada de unos 81 s, con el estilo de muñecos del Día 91 (`westcol-lamborghini`):
 
 - Muñecos 2D dibujados en SVG.
-- Fondo casi negro con brillo rojo y polvo flotando. Algunas escenas usan fondo claro o rayos rojos.
+- **Fondos de colores que expresan cada escena** (función `BG(i,t)` en `scenes3.js`):
+  - casa al atardecer (sueldo que no alcanza);
+  - noche en la ciudad (el tercer video);
+  - morado de decisión (se registra);
+  - sol naranja (se gana por todos lados);
+  - mañana con nubes (tareas diarias);
+  - calle de día (estado de WhatsApp);
+  - verde de chat;
+  - lila de comunidad;
+  - venta de carros con banderines;
+  - rosa de compartir;
+  - amarillo de celebración (llamadas y ventas);
+  - atardecer (todo empezó con un video);
+  - turquesa (tu turno);
+  - rojo Sumiago en el cierre.
 - Subtítulos arriba en caja oscura, con la palabra clave en un recuadro rojo.
 - Transición con un círculo rojo en cada cambio de escena.
 

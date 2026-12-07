@@ -49,6 +49,33 @@ function stamp(x,y,s,p,col=RED,fs=86,rot=-10){
 const moon=(t)=>`<circle cx="900" cy="560" r="60" fill="#f5f0d8"/><circle cx="878" cy="545" r="56" fill="${DARK}"/>${[[760,600],[820,470],[980,650],[700,520]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="4" fill="#fff" opacity="${.5+.5*Math.sin(t*3+i)}"/>`).join('')}`;
 function talking(t,line){let on=0;for(const w of WORDS){if(w.p===line&&t>=w.t0&&t<=w.t1)on=1;}return on?(.5+.5*Math.abs(Math.sin(t*19))):0;}
 
+
+// ===== fondos de colores: cada escena con su ambiente =====
+function grad(c1,c2,c3){return `<linearGradient id="bgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".6" stop-color="${c2}"/><stop offset="1" stop-color="${c3||c2}"/></linearGradient><rect width="1080" height="1920" fill="url(#bgg)"/>`;}
+function glowC(cx,cy,r,c,o=.35){return `<radialGradient id="gc${cx}${cy}" cx="${cx/1080}" cy="${cy/1920}" r="${r/1080}" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="${c}" stop-opacity="${o}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient><rect width="1080" height="1920" fill="url(#gc${cx}${cy})"/>`;}
+const clouds=(t,o=.9,y0=420)=>[0,1,2,3].map(i=>{const x=((i*330+t*(14+i*5))%1500)-200,y=y0+(i%2)*170;return `<g opacity="${o}" transform="translate(${x},${y})"><ellipse rx="110" ry="46" fill="#fff"/><ellipse cx="-60" cy="12" rx="70" ry="36" fill="#fff"/><ellipse cx="62" cy="10" rx="80" ry="38" fill="#fff"/></g>`;}).join('');
+const stars=(t,n=40)=>{let s='';for(let i=0;i<n;i++){const x=(i*277)%1080,y=(i*491)%1300+200;s+=`<circle cx="${x}" cy="${y}" r="${2+i%3}" fill="#fff" opacity="${.35+.35*Math.sin(t*2+i)}"/>`;}return s;};
+const city=(c='#1e1b4b')=>{let s='';for(let i=0;i<12;i++){const h=180+(i*73)%260,x=i*95-10;s+=`<rect x="${x}" y="${1920-h}" width="88" height="${h}" fill="${c}"/>`;for(let r=0;r<Math.floor(h/60);r++)s+=`<rect x="${x+18}" y="${1920-h+20+r*60}" width="14" height="20" fill="#fde68a" opacity="${(i+r)%3?.9:.15}"/><rect x="${x+54}" y="${1920-h+20+r*60}" width="14" height="20" fill="#fde68a" opacity="${(i*r)%4?.15:.9}"/>`;}return s;};
+const floaty=(t,cols,n=22)=>{let s='';for(let i=0;i<n;i++){const x=(i*397)%1080,y=1920-((i*733+t*(30+i%5*12))%2100);s+=`<circle cx="${x}" cy="${y}" r="${6+i%4*4}" fill="${cols[i%cols.length]}" opacity=".35"/>`;}return s;};
+const sunburst=(t,c1,c2,cx=540,cy=1050)=>{let s=`<rect width="1080" height="1920" fill="${c2}"/>`;const n=20;for(let i=0;i<n;i++){const a0=(i/n)*Math.PI*2+t*.2,a1=a0+Math.PI/n;s+=`<path d="M${cx} ${cy} L${cx+2400*Math.cos(a0)} ${cy+2400*Math.sin(a0)} L${cx+2400*Math.cos(a1)} ${cy+2400*Math.sin(a1)}Z" fill="${c1}"/>`;}return s;};
+function BG(i,t){
+  switch(i){
+   case 0: return grad('#fde2c8','#f6b98b','#c97b54')+glowC(540,1100,700,'#fff7ed',.5)+`<rect y="1680" width="1080" height="240" fill="#8b5a3c"/><rect x="640" y="440" width="330" height="300" rx="14" fill="#fff7ed" opacity=".55"/>`+floaty(t,['#fff','#fed7aa']);           // cuarto de la casa al atardecer
+   case 1: return grad('#0b1e4f','#1e3a8a','#312e81')+stars(t)+city('#14123a')+moon(t).replace(/fill="#0c0c0f"/g,'fill="#0b1e4f"');           // noche en la ciudad
+   case 2: return grad('#7c3aed','#a855f7','#ec4899')+glowC(540,1000,650,'#fde68a',.45)+floaty(t,['#fff','#fde68a','#f9a8d4']);       // momento de decisión
+   case 3: return sunburst(t,'#fbbf24','#f97316')+glowC(540,1050,600,'#fff',.35);                                                   // ¡se gana por todos lados!
+   case 4: return grad('#e0f2fe','#bae6fd','#a7f3d0')+clouds(t,.8,380)+`<rect y="1740" width="1080" height="180" fill="#6ee7b7"/>`;   // mañana productiva
+   case 5: return grad('#7dd3fc','#bae6fd','#bbf7d0')+clouds(t,.9,360)+`<rect y="1720" width="1080" height="200" fill="#4ade80"/><rect y="1700" width="1080" height="26" fill="#22c55e"/>`; // calle de día
+   case 6: return grad('#dcfce7','#bbf7d0','#86efac')+floaty(t,['#16a34a','#fff','#22c55e']);                                       // chat
+   case 7: return grad('#ede9fe','#ddd6fe','#fbcfe8')+floaty(t,['#a78bfa','#f472b6','#fff']);                                       // comunidad
+   case 8: return grad('#38bdf8','#7dd3fc','#fde68a')+clouds(t,.85,300)+`<rect y="1700" width="1080" height="220" fill="#52525b"/>`+[0,1,2,3,4,5,6,7,8].map(i=>`<path d="M${i*135} 150 l67 60 l67 -60" fill="${['#e10600','#facc15','#2563eb'][i%3]}"/>`).join('')+`<path d="M0 150 L1080 150" stroke="#78716c" stroke-width="5"/>`; // venta de carros
+   case 9: return grad('#fb7185','#f472b6','#c084fc')+floaty(t,['#fff','#fde68a','#fecdd3'],30);                                   // se comparte por todas partes
+   case 10: return sunburst(t,'#fde047','#facc15')+glowC(540,900,700,'#fff',.4)+floaty(t,['#e10600','#16a34a','#2563eb','#fff'],30); // celebración
+   case 11: return grad('#fed7aa','#fdba74','#fb923c')+glowC(540,1000,600,'#fff7ed',.6)+floaty(t,['#fff']);                         // atardecer, reflexión
+   case 12: return grad('#0f766e','#14b8a6','#2dd4bf')+glowC(540,940,600,'#fff',.35)+floaty(t,['#fff','#99f6e4']);                 // tu turno
+   default: return grad('#e10600','#c00500','#7f1d1d')+glowC(540,900,700,'#fb923c',.45)+floaty(t,['#fff','#fecaca']);              // Sumiago
+  }
+}
 function buildScenes(){
 const P=TIM.segs.map(s=>s.start), END=TIM.total+.5;
 // 0 El sueldo no alcanza
@@ -59,7 +86,7 @@ scene(0,P[1],(t)=>{
   const house=`<g transform="translate(830,930) scale(${pop(t,ta-.3)})"><path d="M-110 0 L0 -95 L110 0Z" fill="${RED}"/><rect x="-85" y="0" width="170" height="120" fill="#27272a"/><rect x="-22" y="45" width="44" height="75" fill="#facc15"/></g>`+chip(830,1110,'Arriendo',{p:pp(t,ta,.4),fs:38});
   let cal='';const kc=pop(t,tm-.2);if(kc>0){let cells='';for(let r=0;r<4;r++)for(let c=0;c<5;c++){const x=-110+c*50,y=-40+r*42;cells+=`<rect x="${x}" y="${y}" width="34" height="28" rx="5" fill="#e4e4e7"/>`;if(r===0&&c<3&&t>tm+c*.15)cells+=`<path d="M${x} ${y} L${x+34} ${y+28} M${x+34} ${y} L${x} ${y+28}" stroke="${RED}" stroke-width="6"/>`;}
     cal=`<g transform="translate(250,950) scale(${kc})"><rect x="-140" y="-120" width="280" height="270" rx="22" fill="#fff"/><rect x="-140" y="-120" width="280" height="60" rx="22" fill="${RED}"/>${cells}</g>`;}
-  return bgDark(t)+`<g transform="translate(160,660)"><rect width="${w*eo(pp(t,.2,.5))}" height="80" rx="40" fill="#27272a"/><rect width="${Math.max(80,w*lvl)*eo(pp(t,.2,.5))}" height="80" rx="40" fill="${col}"/>${txt(380,56,'SUELDO',44,'#fff')}</g>`+coins+house+cal+
+  return BG(0,t)+`<g transform="translate(160,660)"><rect width="${w*eo(pp(t,.2,.5))}" height="80" rx="40" fill="#27272a"/><rect width="${Math.max(80,w*lvl)*eo(pp(t,.2,.5))}" height="80" rx="40" fill="${col}"/>${txt(380,56,'SUELDO',44,'#fff')}</g>`+coins+house+cal+
    person(540,1650,.95,P_(AND,{t,mood:'sad'}))+chip(540,1760,'El sueldo no alcanza',{p:pp(t,at('alcanzaba')-.1,.5),bg:RED,fg:'#fff',fs:50});
 });
 // 1 Una noche… el tercer video
@@ -68,8 +95,8 @@ scene(P[1],P[2],(t)=>{
   const pos=eio(clamp((t-P[1]-.4)/(tv-P[1]-.4)))*3;
   let feed='';for(let j=0;j<5;j++){const y=(j-pos)*560;if(y>-700&&y<700)feed+=vcard(0,y,280,{gray:j!==3});}
   const ph=`<g transform="translate(540,${1050+(1-eo(pp(l,0,.5)))*1300})"><clipPath id="scr"><rect x="-207" y="-369" width="414" height="738" rx="30"/></clipPath>${phone(0,0,460,820)}<g clip-path="url(#scr)">${feed}</g></g>`;
-  let three='';[[170,760],[170,1180],[910,960]].forEach(([x,y],j)=>{const p=pop(t,tt-.1+j*.2,.4);if(p>0)three+=`<g transform="translate(${x},${y}) scale(${p})">${vcard(0,0,150,{x:j<2?pp(t,ti-.3+j*.25,.3):0,glow:j===2?1:0})}${txt(0,150,['1.º','2.º','3.º'][j],44,j===2?RED2:GREY)}</g>`;});
-  return bgDark(t,540,1050,700)+moon(t)+ph+three+person(860,1820,.55,P_(AND,{t,pose:'phone'}))+chip(540,1780,'El tercer video',{p:pp(t,tt-.1,.5),bg:RED,fg:'#fff',fs:54});
+  let three='';[[170,760],[170,1180],[910,960]].forEach(([x,y],j)=>{const p=pop(t,tt-.1+j*.2,.4);if(p>0)three+=`<g transform="translate(${x},${y}) scale(${p})">${vcard(0,0,150,{x:j<2?pp(t,ti-.3+j*.25,.3):0,glow:j===2?1:0})}${txt(0,150,['1.º','2.º','3.º'][j],44,j===2?'#facc15':'#e5e7eb')}</g>`;});
+  return BG(1,t)+ph+three+person(860,1820,.55,P_(AND,{t,pose:'phone'}))+chip(540,1780,'El tercer video',{p:pp(t,tt-.1,.5),bg:RED,fg:'#fff',fs:54});
 });
 // 2 Mira de qué se trata… y se registró
 scene(P[2],P[3],(t)=>{
@@ -80,7 +107,7 @@ scene(P[2],P[3],(t)=>{
     (kb>0?`<g transform="translate(70,${270+hy})"><rect x="-26" y="0" width="52" height="110" rx="24" fill="#e8b48a" stroke="#111" stroke-width="5"/><rect x="-40" y="70" width="100" height="130" rx="34" fill="#e8b48a" stroke="#111" stroke-width="5"/></g>`:'');
   let conf='';if(t>tr)for(let j=0;j<28;j++){const d=t-tr,a=j*2.39,v=500+j*20;const x=540+Math.cos(a)*v*d,y=1320+Math.sin(a)*v*d-500*d+900*d*d;if(d<1.6)conf+=`<rect x="${x}" y="${y}" width="16" height="10" fill="${['#e10600','#facc15','#fff','#16a34a'][j%4]}" transform="rotate(${j*40+d*400} ${x} ${y})"/>`;}
   const m=eio(pp(l,dur-.35,.35)), r=[lerp(333,0,m),lerp(631,0,m),lerp(414,1080,m),lerp(738,1920,m)];
-  return bgDark(t)+phone(540,1000,460,820,inner)+chip(540,560,'"Mira de qué se trata"',{p:pp(t,at('mira')-.15,.4),bg:'#facc15',fg:'#111',fs:50})+conf+
+  return BG(2,t)+phone(540,1000,460,820,inner)+chip(540,560,'"Mira de qué se trata"',{p:pp(t,at('mira')-.15,.4),bg:'#facc15',fg:'#111',fs:50})+conf+
     (m>0?`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="${lerp(30,0,m)}" fill="${RED}"/>`:'');
 });
 // 3 Adentro: se gana por todos lados
@@ -91,7 +118,7 @@ scene(P[3],P[4],(t)=>{
     wall+=vcard(x,y,150)+person(x+45,y+150,.2,{t:t+j,outfit:'young',shirt:COM[j%8],hair:j%3?'#1b130e':'#6b4423'});}
   let cs='';[[60,560],[1020,560],[60,1860],[1020,1860]].forEach(([ox,oy],j)=>{const d=t-(tga+j*.15);if(d>0&&d<1.6)for(let k=0;k<10;k++){const vx=(540-ox)*(.5+((k*37)%10)/12),vy=(1100-oy)*(.5+((k*53)%10)/12)-300-((k*71)%5)*60;cs+=coin(ox+vx*d,oy+vy*d+700*d*d,30,Math.cos(t*8+k));}});
   const lg=pop(t,ta-.2)*(1-eo(pp(t,tg-.3,.3)));
-  return rays(t,'#c80500','#e10600')+`<rect width="1080" height="1920" fill="#000" opacity=".25"/>`+(lg>0?`<image href="data:image/png;base64,${LOGO}" x="${540-380*lg}" y="${1000-127*lg}" width="${760*lg}" height="${253*lg}"/>`:'')+wall+cs+
+  return BG(3,t)+(lg>0?`<image href="data:image/png;base64,${LOGO}" x="${540-380*lg}" y="${1000-127*lg}" width="${760*lg}" height="${253*lg}"/>`:'')+wall+cs+
     chip(540,1660,'Se gana por todos lados',{p:pp(t,tga-.15,.45),bg:'#111',fg:'#fff',fs:52});
 });
 // 4 Cuentas nuevas + tareas diarias + modo semiautomático
@@ -102,7 +129,7 @@ scene(P[4],P[5],(t)=>{
     ['Sube un video','Comparte un artículo','Responde mensajes','Aprende algo nuevo'].forEach((s,j)=>{const y=115+j*88;if(y<470*kp-40){list+=`<rect x="30" y="${y}" width="58" height="58" rx="12" fill="none" stroke="#71717a" stroke-width="5"/>${txt(110,y+42,s,36,'#111','start')}`;const q=pop(t,tu-.2+j*.35,.3);if(q>0)list+=check(59,y+29,34,q);}});list+='</g>';}
   const sp=pop(t,ts-.4,.4), on=eo(pp(t,ts,.3));
   const sw=sp>0?`<g transform="translate(380,1400) scale(${sp})"><rect x="-320" y="-60" width="640" height="120" rx="60" fill="#111"/>${txt(-280,14,'MODO SEMIAUTOMÁTICO',34,'#fff','start')}<rect x="160" y="-36" width="130" height="72" rx="36" fill="${on>.5?'#16a34a':'#71717a'}"/><circle cx="${lerp(196,254,on)}" cy="0" r="28" fill="#fff"/></g>`:'';
-  return bgLight(t)+acc+list+sw+person(880,1800,.75,P_(AND,{t,pose:'phone',mood:'happy'}))+chip(380,1560,'Una tarea cada día',{p:pp(t,tt-.15,.45),bg:RED,fg:'#fff',fs:48});
+  return BG(4,t)+acc+list+sw+person(880,1800,.75,P_(AND,{t,pose:'phone',mood:'happy'}))+chip(380,1560,'Una tarea cada día',{p:pp(t,tt-.15,.45),bg:RED,fg:'#fff',fs:48});
 });
 // 5 La cámara sigue el video hasta el teléfono de Carlos
 scene(P[5],P[6],(t)=>{
@@ -113,13 +140,13 @@ scene(P[5],P[6],(t)=>{
   let cam=clamp(lerp(AX+160,CX-150,lag)-540,0,CX+300-1080);
   const ring=eo(pp(t,te-.4,.4));
   let world=`<g transform="translate(${-cam},0)">`;
-  for(let j=0;j<12;j++)world+=`<rect x="${j*340}" y="1760" width="200" height="12" rx="6" fill="#ffffff22"/>`;
+  for(let j=0;j<12;j++)world+=`<rect x="${j*340}" y="1760" width="200" height="12" rx="6" fill="#16a34a"/>`;
   world+=person(AX,1760,.7,P_(AND,{t,pose:'phone'}));
   world+=`<circle cx="${EX}" cy="1050" r="170" fill="none" stroke="${ring>.5?'#22c55e':'#52525b'}" stroke-width="18"/>`+chip(EX,1300,'ESTADO',{bg:'#22c55e',fg:'#fff',fs:44});
   world+=person(CX+150,1760,.7,P_(CAR,{t,pose:'phone',mood:t>td?'sad':'ok'}))+phone(CX-150,1060,230,420,q>=1?vcard(0,0,130):'');
   world+='</g>';
   let lot='';if(t>tv-.2){for(let j=0;j<3;j++){const p=eo(pp(t,tv-.2+j*.15,.4));const x=190+j*350,y=640-(1-p)*900;lot+=carSVG(x,y,1.2,CARCOL[j])+chip(x,y-120,'SE VENDE',{fs:30,bg:'#facc15',fg:'#111'});}}
-  return bgDark(t,540,1050,700)+world+(q<1?`<g transform="translate(${vx-cam},${vy})">${vcard(0,0,160,{glow:.7})}</g>`:'')+lot+
+  return BG(5,t)+world+(q<1?`<g transform="translate(${vx-cam},${vy})">${vcard(0,0,160,{glow:.7})}</g>`:'')+lot+
     stamp(400,1400,'0 VENTAS',t-td+.1)+chip(400,1660,'Carlos · carros usados',{p:pp(t,at('usados')-.3,.45),bg:'#111',fg:'#fff',fs:48});
 });
 // 6 Carlos escribe: "Parcero, ¿eso qué es?"
@@ -131,7 +158,7 @@ scene(P[6],P[7],(t)=>{
   const kb=pop(t,tp-.15,.35);
   const bub=kb>0?`<g transform="translate(60,300) scale(${kb})"><rect x="-230" y="-44" width="460" height="88" rx="30" fill="#dcf8c6" stroke="#bbb" stroke-width="3"/>${txt(0,14,'Parcero, ¿eso qué es?',40,'#111')}</g>`:'';
   const inner=`<rect x="-270" y="-450" width="540" height="100" rx="30" fill="#075e54"/>${txt(0,-385,'Andrés',44)}`+mk+typing+bub;
-  return bgDark(t)+phone(540,980,600,1000,inner,'#ece5dd')+person(880,1860,.6,P_(CAR,{t,pose:'phone',talk:t>tp-.1?talking(t,6):0}))+
+  return BG(6,t)+phone(540,980,600,1000,inner,'#ece5dd')+person(880,1860,.6,P_(CAR,{t,pose:'phone',talk:t>tp-.1?talking(t,6):0}))+
     chip(540,1580,'Marketplace Sumiago',{p:pp(t,at('marketplace')-.2,.45),bg:RED,fg:'#fff',fs:50});
 });
 // 7 Dropshipping: la comunidad vende por ti
@@ -142,7 +169,7 @@ scene(P[7],P[8],(t)=>{
     ring+=`<g transform="translate(0,${(1-back(q))*60})">${person(x,y+110,.24,{t:t+j,outfit:'young',shirt:COM[j],hair:j%2?'#1b130e':'#6b4423'})}</g>`;if(t>tc+j*.1)ring+=coin(x+70,y-70,24,Math.cos(t*6+j));}
   const sp=eo(pp(t,tc-.2,.4));const v=t>tel-.3?lerp(.15,.55,eio(pp(t,tel-.3,.8))):.15;
   const sl=sp>0?`<g transform="translate(180,1600)"><rect y="-14" width="${720*sp}" height="28" rx="14" fill="#d4d4d8"/><rect y="-14" width="${720*v}" height="28" rx="14" fill="${RED}"/><circle cx="${720*v}" r="34" fill="#fff" stroke="${RED}" stroke-width="8"/>${txt(360,80,'COMISIÓN: TÚ LA ELIGES',44,'#111')}</g>`:'';
-  return bgLight(t)+ring+mcard(540,1060,1.6*pop(t-P[7],.1,.4),0)+sl+chip(540,560,'DROPSHIPPING',{p:pp(t,at('dropshipping')-.15,.45),bg:RED,fg:'#fff',fs:64});
+  return BG(7,t)+ring+mcard(540,1060,1.6*pop(t-P[7],.1,.4),0)+sl+chip(540,560,'DROPSHIPPING',{p:pp(t,at('dropshipping')-.15,.45),bg:RED,fg:'#fff',fs:64});
 });
 // 8 Membresía anual y 40 carros (la tarjeta se vuelve vitrina)
 scene(P[8],P[9],(t)=>{
@@ -153,7 +180,7 @@ scene(P[8],P[9],(t)=>{
   if(k<1)g+=mcard(540,1060,1.6*(1-k),0);
   for(let j=0;j<n;j++)g+=mcard(160+(j%5)*190,650+Math.floor(j/5)*135,.62,j+1);
   const chips=chip(300,1790,'REGISTRADO',{p:pp(t,at('registró',2)-.1,.35),bg:'#111',fg:'#fff',fs:40})+chip(760,1790,'MEMBRESÍA ANUAL',{p:pp(t,at('membresía')-.1,.35),bg:RED,fg:'#fff',fs:40});
-  return bgDark(t)+g+chips+(n>0?chip(540,470,n+' CARROS',{p:pp(t,f0,.4),bg:RED,fg:'#fff',fs:72}):'');
+  return BG(8,t)+g+chips+(n>0?chip(540,470,n+' CARROS',{p:pp(t,f0,.4),bg:RED,fg:'#fff',fs:72}):'');
 });
 // 9 La comunidad comparte los carros
 scene(P[9],P[10],(t)=>{
@@ -162,7 +189,7 @@ scene(P[9],P[10],(t)=>{
     if(t>tpa-.2){const d=((t-tpa)*1.5+j*.1)%1;g+=social(x+Math.cos(a)*160*d,y+Math.sin(a)*160*d-80,.5,j);}}
   for(let j=0;j<40;j++){const bx=540+(160+(j%5)*190-540)*sc,by=1060+(650+Math.floor(j/5)*135-1130)*sc;const q=eio(pp(t,tcp-.3+(j%10)*.08+Math.floor(j/10)*.25,.7));const a=j*2.4;
     g+=mcard(lerp(bx,540+Math.cos(a)*620,q),lerp(by,1120+Math.sin(a)*760,q),.62*sc*(1-.3*q),j+1);}
-  return bgDark(t)+g+chip(540,560,'Los dropshipperos comparten',{p:pp(t,tcp-.3,.45),bg:'#111',fg:'#fff',fs:46});
+  return BG(9,t)+g+chip(540,560,'Los dropshipperos comparten',{p:pp(t,tcp-.3,.45),bg:'#111',fg:'#fff',fs:46});
 });
 // 10 +10 llamadas al día y 3 a 5 ventas por semana
 scene(P[10],P[11],(t)=>{
@@ -172,7 +199,7 @@ scene(P[10],P[11],(t)=>{
   const ring=[0,1,2].map(j=>{const q=(t*1.5+j/3)%1,r=170+q*200;return `<path d="M${300+r*Math.cos(-.7)} ${880+r*Math.sin(-.7)} A${r} ${r} 0 0 1 ${300+r*Math.cos(.7)} ${880+r*Math.sin(.7)}" stroke="#22c55e" stroke-opacity="${1-q}" stroke-width="10" fill="none"/><path d="M${300-r*Math.cos(-.7)} ${880+r*Math.sin(-.7)} A${r} ${r} 0 0 0 ${300-r*Math.cos(.7)} ${880+r*Math.sin(.7)}" stroke="#22c55e" stroke-opacity="${1-q}" stroke-width="10" fill="none"/>`;}).join('');
   const ph=`<g transform="translate(300,880) rotate(${a}) scale(${rp})"><rect x="-160" y="-290" width="320" height="580" rx="44" fill="#0a0a0c"/><rect x="-140" y="-260" width="280" height="520" rx="30" fill="#065f46"/>${txt(0,-150,'LLAMADA',44)}${txt(0,-95,'ENTRANTE',44)}<circle cx="0" cy="150" r="64" fill="#22c55e"/></g>`;
   let sold='';for(let j=0;j<5;j++){const q=pp(t,ttr-.2+j*.22,.3);if(q>0)sold+=mcard(140+j*200,1450,.9*back(q),j,t-(ttr+j*.22));}
-  return rays(t,'#c80500','#e10600')+(k<1?mcard(lerp(540,300,k),lerp(1100,880,k),1.4*(1-k),1):'')+(k>.4?ring+ph:'')+
+  return BG(10,t)+(k<1?mcard(lerp(540,300,k),lerp(1100,880,k),1.4*(1-k),1):'')+(k>.4?ring+ph:'')+
    (n>0?chip(760,640,'+'+n+' LLAMADAS',{p:pp(t,td-.2,.35),bg:'#111',fg:'#fff',fs:58})+chip(760,760,'AL DÍA',{p:pp(t,at('llamadas'),.35),bg:'#fff',fg:'#111',fs:46}):'')+
    person(800,1250,.42,P_(CAR,{t,pose:t>tv?'up':'idle',mood:'happy'}))+sold+chip(540,1680,'3 a 5 ventas por semana',{p:pp(t,tv-.2,.45),bg:'#111',fg:'#fff',fs:52});
 });
@@ -182,7 +209,7 @@ scene(P[11],P[12],(t)=>{
   let g='';for(let j=0;j<8;j++){const a=j*.8;if(k<1)g+=mcard(lerp(540+Math.cos(a)*520,540,k),lerp(1000+Math.sin(a)*700,1000,k),.9*(1-k)+.01,j);}
   const w=lerp(200,460,k),h=lerp(380,820,k);
   const tp=pop(t,tt-.2,.35);
-  return bgDark(t)+g+phone(540,1000,w,h,vcard(0,-40,w*.6,{glow:eo(pp(t,at('video')-.1,.3))}))+(tp>0?check(720,1300,60,tp):'')+
+  return BG(11,t)+g+phone(540,1000,w,h,vcard(0,-40,w*.6,{glow:eo(pp(t,at('video')-.1,.3))}))+(tp>0?check(720,1300,60,tp):'')+
     chip(540,1520,'Tarea del día',{p:pp(t,tt-.2,.4),bg:'#16a34a',fg:'#fff',fs:54})+person(880,1880,.55,P_(AND,{t,mood:'happy'}))+
     chip(540,500,'Todo empezó con un video',{p:pp(t,at('empezó')-.2,.45),bg:'#111',fg:'#fff',fs:48});
 });
@@ -192,15 +219,15 @@ scene(P[12],P[13],(t)=>{
   const b=(y,s,bg,p,pulse=1)=>p>0?`<g transform="translate(540,${y}) scale(${back(p)*pulse})"><rect x="${-(s.length*15+50)}" y="-62" width="${2*(s.length*15+50)}" height="124" rx="62" fill="${bg}"/>${txt(0,18,s,52)}</g>`:'';
   const pul=t>tp+.3?1+.05*Math.sin(t*9):1;
   let cur='';if(t>tp+.2){const q=eio(pp(t,tp+.2,.5)),x=lerp(900,700,q),y=lerp(1900,1660,q);cur=`<path d="M${x} ${y} l0 70 l18 -16 l14 30 l12 -6 l-14 -30 l24 0z" fill="#fff" stroke="#111" stroke-width="3"/>`;}
-  return bgDark(t)+phone(540,940,440,760,vcard(0,-40,250,{glow:.6})+txt(0,300,'ESTE VIDEO',44,RED))+b(1460,'IGNORAR','#52525b',pp(t,ti-.3,.35))+b(1630,'SER EL PRÓXIMO ANDRÉS',RED,pp(t,tp-.3,.35),pul)+cur+
+  return BG(12,t)+phone(540,940,440,760,vcard(0,-40,250,{glow:.6})+txt(0,300,'ESTE VIDEO',44,RED))+b(1460,'IGNORAR','#52525b',pp(t,ti-.3,.35))+b(1630,'SER EL PRÓXIMO ANDRÉS',RED,pp(t,tp-.3,.35),pul)+cur+
     chip(540,470,'Ahora mismo',{p:pp(t,at('viendo')-.6,.45),bg:'#fff',fg:'#111',fs:54});
 });
 // 13 Cierre Sumiago
 scene(P[13],END,(t)=>{
   const l=t-P[13], tc=at('comenta'), tpf=at('perfil');const pulse=1+.05*Math.sin(t*7)*(t>tc?1:0);
-  return bgDark(t,540,900,700)+`<image href="data:image/png;base64,${LOGO}" x="${540-380*pop(l,.1)}" y="640" width="${760*pop(l,.1)}" height="${253*pop(l,.1)}"/>`+
+  return BG(13,t)+`<rect x="${540-420*pop(l,.1)}" y="${640-20}" width="${840*pop(l,.1)}" height="${293*pop(l,.1)}" rx="40" fill="#111" opacity=".85"/><image href="data:image/png;base64,${LOGO}" x="${540-380*pop(l,.1)}" y="640" width="${760*pop(l,.1)}" height="${253*pop(l,.1)}"/>`+
    `<g transform="translate(540,1080) scale(${pop(l,.5)})">${txt(0,0,'¿Vas a ser el próximo?',54)}</g>`+
-   `<g transform="translate(540,1300) scale(${pop(t,tc-.3)*pulse})"><rect x="-380" y="-90" width="760" height="180" rx="90" fill="${RED}"/>${txt(0,-8,'Comenta',42)}${txt(0,58,'SUMIAGO',76)}</g>`+
+   `<g transform="translate(540,1300) scale(${pop(t,tc-.3)*pulse})"><rect x="-380" y="-90" width="760" height="180" rx="90" fill="#111" stroke="#fff" stroke-width="6"/>${txt(0,-8,'Comenta',42)}${txt(0,58,'SUMIAGO',76)}</g>`+
    `<g transform="translate(540,1520) scale(${pop(t,tpf-.2)})"><rect x="-300" y="-50" width="600" height="100" rx="50" fill="#fff"/>${txt(0,16,'🔗 Enlace en mi perfil',40,'#111')}</g>`+
    `<text x="540" y="1700" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="46" fill="#fff" opacity="${eo(pp(t,tc+.8,.5))}">sumiago.com</text>`;
 });
