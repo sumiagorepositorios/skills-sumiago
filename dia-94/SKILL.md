@@ -5,7 +5,7 @@ description: Crea el video del Día 94 de Tareas Diarias de Sumiago, "¿Qué voz
 
 # Día 94 — "¿Qué voz usas en tus videos?" (Voces IA de Sumiago)
 
-Video de unos 42 s. Cada frase la dice una de las 4 voces oficiales de la **Biblioteca de Voces IA** de Sumiago (sumiago.com/app/voces-ia.php?tab=biblioteca). En cada frase cambian el fondo y la escena.
+Video de unos 35 s. Cada frase la dice una de las 4 voces oficiales de la **Biblioteca de Voces IA** de Sumiago (sumiago.com/app/voces-ia.php?tab=biblioteca). En cada frase cambian el fondo y la escena.
 
 | # | Voz | Escena | Fondo |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Video de unos 42 s. Cada frase la dice una de las 4 voces oficiales de la **Bibl
 | 6 | Karla Sumiago | "VIDEOS LISTOS": TEMA, GUION, MÚSICA y EFECTOS aparecen cuando se nombran | rojo y ámbar |
 | 7 | Sumiaga Cruela | comentario "SUMIAGO" que se escribe letra a letra y "ENLACE EN MI PERFIL"; cierre con el logo | negro y rojo |
 
-Siempre visibles: etiqueta "SUMIAGO · VOCES IA", subtítulos palabra por palabra con las palabras clave en rojo, y abajo el avatar de la voz que habla, con anillos y ondas que se mueven con su volumen. Al cambiar de escena entra con zoom, destello y whoosh.
+Siempre visibles: etiqueta "SUMIAGO · VOCES IA", subtítulos palabra por palabra con las palabras clave en rojo, y abajo el avatar de la voz que habla, con anillos y ondas que se mueven con su volumen. Al cambiar de escena entra con zoom y destello.
 
 Copyright © Sumiago. Uso solo con autorización (ver LICENSE del repositorio).
 
@@ -30,8 +30,9 @@ Copyright © Sumiago. Uso solo con autorización (ver LICENSE del repositorio).
 ## Archivos
 
 - `guion.txt`: las 7 frases y la voz de cada una.
-- `scripts/render.py`: dibuja todo el video (1080x1920, 30 fps) a partir de los audios `l1.mp3` … `l7.mp3`. Los tiempos de cada palabra salen del volumen de cada audio.
-- `scripts/mix.py`: voces, música suave que baja cuando hablan, y whoosh en cada cambio de escena. Crea `final.wav`.
+- `scripts/limpiar.py`: limpia los audios de Voces IA: quita las colas raras y los zumbidos del final y baja el ruido. Crea `l1.wav` … `l7.wav`.
+- `scripts/render.py`: dibuja todo el video (1080x1920, 30 fps) a partir de `l1.wav` … `l7.wav`. Los tiempos de cada palabra salen del volumen de cada audio.
+- `scripts/mix.py`: voces y música suave que baja cuando hablan. Crea `final.wav`. Con `WHOOSH=1` agrega un whoosh en cada cambio de escena.
 - `assets/`: avatares de las 4 voces, `musica-suave.mp3`, `whoosh.mp3` y `pc-bg.png`, el fondo de la versión PC.
 
 ## Pasos
@@ -41,6 +42,7 @@ Copyright © Sumiago. Uso solo con autorización (ver LICENSE del repositorio).
 
 ```
 mkdir trabajo && cp assets/* scripts/* trabajo/ && cp l*.mp3 trabajo/ && cd trabajo
+python limpiar.py
 python render.py . movil-silent.mp4
 python mix.py .
 ffmpeg -i movil-silent.mp4 -i final.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -shortest -movflags +faststart dia-94.mp4

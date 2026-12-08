@@ -34,7 +34,7 @@ def wav(path):
 GAP, START = 0.38, 0.45
 T = []; t = START; ENV = {}
 for i in range(len(LINEAS)):
-    a = wav(f'{AUD}/l{i+1}.mp3'); d = len(a) / 16000
+    a = wav(f'{AUD}/l{i+1}.wav'); d = len(a) / 16000
     hop = 16000 // FPS
     rms = np.array([np.sqrt(np.mean(a[j:j+hop] ** 2)) for j in range(0, len(a) - hop, hop)] or [0])
     act = np.where(rms > max(0.01, rms.max() * 0.12))[0]
