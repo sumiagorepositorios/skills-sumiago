@@ -5,7 +5,7 @@ description: Crea el video del Día 95 de Tareas Diarias de Sumiago, "El sueldo 
 
 # Día 95 — "El sueldo es la droga más adictiva"
 
-Video animado de unos 54 s, narrado con la voz **Presentador** de Fish Audio. Cada frase del guion tiene su escena, y los subtítulos van palabra por palabra con las palabras clave resaltadas. Fondo oscuro con luz cálida, polvo flotando y viñeta.
+Video animado de unos 54 s, narrado con la voz **Presentador** de Fish Audio. Cada frase del guion tiene su escena, y los subtítulos van palabra por palabra con las palabras clave resaltadas. Cada escena tiene un fondo ilustrado que acompaña lo que se dice: hospital, sala con varios pacientes, farmacia, sala de la casa, cocina con ventana (mañana, atardecer, noche y lunes soleado), oficina con ciudad, campo abierto con sol, fondo de red social y fondo rojo de Sumiago. Los subtítulos van sobre una banda oscura para que se lean en cualquier fondo.
 
 | # | Frase | Escena |
 |---|---|---|
@@ -35,6 +35,7 @@ Copyright © Sumiago. Uso solo con autorización (ver LICENSE del repositorio).
 - `scripts/seg.json`: las 14 frases del guion. Si cambias una, `render.py` cambia los subtítulos solo.
 - `scripts/voz.py`: genera `s1.wav` … `s14.wav` con Fish, y les quita los silencios del principio y del final.
 - `scripts/render.py`: dibuja todo el video (1080x1920, 30 fps) con PIL. Las escenas están en `sc()`.
+- `scripts/fondos.py`: los 14 fondos ilustrados, uno por frase (`all_bgs()`, en el mismo orden de `seg.json`).
 - `scripts/mix.py`: voz con música suave de fondo que baja un poco cuando habla. Crea `final.wav`.
 - `assets/musica-suave.mp3` y `assets/pc-bg.png` (fondo de la versión PC).
 

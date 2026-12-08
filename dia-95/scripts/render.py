@@ -200,7 +200,7 @@ BILLS = ['ARRIENDO', 'LUZ', 'AGUA', 'TARJETA']
 
 def jar(d, x, y, level, s=1.0):
     w, h = 260 * s, 380 * s
-    ctext(d, (x, y - h - 30 * s), 'TU SUELDO', font('Black', 30 * s), WHITE)
+    ctext(d, (x, y - h - 30 * s), 'TU SUELDO', font('Black', 34 * s), INK)
     rr(d, (x - w / 2 - 10 * s, y - h - 14 * s, x + w / 2 + 10 * s, y - h + 10 * s), int(8 * s), (120, 90, 60))
     rr(d, (x - w / 2, y - h, x + w / 2, y), int(26 * s), (255, 255, 255, 40), (230, 230, 240, 200), int(5 * s))
     lv = max(0, min(1, level))
@@ -229,7 +229,9 @@ def make_bg(glow, seed):
     return Image.fromarray(np.clip(base, 0, 255).astype(np.uint8)).convert('RGBA')
 GLOWS = [(120, 80, 40), (70, 50, 110), (110, 70, 40), (60, 70, 120), (110, 80, 40), (90, 50, 100), (140, 30, 50),
          (90, 80, 40), (120, 30, 60), (60, 60, 110), (80, 60, 120), (40, 110, 80), (140, 30, 40), (120, 40, 80)]
-BG = [make_bg(g, i) for i, g in enumerate(GLOWS)]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fondos
+BG = fondos.all_bgs()
 rnd = random.Random(3)
 DUST = [(rnd.uniform(0, W), rnd.uniform(0, H), rnd.uniform(1.5, 3.5), rnd.uniform(6, 20), rnd.uniform(0, 6)) for _ in range(60)]
 
@@ -290,7 +292,7 @@ def sc(i, t, im):
         u = inout(lt / max(1, S['dur'])); lv = lerp(lv0, lv1, u)
         mood = {4: 'happy', 5: 'worried', 6: 'sad'}[i]
         desk_y = FLOOR - 20
-        rr(d, (0, desk_y, W, desk_y + 40), 0, (90, 60, 36)); d.rectangle((0, desk_y + 40, W, H), fill=(60, 40, 24))
+        rr(d, (0, desk_y, W, desk_y + 40), 0, (170, 118, 72)); d.rectangle((0, desk_y + 40, W, H), fill=(140, 96, 58))
         jar(d, 330, desk_y, lv, 1.1)
         man(d, 760, FLOOR + 60, 1.05, mood, sweat=(0, 2, 3)[i - 4], t=t, look=-1)
         days = {4: (1, 7), 5: (15, 19), 6: (28, 30)}[i]; dn = int(lerp(days[0], days[1], u) + 0.5)
@@ -305,7 +307,7 @@ def sc(i, t, im):
                 paste_scaled(im, glow_tag('CONTANDO MONEDAS', (255, 186, 60), 58), W / 2, 1720, back((t - wt(6, 'monedas') + .1) / .35))
     elif i == 7:  # siguiente dosis
         desk_y = FLOOR - 20
-        rr(d, (0, desk_y, W, desk_y + 40), 0, (90, 60, 36)); d.rectangle((0, desk_y + 40, W, H), fill=(60, 40, 24))
+        rr(d, (0, desk_y, W, desk_y + 40), 0, (170, 118, 72)); d.rectangle((0, desk_y + 40, W, H), fill=(140, 96, 58))
         u = ease((t - wt(7, 'dosis')) / 0.9) if t > wt(7, 'dosis') else 0
         jar(d, 330, desk_y, lerp(0.03, 1.0, u), 1.1)
         if 0 < u < 1:
@@ -393,7 +395,7 @@ def sc(i, t, im):
                 rr(dc, (40, 20, 200, 250), 34, (245, 245, 250, 230), (210, 210, 220), 4)
                 rr(dc, (48, 110, 192, 242), 26, (60, 200, 120))
                 ctext(dc, (120, 70), labels[k], font('Black', 28), INK)
-                ctext(dc, (120, 300), f'Ingreso {k + 1}', font('Bold', 30), WHITE)
+                ctext(dc, (120, 300), f'Ingreso {k + 1}', font('Black', 32), INK)
                 paste_scaled(im, c, x, 780 + math.sin(t * 2 + k) * 10, p * 1.25)
             if t > tr - .2:
                 for k, s in enumerate(('SIN RIESGOS', 'SIN TRAMPAS', 'SIN ESTAFAS')):
@@ -416,7 +418,7 @@ def sc(i, t, im):
         paste_scaled(im, c, W / 2, 800, back((t - tc + .2) / .4))
         if t > wt(12, 'red') - .2:
             p = back((t - wt(12, 'red') + .2) / .35)
-            paste_scaled(im, text_img('RED SOCIAL', font('Black', 84)), W / 2, 1150, p)
+            paste_scaled(im, text_img('RED SOCIAL', font('Black', 84), fill=INK), W / 2, 1150, p)
             paste_scaled(im, text_img('DE NEGOCIOS', font('Black', 84), pad=16, bg=RED, r=18), W / 2, 1260, back((t - wt(12, 'red') + .05) / .35))
     elif i == 13:  # CTA
         c = Image.new('RGBA', (620, 200), (0, 0, 0, 0)); dc = ImageDraw.Draw(c)
@@ -456,6 +458,9 @@ def caption(t, im):
             for p in parts:
                 if rw[-1] + p[0].width + 16 > W - 140 and rows[-1]: rows.append([]); rw.append(0)
                 rows[-1].append(p); rw[-1] += p[0].width + 16
+            bh = 84 * len(rows) + 40; bwid = max(rw) + 60
+            band = Image.new('RGBA', (int(bwid), int(bh)), (0, 0, 0, 0)); rr(ImageDraw.Draw(band), (0, 0, band.width - 1, band.height - 1), 30, (12, 12, 22, 190))
+            im.alpha_composite(band, (int((W - bwid) / 2), int(330 - 42 - 20 + 6)))
             for r_, row in enumerate(rows):
                 x = (W - (rw[r_] - 16)) / 2; y = 330 + r_ * 84
                 for ti, pp in row:
@@ -466,7 +471,7 @@ def frame(n):
     t = n / FPS; i = scene_of(t); lt = t - (T[i]['t0'] - .15)
     im = BG[i].copy(); d = ImageDraw.Draw(im)
     for (x, y, s, sp, ph) in DUST:
-        yy = (y - t * sp) % H; a = int(70 + 60 * math.sin(t * 2 + ph)); d.ellipse((x - s, yy - s, x + s, yy + s), fill=(255, 240, 210, max(0, a)))
+        yy = (y - t * sp) % H; a = int(70 + 60 * math.sin(t * 2 + ph)); d.ellipse((x - s, yy - s, x + s, yy + s), fill=(255, 255, 255, max(0, a // 2)))
     L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sc(i, t, L)
     z = 1 + 0.025 * min(1, lt / max(1, T[i]['dur']))
     if lt < .35 and i > 0:
@@ -486,7 +491,7 @@ def frame(n):
 
 yy, xx = np.mgrid[0:H, 0:W]
 _r = np.sqrt(((xx - W / 2) / (W * .75)) ** 2 + ((yy - H / 2) / (H * .62)) ** 2)
-VIG = Image.fromarray(np.dstack([np.zeros((H, W, 3), np.uint8), (np.clip(_r - .55, 0, 1) * 330).clip(0, 200).astype(np.uint8)]), 'RGBA')
+VIG = Image.fromarray(np.dstack([np.zeros((H, W, 3), np.uint8), (np.clip(_r - .7, 0, 1) * 200).clip(0, 90).astype(np.uint8)]), 'RGBA')
 
 if __name__ == '__main__':
     N = int(TOTAL * FPS)
