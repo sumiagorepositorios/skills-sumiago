@@ -19,7 +19,7 @@ LINEAS = [
     ('locutor-sumiago', 'Son los personajes de la biblioteca de Voces IA de Sumiago.com'),
     ('amanda-sensual', 'Y tu propia voz la puedes clonar. Se llama Voces IA.'),
     ('sumiaga-cruela', 'Si te gusta este tipo de contenido... ¡sígueme!'),
-    ('locutor-sumiago', 'Nuestra red social de negocios, Sumiago, te enseña cómo hacer tareas diarias para que tengas resultados de ingresos, colocando tu sistema en semiautomático,'),
+    ('locutor-sumiago', 'Nuestra red social de negocios, Sumiago, te enseña cómo hacer tareas diarias para que tengas resultados de ingresos, colocando tu sistema en semiautomático.'),
     ('karla-sumiago', 'dándote los videos listos: con el tema, el guion, la música y los efectos.'),
     ('sumiaga-cruela', 'Si deseas saber más de nuestra red social, comenta SUMIAGO o ve al enlace de mi perfil.'),
 ]
