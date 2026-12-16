@@ -1,0 +1,17 @@
+{
+  "nombre": "rouss-nails",
+  "negocio": "Rouss Nails",
+  "portada": "sumiago.com/@RoussNails",
+  "voz_id": "3f45a7fd7a614655a61eb7027b955783",
+  "color": [233, 196, 106],
+  "escenas": [
+    {"media": "local-1.jpg", "titulo": ["SAN MATEO", "DONDE CADA CORTE", "ES ARTE"], "voz": "En San Mateo hay un lugar donde cada corte se convierte en arte."},
+    {"media": "flyer.jpg", "ajuste": "entero", "titulo": [], "voz": "Rouss Nails, Barber Studio Premium: cortes, barba, spa capilar y cuidado de la piel."},
+    {"media": "local-2.mp4", "titulo": ["", "UN ESTILO QUE", "HABLA POR TI"], "voz": "Manos expertas y un estilo que habla por ti."},
+    {"media": "aviso.jpg", "ajuste": "entero", "titulo": [], "voz": "Ya estamos nuevamente atendiendo en San Mateo. Escríbenos para agendar."},
+    {"media": "barba.jpg", "titulo": ["", "FADES PRECISOS", "BARBA PERFILADA"], "voz": "Fades precisos y barba perfilada."},
+    {"media": "local-3.mp4", "titulo": ["", "TOQUE", "PREMIUM"], "voz": "Un toque premium del que sales sintiéndote otro."},
+    {"tipo": "portada", "media": "portada.png", "voz": "¿Quieres una portada así para tu negocio?"}
+  ],
+  "cierre": "Mira la portada de Rouss Nails en sumiago punto com."
+}
