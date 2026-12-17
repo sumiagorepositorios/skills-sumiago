@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:P;src:url(Poppins-Bold.ttf);font-weight:800}
+@font-face{font-family:P;src:url(Poppins-Medium.ttf);font-weight:500}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#07090F;font-family:P,sans-serif;color:#fff}
+#bg{position:absolute;inset:0;background:radial-gradient(900px 700px at 50% 22%,rgba(229,38,43,.28),transparent 70%),radial-gradient(800px 800px at 85% 95%,rgba(229,38,43,.14),transparent 70%),#07090F}
+#grid{position:absolute;inset:-200px;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:90px 90px}
+.scene{position:absolute;inset:0;display:none}
+.h{position:absolute;left:70px;right:70px;top:230px;font-weight:800;font-size:88px;line-height:1.05;letter-spacing:-2px}
+.r{color:#FF3B3F}.g{color:#3DDC84}
+.k{font-weight:700;font-size:32px;letter-spacing:6px;color:#FF5A5E;text-transform:uppercase;position:absolute;left:74px;top:160px}
+#sub{position:absolute;left:80px;right:80px;top:1480px;text-align:center;font-weight:700;font-size:44px;line-height:1.3;text-shadow:0 4px 20px #000}
+#sub span{background:rgba(0,0,0,.55);padding:6px 18px;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.card{background:linear-gradient(180deg,#141A28,#0E1320);border:2px solid rgba(255,255,255,.08);border-radius:34px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.brand{position:absolute;left:0;right:0;top:70px;text-align:center;font-weight:700;font-size:32px;opacity:.85}
+.pill{display:inline-block;padding:10px 26px;border-radius:999px;font-weight:700;font-size:30px}
+.row{display:flex;align-items:center;gap:26px;font-weight:700;font-size:44px;padding:26px 34px;margin-bottom:20px}
+.ic{width:90px;height:90px;border-radius:24px;background:#FF3B3F;display:flex;align-items:center;justify-content:center;font-size:50px;flex:none}
+.pc{position:absolute;width:420px;height:300px;padding:30px;text-align:center}
+.pc .p{font-weight:800;font-size:110px;line-height:1}
+.pc .l{font-weight:500;font-size:32px;opacity:.75}
+</style></head><body>
+<div id="bg"></div><div id="grid"></div>
+<div class="brand" id="brand">DNS LOCAL PRO · RedCore<span class="r">360</span></div>
+
+<!-- S1 hook -->
+<div class="scene" id="s1">
+  <div class="k">Dueño de ISP</div>
+  <div class="h">¿Tus clientes dicen que <span class="r">"el internet está lento"</span>?</div>
+  <div id="br" class="card" style="position:absolute;left:110px;top:720px;width:860px;height:560px;overflow:hidden">
+    <div style="height:70px;background:#1C2333;display:flex;align-items:center;gap:14px;padding:0 26px">
+      <span style="width:20px;height:20px;border-radius:50%;background:#FF5F57"></span><span style="width:20px;height:20px;border-radius:50%;background:#FEBC2E"></span><span style="width:20px;height:20px;border-radius:50%;background:#28C840"></span>
+      <span style="flex:1;margin-left:20px;background:#0E1320;border-radius:20px;padding:6px 20px;font-size:24px;opacity:.7">https://www.google.com</span></div>
+    <svg id="spin" width="200" height="200" style="position:absolute;left:330px;top:150px" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="18"/><circle cx="100" cy="100" r="80" fill="none" stroke="#FF3B3F" stroke-width="18" stroke-linecap="round" stroke-dasharray="130 400"/></svg>
+    <div style="position:absolute;left:0;right:0;top:380px;text-align:center;font-weight:700;font-size:40px;opacity:.85">Resolviendo host…</div>
+    <div style="position:absolute;left:80px;right:80px;top:460px;height:18px;background:rgba(255,255,255,.1);border-radius:9px"><div id="bar" style="height:100%;width:10%;background:#FF3B3F;border-radius:9px"></div></div>
+  </div>
+  <div id="b1" style="position:absolute;left:90px;top:1300px;background:#fff;color:#111;border-radius:30px 30px 30px 6px;padding:18px 28px;font-weight:700;font-size:36px">😤 ¡No carga nada!</div>
+  <div id="b2" style="position:absolute;right:90px;top:1220px;background:#fff;color:#111;border-radius:30px 30px 6px 30px;padding:18px 28px;font-weight:700;font-size:36px">🐢 ¿Otra vez lento?</div>
+</div>
+
+<!-- S2 logo -->
+<div class="scene" id="s2">
+  <svg id="ring" width="600" height="600" style="position:absolute;left:240px;top:320px" viewBox="0 0 600 600">
+    <circle cx="300" cy="300" r="260" fill="none" stroke="rgba(255,59,63,.22)" stroke-width="6"/>
+    <circle id="arc" cx="300" cy="300" r="260" fill="none" stroke="#FF3B3F" stroke-width="14" stroke-linecap="round" stroke-dasharray="1634" stroke-dashoffset="1634" transform="rotate(-90 300 300)"/>
+    <circle id="core" cx="300" cy="300" r="130" fill="#FF3B3F"/>
+    <text x="300" y="328" text-anchor="middle" style="font-family:P;font-weight:700;font-size:86px" fill="#fff">DNS</text>
+  </svg>
+  <div id="s2t" style="position:absolute;left:0;right:0;top:1000px;text-align:center">
+    <div style="font-weight:800;font-size:118px;letter-spacing:-3px;line-height:1">DNS LOCAL <span class="r">PRO</span></div>
+    <div style="font-weight:700;font-size:44px;margin-top:22px;line-height:1.25">Un DNS propio para tu ISP</div>
+    <div style="font-size:30px;opacity:.65;margin-top:18px">por RedCore360</div>
+  </div>
+</div>
+
+<!-- S3 cache diagram -->
+<div class="scene" id="s3">
+  <div class="k">Cómo funciona</div>
+  <div class="h">Caché local: <span class="r">responde al instante</span></div>
+  <svg id="dg" width="1080" height="820" style="position:absolute;left:0;top:560px" viewBox="0 0 1080 820">
+    <g id="cl"></g>
+    <rect id="srv" x="380" y="300" width="320" height="220" rx="34" fill="#141A28" stroke="#FF3B3F" stroke-width="6"/>
+    <text x="540" y="395" text-anchor="middle" style="font-family:P;font-weight:700;font-size:44px" fill="#fff">PC DNS</text>
+    <text x="540" y="455" text-anchor="middle" style="font-family:P;font-weight:700;font-size:36px" fill="#3DDC84">⚡ CACHÉ</text>
+    <circle cx="540" cy="80" r="70" fill="#141A28" stroke="#7CC4FF" stroke-width="5"/><text x="540" y="100" text-anchor="middle" font-size="62">🌐</text>
+    <line x1="540" y1="150" x2="540" y2="300" stroke="rgba(124,196,255,.4)" stroke-width="5" stroke-dasharray="14 12"/>
+    <g id="pk"></g>
+    <text id="tag1" x="140" y="760" style="font-family:P;font-weight:700;font-size:34px" fill="#3DDC84">✓ Repetida: desde caché</text>
+    <text id="tag2" x="610" y="225" style="font-family:P;font-weight:700;font-size:32px" fill="#7CC4FF">Nueva → internet</text>
+  </svg>
+</div>
+
+<!-- S4 benefits -->
+<div class="scene" id="s4">
+  <div class="k">Beneficios</div>
+  <div class="h">Tu red, <span class="r">más rápida</span></div>
+  <div id="bens" style="position:absolute;left:70px;right:70px;top:560px"></div>
+</div>
+
+<!-- S5 features -->
+<div class="scene" id="s5">
+  <div class="k">Fácil de instalar</div>
+  <div class="h">Listo en <span class="r">15 minutos</span></div>
+  <div id="feats" style="position:absolute;left:70px;right:70px;top:580px"></div>
+</div>
+
+<!-- S6 license -->
+<div class="scene" id="s6">
+  <div class="k">Tranquilidad</div>
+  <div class="h">Tu red <span class="r">nunca</span> se queda sin DNS</div>
+  <div id="lic" class="card" style="position:absolute;left:110px;top:640px;width:860px;padding:40px">
+    <div style="background:#5E1E22;color:#FF9A9D;border-radius:20px;padding:20px 26px;font-weight:700;font-size:34px">⚠️ Licencia vencida · Aviso de pago</div>
+    <div style="display:flex;align-items:center;gap:26px;margin-top:40px">
+      <span id="dot" style="width:70px;height:70px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 0 rgba(61,220,132,.6)"></span>
+      <div><div style="font-weight:800;font-size:56px" class="g">DNS ACTIVO</div><div style="font-size:30px;opacity:.7">Sigue respondiendo consultas</div></div>
+    </div>
+    <div id="q" style="margin-top:30px;font-size:30px;opacity:.8;font-weight:500"></div>
+  </div>
+</div>
+
+<!-- S7 escudo -->
+<div class="scene" id="s7">
+  <div class="k">Nuevo · Escudo</div>
+  <div class="h">Bloquea anuncios <span class="r">desde tu DNS</span></div>
+  <svg id="shield" width="420" height="480" style="position:absolute;left:330px;top:720px" viewBox="0 0 420 480">
+    <path d="M210 20 L380 80 L380 230 C380 350 300 430 210 460 C120 430 40 350 40 230 L40 80 Z" fill="#1A0A0D" stroke="#FF3B3F" stroke-width="12"/>
+    <path d="M210 70 L335 115 L335 230 C335 320 278 382 210 408 C142 382 85 320 85 230 L85 115 Z" fill="#FF3B3F"/>
+    <path d="M150 240 L195 285 L280 195" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div id="ads"></div>
+  <div id="esc" style="position:absolute;left:0;right:0;top:1250px;text-align:center;font-weight:800;font-size:64px;letter-spacing:4px">ESCUDO</div>
+  <div id="aj" class="pill" style="position:absolute;left:310px;top:1345px;background:#1C2333;font-size:32px">🎚️ Con un solo ajuste</div>
+</div>
+
+<!-- S8 toda la red -->
+<div class="scene" id="s8">
+  <div class="k">Para toda la red</div>
+  <div class="h">Todos tus dispositivos, <span class="r">sin instalar nada</span></div>
+  <div id="devs" style="position:absolute;left:90px;right:90px;top:660px;display:grid;grid-template-columns:1fr 1fr;gap:30px"></div>
+</div>
+
+<!-- S9 páginas limpias -->
+<div class="scene" id="s9">
+  <div class="k">Navegación más fluida</div>
+  <div class="h">Páginas más <span class="r">limpias y rápidas</span></div>
+  <div id="pgA" class="card" style="position:absolute;left:70px;top:620px;width:450px;height:700px;padding:24px;overflow:hidden">
+    <div style="font-weight:700;font-size:30px;margin-bottom:14px;color:#FF7A7E">Sin Escudo</div>
+    <div class="adb" style="height:120px;background:#F5A524;border-radius:14px;color:#000;font-weight:800;font-size:34px;display:flex;align-items:center;justify-content:center">ANUNCIO</div>
+    <div style="height:22px;background:rgba(255,255,255,.15);border-radius:8px;margin:18px 0 10px"></div><div style="height:22px;width:70%;background:rgba(255,255,255,.15);border-radius:8px"></div>
+    <div class="adb" style="height:160px;background:#8E44AD;border-radius:14px;margin-top:18px;font-weight:800;font-size:34px;display:flex;align-items:center;justify-content:center">ANUNCIO</div>
+    <div class="adb" style="height:120px;background:#1E6FFF;border-radius:14px;margin-top:18px;font-weight:800;font-size:34px;display:flex;align-items:center;justify-content:center">ANUNCIO</div>
+    <div style="position:absolute;left:24px;right:24px;bottom:24px"><div style="font-size:24px;opacity:.7">Cargando…</div><div style="height:16px;background:rgba(255,255,255,.1);border-radius:8px;margin-top:8px"><div id="barA" style="height:100%;background:#FF3B3F;border-radius:8px;width:0"></div></div></div>
+  </div>
+  <div id="pgB" class="card" style="position:absolute;left:560px;top:620px;width:450px;height:700px;padding:24px;overflow:hidden;border:4px solid #3DDC84">
+    <div style="font-weight:700;font-size:30px;margin-bottom:14px" class="g">Con Escudo 🛡️</div>
+    <div style="height:180px;background:rgba(255,255,255,.12);border-radius:14px"></div>
+    <div style="height:22px;background:rgba(255,255,255,.15);border-radius:8px;margin:18px 0 10px"></div><div style="height:22px;width:80%;background:rgba(255,255,255,.15);border-radius:8px;margin-bottom:10px"></div><div style="height:22px;width:60%;background:rgba(255,255,255,.15);border-radius:8px;margin-bottom:10px"></div><div style="height:22px;width:75%;background:rgba(255,255,255,.15);border-radius:8px"></div>
+    <div style="position:absolute;left:24px;right:24px;bottom:24px"><div id="okB" style="font-size:24px" class="g">Cargando…</div><div style="height:16px;background:rgba(255,255,255,.1);border-radius:8px;margin-top:8px"><div id="barB" style="height:100%;background:#3DDC84;border-radius:8px;width:0"></div></div></div>
+  </div>
+</div>
+
+<!-- S10 licencia -->
+<div class="scene" id="s10">
+  <div class="k">Sin otro programa</div>
+  <div class="h">Se activa en tu <span class="r">misma licencia</span></div>
+  <div id="panel" class="card" style="position:absolute;left:110px;top:660px;width:860px;padding:40px">
+    <div style="font-weight:800;font-size:44px">DNS LOCAL <span class="r">PRO</span></div>
+    <div style="font-size:28px;opacity:.6;margin-bottom:30px">Panel · Mi licencia</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-top:2px solid rgba(255,255,255,.08)"><div style="font-weight:700;font-size:38px">⚡ DNS con caché</div><div class="pill g" style="background:#123824">Activo</div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-top:2px solid rgba(255,255,255,.08)"><div style="font-weight:700;font-size:38px">🛡️ Escudo</div>
+      <div id="tg" style="width:150px;height:80px;border-radius:40px;background:#333;position:relative"><div id="kn" style="position:absolute;top:8px;left:8px;width:64px;height:64px;border-radius:50%;background:#fff"></div></div></div>
+    <div id="act" style="margin-top:20px;font-weight:700;font-size:34px" class="g">✓ Escudo activado</div>
+  </div>
+</div>
+
+<!-- S7 prices -->
+<div class="scene" id="s11">
+  <div class="k">Planes</div>
+  <div class="h">Desde <span class="r">$5</span> al mes</div>
+  <div id="p1" class="card pc" style="left:90px;top:560px"><div class="l">Mensual</div><div class="p">$5</div><div class="l">por mes</div></div>
+  <div id="p2" class="card pc" style="left:570px;top:560px"><div class="l">Trimestral</div><div class="p">$14</div><div class="l">3 meses</div></div>
+  <div id="p3" class="card pc" style="left:90px;top:900px"><div class="l">Semestral</div><div class="p">$25</div><div class="l">6 meses</div></div>
+  <div id="p4" class="card pc" style="left:570px;top:900px;border:4px solid #FF3B3F;background:linear-gradient(180deg,#3A1216,#1A0A0D)"><div class="l" style="opacity:1;color:#FF7A7E;font-weight:700">⭐ Mejor precio</div><div class="p">$40</div><div class="l">al año · ahorras $20</div></div>
+</div>
+
+<!-- S8 CTA -->
+<div class="scene" id="s12">
+  <div style="position:absolute;left:0;right:0;top:230px;text-align:center">
+    <div style="font-weight:800;font-size:104px;letter-spacing:-3px;line-height:1">DNS LOCAL <span class="r">PRO</span></div>
+    <div style="font-size:36px;opacity:.75;margin-top:14px">por RedCore360</div>
+  </div>
+  <div id="dl" style="position:absolute;left:110px;right:110px;top:600px;text-align:center;background:#FF3B3F;border-radius:30px;padding:36px;font-weight:800;font-size:54px;box-shadow:0 20px 60px rgba(255,59,63,.35)">⬇️ Descargar para Windows</div>
+  <div id="url" style="position:absolute;left:60px;right:60px;top:820px;text-align:center;font-weight:800;font-size:54px">dnsmanager.<span class="r">redcore360</span>.com</div>
+  <div id="wa" style="position:absolute;left:110px;right:110px;top:980px;text-align:center;background:#25D366;color:#06210F;border-radius:30px;padding:30px;font-weight:800;font-size:50px">💬 Cotiza por WhatsApp</div>
+  <div id="req" style="position:absolute;left:0;right:0;top:1180px;text-align:center;font-weight:500;font-size:32px;opacity:.7">Windows 10 · 11 · Server — 64 y 32 bits</div>
+</div>
+
+<!-- S13 cierre Sumiago -->
+<div class="scene" id="s13" style="background:linear-gradient(180deg,#fff,#FFF3F3)">
+  <div id="hearts"></div>
+  <div id="c1" style="position:absolute;left:40px;right:40px;top:260px;text-align:center;color:#111;font-weight:800;font-size:76px;line-height:1.15">¿Quieres hacer videos así<br>para <span id="pt">tu </span><span id="cw" style="color:#E3171E">NEGOCIO</span>?</div>
+  <div id="c2" style="position:absolute;left:0;right:0;top:560px;text-align:center;color:#444;font-weight:500;font-size:42px">Visita el enlace de mi perfil</div>
+  <img id="c3" src="logo-sumiago.png" style="position:absolute;left:190px;top:660px;width:700px">
+  <div id="c4" style="position:absolute;left:250px;right:250px;top:950px;text-align:center;background:#E3171E;color:#fff;border-radius:60px;padding:24px;font-weight:800;font-size:56px;box-shadow:0 16px 40px rgba(227,23,30,.35)">sumiago.com</div>
+  <div id="c5" style="position:absolute;left:0;right:0;top:1110px;text-align:center;color:#222;font-weight:700;font-size:40px">y te enseño a hacerlos dentro</div>
+</div>
+
+<div id="sub"><span id="subt"></span></div>
+<script>
+const C=x=>Math.max(0,Math.min(1,x)),E=x=>{x=C(x);return 1-Math.pow(1-x,3)};
+const B=x=>{x=C(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+const IN=(el,t,a,d=.5,dx=0,dy=60)=>{const p=E((t-a)/d);el.style.opacity=p;el.style.transform=`translate(${(1-p)*dx}px,${(1-p)*dy}px)`};
+const POP=(el,t,a,d=.45)=>{const p=B((t-a)/d);el.style.opacity=C(p*2);el.style.transform=`scale(${.5+.5*p})`};
+const rows=(id,items)=>$(id).innerHTML=items.map(x=>`<div class="card row"><div class="ic">${x[0]}</div><div>${x[1]}${x[2]?`<div style="font-weight:500;font-size:30px;opacity:.7">${x[2]}</div>`:''}</div></div>`).join('');
+rows('bens',[['📉','Menos tráfico','en tu enlace a internet'],['⚡','Navegación más rápida','respuestas desde caché local'],['🛡️','Más estabilidad','aunque el DNS externo esté lento']]);
+rows('feats',[['📡','Compatible con MikroTik','y routers con DNS por DHCP'],['🪟','Servicio de Windows','arranca solo tras reiniciar'],['🔒','Acceso restringido','tú defines qué redes lo usan'],['📊','Panel en español','resumen de consultas']]);
+// clients
+const CL=[[120,250],[120,560],[960,250],[960,560]];
+$('cl').innerHTML=CL.map(([x,y],i)=>`<g class="cli"><circle cx="${x}" cy="${y}" r="62" fill="#141A28" stroke="#fff" stroke-width="4"/><text x="${x}" y="${y+22}" text-anchor="middle" font-size="58">${['📱','💻','💻','📱'][i]}</text><line x1="${x+(x<540?62:-62)}" y1="${y}" x2="${x<540?380:700}" y2="410" stroke="rgba(255,255,255,.2)" stroke-width="5"/></g>`).join('');
+$('pk').innerHTML=CL.map((c,i)=>`<circle class="pkt" r="18" fill="#3DDC84"/>`).join('')+`<circle id="pkn" r="18" fill="#7CC4FF"/>`;
+const ADS=[[160,800],[900,760],[120,1180],[940,1150],[540,640]];
+$('ads').innerHTML=ADS.map(([x,y],k)=>`<div class="ad" data-x="${x}" data-y="${y}" style="position:absolute;width:180px;height:100px;border-radius:16px;background:${['#F5A524','#8E44AD','#1E6FFF','#2ECC71','#FF69B4'][k]};display:flex;align-items:center;justify-content:center;font-weight:800;font-size:40px;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.5)">AD<span class="x" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:110px;color:#FF2A2F;opacity:0">✕</span></div>`).join('');
+$('devs').innerHTML=[['📱','Celulares'],['📺','Smart TV'],['🎮','Consolas'],['💻','Computadoras']].map(d=>`<div class="card dv" style="height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative"><div style="font-size:120px">${d[0]}</div><div style="font-weight:700;font-size:40px">${d[1]}</div><div class="ck" style="position:absolute;top:20px;right:20px;width:64px;height:64px;border-radius:50%;background:#FF3B3F;display:flex;align-items:center;justify-content:center;font-size:36px">🛡️</div></div>`).join('');
+$('hearts').innerHTML=Array.from({length:18},(_,k)=>`<div class='ht' data-x='${(k*157)%1040}' style='position:absolute;font-size:${30+(k*13)%40}px;color:rgba(227,23,30,${.12+(k%4)*.05})'>❤</div>`).join('');
+let SC=[],SUBS=[];window.setup=(s,u)=>{SC=s;SUBS=u};
+window.render=(t)=>{
+ let i=0;for(let k=0;k<SC.length;k++){if(t>=SC[k][0])i=k}
+ const lt=t-SC[i][0];
+ document.querySelectorAll('.scene').forEach((s,k)=>s.style.display=k==i?'block':'none');
+ {const pr=SUBS[i].split('|');const ci=Math.min(pr.length-1,Math.floor((lt/SC[i][1])*pr.length*1.08));$('subt').textContent=pr[ci];}$('sub').style.opacity=E(lt/.25);
+ $('brand').style.opacity=(i==1||i==11||i==12)?0:.85;$('bg').style.opacity=i==12?0:1;$('grid').style.opacity=i==12?0:1;
+ $('grid').style.transform=`translate(${(t*12)%90}px,${(t*18)%90}px)`;
+ const sc=$('s'+(i+1));
+ sc.querySelectorAll('.k').forEach(e=>IN(e,lt,0,.4,0,30));
+ sc.querySelectorAll('.h').forEach(e=>IN(e,lt,.05,.5,0,70));
+ if(i==0){IN($('br'),lt,.2,.5,0,120);$('spin').style.transform=`rotate(${lt*300}deg)`;$('bar').style.width=(10+18*C(lt/2.5))+'%';POP($('b1'),lt,1.0);POP($('b2'),lt,1.6)}
+ if(i==1){$('arc').setAttribute('stroke-dashoffset',1634*(1-E(lt/1.4)));$('arc').setAttribute('transform',`rotate(${-90+lt*40} 300 300)`);$('core').setAttribute('r',130*B(lt/.6));IN($('s2t'),lt,.8,.6)}
+ if(i==2){
+  document.querySelectorAll('#cl .cli').forEach((g,k)=>{g.style.opacity=E((lt-.1-k*.12)/.3)});
+  document.querySelectorAll('#pk .pkt').forEach((p,k)=>{const [x,y]=CL[k];const tx=x<540?380:700,ty=410;const per=1.1,ph=((lt-.6-k*.27)%per+per)%per/per;const on=lt>.6+k*.27;
+   const f=ph<.5?ph*2:2-ph*2;p.setAttribute('cx',x+(tx-x)*f);p.setAttribute('cy',y+(ty-y)*f);p.setAttribute('opacity',on?1:0);p.setAttribute('fill',ph<.5?'#FFFFFF':'#3DDC84')});
+  const n=$('pkn');const ph=C((lt-2.2)/1.6);const f=ph<.5?ph*2:2-ph*2;n.setAttribute('cx',540);n.setAttribute('cy',300-150*f);n.setAttribute('opacity',lt>2.2&&lt<3.8?1:0);
+  $('tag1').setAttribute('opacity',E((lt-1.2)/.4));$('tag2').setAttribute('opacity',E((lt-2.3)/.4));
+  $('srv').setAttribute('stroke-width',6+3*Math.abs(Math.sin(lt*6)));
+ }
+ if(i==3) $('bens').querySelectorAll('.row').forEach((e,k)=>IN(e,lt,.3+k*1.0,.45,-220,0));
+ if(i==4) $('feats').querySelectorAll('.row').forEach((e,k)=>IN(e,lt,.3+k*1.1,.45,-220,0));
+ if(i==5){IN($('lic'),lt,.2,.5,0,100);const pp=(lt*1.3)%1;$('dot').style.boxShadow=`0 0 0 ${pp*40}px rgba(61,220,132,${.6*(1-pp)})`;
+  $('q').textContent='✓ Tus clientes siguen navegando';$('q').style.opacity=.8*E((lt-1.2)/.4)}
+ if(i==10){['p1','p2','p3','p4'].forEach((id,k)=>POP($(id),lt,.3+k*.35));if(lt>2)$('p4').style.transform+=` scale(${1+.03*Math.sin(lt*7)})`}
+ if(i==11){POP($('dl'),lt,.2);IN($('url'),lt,.9,.5);POP($('wa'),lt,2.6);$('wa').style.transform+=` scale(${1+.025*Math.sin(lt*7)*C(lt-3.2)})`;IN($('req'),lt,3.4,.5,0,30)}
+ if(i==6){const sp=B((lt-.1)/.6);$('shield').style.opacity=C(sp*2);$('shield').style.transform=`scale(${.5+.5*sp})`;
+  document.querySelectorAll('#ads .ad').forEach((a,k)=>{const st=.6+k*.45,p=C((lt-st)/.6);const sx=+a.dataset.x,sy=+a.dataset.y,tx=540,ty=960;
+   a.style.left=(sx+(tx-sx)*p*0.62-90)+'px';a.style.top=(sy+(ty-sy)*p*0.62-50)+'px';a.style.opacity=lt<st?0:(p<1?1:Math.max(0,1-(lt-st-.6)*2));
+   a.querySelector('.x').style.opacity=p>=1?1:0;a.style.transform=p>=1?'scale(.85) rotate(-8deg)':'none'});
+  IN($('esc'),lt,.5,.5,0,30);POP($('aj'),lt,3.5)}
+ if(i==7) $('devs').querySelectorAll('.dv').forEach((e,k)=>{POP(e,lt,.3+k*.5);e.querySelector('.ck').style.opacity=E((lt-.7-k*.5)/.3)});
+ if(i==8){IN($('pgA'),lt,.2,.5,-150,0);IN($('pgB'),lt,.5,.5,150,0);$('barA').style.width=(35*C((lt-.8)/4))+'%';const pb=C((lt-.8)/1.2);$('barB').style.width=(100*pb)+'%';$('okB').textContent=pb>=1?'✓ Listo':'Cargando…';
+  document.querySelectorAll('#pgA .adb').forEach((e,k)=>{e.style.transform=`translateX(${Math.sin(lt*8+k)*4}px)`})}
+ if(i==9){IN($('panel'),lt,.2,.5,0,100);const on=E((lt-1.4)/.3);$('kn').style.left=(8+70*on)+'px';$('tg').style.background=on>.5?'#3DDC84':'#333';$('act').style.opacity=E((lt-1.8)/.4)}
+ if(i==12){IN($('c1'),lt,.1,.5,0,40);$('cw').textContent=lt<3.2?'NEGOCIO':'VENDERLOS';$('pt').style.display=lt<3.2?'inline':'none';$('cw').style.display='inline-block';const sw=lt>3.2?B((lt-3.2)/.4):1;$('cw').style.transform=`scale(${lt>3.2?.6+.4*sw:1})`;
+  IN($('c2'),lt,4.6,.4,0,20);POP($('c3'),lt,5.6,.5);POP($('c4'),lt,6.2,.45);IN($('c5'),lt,7.4,.4,0,20);
+  document.querySelectorAll('#hearts .ht').forEach((h,k)=>{const sp=40+k*7,y=(1960-((lt*sp+k*233)%2100));h.style.top=y+'px';h.style.left=(+h.dataset.x+Math.sin(lt*1.5+k)*20)+'px'})}
+};
+</script></body></html>
