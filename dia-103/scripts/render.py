@@ -16,6 +16,7 @@ FONT = 'Poppins'
 RED, DRED, BLK, WHT, GRY = (0.88, 0.02, 0.0), (0.55, 0.0, 0.0), (0.07, 0.07, 0.07), (1, 1, 1), (0.45, 0.45, 0.48)
 GRN, GOLD = (0.09, 0.64, 0.29), (0.98, 0.75, 0.14)
 LEAD, GAP = 0.35, 0.40
+PL, PR = 2.9, 9.5   # segundos por corte: izquierda (con Sumiago) y derecha
 SAL = os.path.join(AQUI, 'salida'); os.makedirs(SAL, exist_ok=True)
 
 def dur(f):
@@ -93,19 +94,37 @@ def stick(cr, x, y, s=1.0, mood='feliz', brazo=0.0, pierna=0.0, capa=False, dela
         line(cr, [(x, sh), (x + 30 * k, sh + 44 * k - a1 * 20 * k), (x + 26 * k, sh + 84 * k)], lw)
     head(cr, x, hy, r, mood, pelo, lagrima, mira)
 
-def head(cr, x, y, r, mood='feliz', pelo=None, lagrima=0.0, mira=0.0):
+def head(cr, x, y, r, mood='feliz', pelo=None, lagrima=0.0, mira=0.0, pelo_h=None):
     cr.arc(x, y, r, 0, 2 * math.pi); rgb(WHT, cr); cr.fill_preserve(); rgb(BLK, cr); cr.set_line_width(r * 0.16); cr.stroke()
+    if pelo_h is not None:
+        ry = r * (0.42 + 0.95 * pelo_h); cy = y - r * 0.38
+        cr.save(); cr.rectangle(x - r * 2, cy - ry - 2, r * 4, ry + 2 + r * 0.08); cr.clip()
+        cr.save(); cr.translate(x, cy); cr.scale(r * (1.08 + 0.18 * pelo_h), ry); cr.arc(0, 0, 1, 0, 2 * math.pi); cr.restore(); rgb(BLK, cr); cr.fill()
+        cr.restore()
     if pelo == 'corto':
         cr.arc(x, y, r, math.pi * 1.05, math.pi * 1.95); cr.close_path(); rgb(BLK, cr); cr.fill()
     elif pelo == 'largo':
         cr.arc(x, y - r * 0.1, r * 1.08, math.pi * 0.95, math.pi * 2.05); cr.close_path(); rgb(BLK, cr); cr.fill()
         cr.arc(x, y + r * 0.05, r * 0.86, 0, 2 * math.pi); rgb(WHT, cr); cr.fill()
+    if mood.startswith('perfil'):
+        # mirando a la izquierda (hacia la cabeza del cliente)
+        cr.arc(x - r * 0.5, y - r * 0.08, r * 0.12, 0, 2 * math.pi); rgb(BLK, cr); cr.fill()
+        cr.move_to(x - r * 0.98, y - r * 0.05); cr.line_to(x - r * 1.18, y + r * 0.16); cr.line_to(x - r * 0.95, y + r * 0.2); rgb(WHT, cr); cr.fill_preserve(); rgb(BLK, cr); cr.set_line_width(r * 0.1); cr.stroke()
+        if mood == 'perfil':
+            cr.arc(x - r * 0.62, y + r * 0.42, r * 0.2, 0.1 * math.pi, 0.75 * math.pi); rgb(BLK, cr); cr.set_line_width(r * 0.09); cr.stroke()
+        else:
+            line(cr, [(x - r * 0.78, y + r * 0.5), (x - r * 0.48, y + r * 0.5)], r * 0.08)
+        return
     ex = r * 0.36; ey = -r * 0.08; mx = mira * r * 0.12
     for sg in (-1, 1):
         if mood == 'triste':
             line(cr, [(x + sg * ex - r * 0.16 + mx, y + ey - r * 0.2 - sg * r * 0.05), (x + sg * ex + r * 0.16 + mx, y + ey - r * 0.2 + sg * r * 0.05)], r * 0.08)
         cr.arc(x + sg * ex + mx, y + ey, r * 0.11, 0, 2 * math.pi); rgb(BLK, cr); cr.fill()
-    if mood == 'feliz':
+    if mood == 'tranquilo':
+        for sg in (-1, 1):
+            cr.arc(x + sg * ex, y + ey, r * 0.13, 0.1 * math.pi, 0.9 * math.pi); rgb(WHT, cr); cr.fill()
+        cr.arc(x + mx, y + r * 0.12, r * 0.36, 0.2 * math.pi, 0.8 * math.pi); rgb(BLK, cr); cr.set_line_width(r * 0.1); cr.stroke()
+    elif mood == 'feliz':
         cr.arc(x + mx, y + r * 0.12, r * 0.42, 0.15 * math.pi, 0.85 * math.pi); rgb(BLK, cr); cr.set_line_width(r * 0.1); cr.stroke()
     elif mood == 'muyfeliz':
         cr.arc(x + mx, y + r * 0.1, r * 0.46, 0, math.pi); cr.close_path(); rgb(BLK, cr); cr.fill()
@@ -126,14 +145,74 @@ def silla(cr, x, y, s=1.0):
     rrect(cr, x - 70 * k, y - 112 * k, 140 * k, 52 * k, 14 * k); rgb((0.13, 0.13, 0.14), cr); cr.fill()
     rrect(cr, x + 30 * k, y - 250 * k, 46 * k, 160 * k, 16 * k); rgb((0.13, 0.13, 0.14), cr); cr.fill()
 
-def cliente_sentado(cr, x, y, s, mood, t, corte=0.0):
+def cliente_sentado(cr, x, y, s, mood, t, corte=0.0, pelo_h=None):
     k = s; hx, hy = x - 10 * k, y - 262 * k
     # capa negra
-    cr.move_to(hx - 18 * k, hy + 34 * k); cr.curve_to(hx - 110 * k, hy + 120 * k, hx - 120 * k, y - 120 * k, hx - 96 * k, y - 96 * k)
-    cr.line_to(hx + 96 * k, y - 96 * k); cr.curve_to(hx + 110 * k, y - 140 * k, hx + 80 * k, hy + 100 * k, hx + 18 * k, hy + 34 * k); cr.close_path(); rgb((0.1, 0.1, 0.11), cr); cr.fill()
+    cr.move_to(hx - 16 * k, hy + 34 * k); cr.curve_to(hx - 78 * k, hy + 110 * k, hx - 86 * k, y - 120 * k, hx - 70 * k, y - 96 * k)
+    cr.line_to(hx + 66 * k, y - 96 * k); cr.curve_to(hx + 78 * k, y - 140 * k, hx + 60 * k, hy + 100 * k, hx + 16 * k, hy + 34 * k); cr.close_path(); rgb((0.1, 0.1, 0.11), cr); cr.fill()
     line(cr, [(hx - 50 * k, y - 100 * k), (hx - 84 * k, y - 40 * k), (hx - 96 * k, y + 6 * k)], 6 * k)
     line(cr, [(hx - 20 * k, y - 100 * k), (hx - 54 * k, y - 40 * k), (hx - 66 * k, y + 6 * k)], 6 * k)
-    head(cr, hx, hy, 36 * k, mood, 'corto' if corte > 0.5 else 'largo')
+    head(cr, hx, hy, 36 * k, mood, None if pelo_h is not None else ('corto' if corte > 0.5 else 'largo'), pelo_h=pelo_h)
+    return hx, hy
+
+def barbero(cr, x, y, s, hx, hy, tt, mood='feliz', vel=1.0):
+    """Barbero de lado, mirando la cabeza del cliente (hx, hy), con tijera y peine."""
+    k = s; r = 34 * k; cabeza_y = y - 210 * k; ny = cabeza_y + r; hip = y - 92 * k; lw = 6.5 * k; sh = ny + 22 * k
+    line(cr, [(x, hip), (x - 18 * k, y)], lw); line(cr, [(x, hip), (x + 16 * k, y)], lw)
+    cr.move_to(x - 30 * k, ny + 30 * k); cr.line_to(x + 30 * k, ny + 30 * k); cr.line_to(x + 34 * k, hip + 22 * k); cr.line_to(x - 34 * k, hip + 22 * k); cr.close_path(); rgb(BLK, cr); cr.fill()
+    line(cr, [(x, ny), (x, hip)], lw)
+    sn = tt * 7 * vel
+    tx = hx + 30 * k + math.sin(sn * 0.5) * 22 * k; ty = hy - 34 * k + math.cos(sn * 0.37) * 16 * k
+    ex = (x + tx) / 2 + 6 * k; ey = max(sh, ty) + 34 * k
+    cx2 = hx + 18 * k + math.cos(sn * 0.5) * 14 * k; cy2 = hy - 4 * k
+    line(cr, [(x, sh), (x - 10 * k, sh + 44 * k), (cx2, cy2 + 10 * k)], lw)
+    rrect(cr, cx2 - 4 * k, cy2 - 18 * k, 10 * k, 30 * k, 3 * k); rgb(RED, cr); cr.fill()
+    head(cr, x - 4 * k, cabeza_y + 6 * k, r, 'perfil' if mood == 'feliz' else 'perfil-serio', 'corto')
+
+def mano_frente(cr, x, y, s, hx, hy, tt, vel=1.0):
+    k = s; ny = y - 210 * k + 34 * k; sh = ny + 22 * k; lw = 6.5 * k; sn = tt * 7 * vel
+    tx = hx + 34 * k + math.sin(sn * 0.5) * 18 * k; ty = hy - 30 * k + math.cos(sn * 0.37) * 14 * k
+    ex = x - 40 * k; ey = sh + 50 * k
+    line(cr, [(x, sh), (ex, ey), (tx, ty)], lw)
+    o = abs(math.sin(sn * 2.2)) * 0.55 + 0.08
+    for sg in (1, -1): line(cr, [(tx, ty), (tx - 34 * k * math.cos(sg * o), ty - 34 * k * math.sin(sg * o) - 4 * k)], 4.5 * k, GRY)
+    cr.arc(tx + 4 * k, ty + 2 * k, 7 * k, 0, 2 * math.pi); rgb(WHT, cr); cr.fill_preserve(); rgb(BLK, cr); cr.set_line_width(3 * k); cr.stroke()
+
+def mechones(cr, hx, hy, k, tt, P, u0, u1, piso):
+    """Pelitos que caen mientras corta."""
+    ciclo = int(tt / P); u = (tt % P) / P
+    random.seed(ciclo * 31 + int(hx))
+    for i in range(16):
+        ub = u0 + (u1 - u0) * random.random(); dx = random.uniform(-38, 38) * k; vx = random.uniform(-20, 20) * k
+        q = (u - ub) * P
+        if q < 0 or q > 1.4: continue
+        px = hx + dx + vx * q; py = hy - 30 * k + 520 * q * q * k + 40 * q * k
+        if py > piso: py = piso
+        ang = random.uniform(0, math.pi) + q * 3
+        line(cr, [(px, py), (px + 9 * k * math.cos(ang), py + 9 * k * math.sin(ang))], 2.6 * k)
+
+def puesto(cr, x0, tt, P, vel, mood_b, mood_c, piso_y, hora_fin=None, u_forzado=None):
+    """Silla + cliente al que le cortan + barbero. El cliente entra, lo motilan y sale."""
+    k = 1.4; cx = x0 + 215; cy = piso_y - 40; B = 1.85
+    u = (tt % P) / P if u_forzado is None else u_forzado
+    if hora_fin is not None and tt > hora_fin: return False
+    silla(cr, cx, cy, k)
+    if u < 0.1:   # entra caminando
+        a = u / 0.1; stick(cr, x0 - 40 + a * (cx - x0 + 20), piso_y + 20, 1.2, 'feliz', pierna=tt * 12, pelo='largo', mira=1)
+        barbero(cr, cx + 160, piso_y + 30, B, cx - 20, cy - 330, 0, mood_b, vel)
+    elif u < 0.86:
+        corte = (u - 0.1) / 0.76
+        hx, hy = cx - 10 * k, cy - 262 * k
+        bx = cx + 150 + math.sin(tt * 1.6 * vel) * 16; by = piso_y + 30 - abs(math.sin(tt * 3.2 * vel)) * 6
+        barbero(cr, bx, by, B, hx, hy, tt, mood_b, vel)
+        cliente_sentado(cr, cx, cy, k, mood_c, tt, pelo_h=1 - ease(corte))
+        mano_frente(cr, bx, by, B, hx, hy, tt, vel)
+        mechones(cr, hx, hy, k, tt, P, 0.12, 0.84, piso_y)
+    else:          # se para feliz y se va
+        a = (u - 0.86) / 0.14
+        barbero(cr, cx + 160, piso_y + 30, B, cx - 20, cy - 330, 0, mood_b, vel)
+        stick(cr, cx - a * 200, piso_y + 30, 1.45, 'muyfeliz', pierna=tt * 12, pelo='corto', mira=-1, mano='arriba' if a < 0.5 else None)
+    return True
 
 def billetes(cr, x, y, n, s=1.0):
     random.seed(7)
@@ -147,7 +226,7 @@ def billetes(cr, x, y, n, s=1.0):
 def estado(tt):
     """Cuántos cortes lleva cada barbería y cuánta gente espera, según el tiempo."""
     p = cl(tt / TOTAL)
-    izq = int(3 + 57 * (p ** 1.3)); der = int(2 + 4 * p)
+    izq = 3 + int(tt / PL); der = 2 + int(min(tt, ESC[6]['t0']) / PR)
     fila_i = min(4, 1 + int(p * 5)); fila_d = 0 if p > 0.35 else 1
     return izq, der, fila_i, fila_d, p
 
@@ -208,30 +287,28 @@ def barberia(cr, x0, lado, tt, e):
     pulso = 1 + 0.12 * max(0, math.sin((tt * 3) % math.pi)) if con else 1
     cr.save(); cr.translate(bx, 448); cr.scale(pulso, pulso); txt(cr, str(n), 0, 0, 50, WHT); cr.restore()
     # escena
-    fase = tt * 4.0
-    k = e['k']; lim = e['t1']
+    k = e['k']
     if con:
-        for j in range(fi):
-            sx = x0 + 50 + j * 50; bob = math.sin(tt * 3 + j) * 3
-            stick(cr, sx, 1440 + bob, 0.8, 'feliz', pierna=0, pelo='largo' if j % 2 else None, mano='celular' if j == 0 and k in ('qr', 'sellos', 'recordar') else None)
-        silla(cr, x0 + 300, 1520, 1.3)
-        cliente_sentado(cr, x0 + 300, 1520, 1.3, 'muyfeliz' if k in ('feliz',) else 'feliz', tt, corte=(tt % 6) / 6)
-        stick(cr, x0 + 450, 1560, 1.3, 'feliz', brazo=fase, mano='tijera', delantal=True)
+        for j in range(fi + 1):
+            sx = x0 + 40 + j * 44; bob = math.sin(tt * 3 + j) * 3
+            stick(cr, sx, 1452 + bob, 0.82, 'feliz', pelo='largo' if j % 2 else None, mira=1.4, mano='celular' if j == 0 and k in ('qr', 'sellos', 'recordar') else None)
+        uf = None
+        if k == 'feliz': uf = 0.86 + 0.14 * cl((tt - e['t0']) / (e['t1'] - e['t0'])) * 0.6
+        puesto(cr, x0, tt, PL, 1.4, 'feliz', 'tranquilo', 1620, u_forzado=uf)
     else:
-        silla(cr, x0 + 300, 1520, 1.3)
         triste = k in ('papel', 'like', 'cierre') or tt > ESC[6]['t0']
         if not triste:
-            if fd: stick(cr, x0 + 50, 1440, 0.8, 'neutro')
-            cliente_sentado(cr, x0 + 300, 1520, 1.3, 'neutro', tt, corte=(tt % 9) / 9)
-            stick(cr, x0 + 450, 1560, 1.3, 'neutro', brazo=fase * 0.6, mano='tijera', delantal=True)
+            if fd: stick(cr, x0 + 50, 1452, 0.82, 'neutro', mira=1.4)
+            puesto(cr, x0, tt, PR, 0.7, 'neutro', 'neutro', 1620)
         else:
+            silla(cr, x0 + 230, 1580, 1.55)
             lag = ((tt * 0.8) % 1.0) if k in ('papel', 'cierre') else 0
-            stick(cr, x0 + 200, 1630, 1.3, 'triste', mano='papel' if k == 'papel' else None, delantal=True, lagrima=lag)
+            stick(cr, x0 + 400, 1650, 1.5, 'triste', mano='papel' if k == 'papel' else None, delantal=True, lagrima=lag, mira=-0.6)
             if k == 'papel':
                 # tarjetas de papel volando y cayendo
                 q = (tt - e['t0'])
                 for j in range(3):
-                    fx = x0 + 330 + j * 50 + math.sin(q * 2 + j) * 30; fy = 1420 + ((q * 140 + j * 120) % 380)
+                    fx = x0 + 300 + j * 60 + math.sin(q * 2 + j) * 30; fy = 1400 + ((q * 140 + j * 120) % 380)
                     cr.save(); cr.translate(fx, fy); cr.rotate(math.sin(q * 3 + j) * 0.8)
                     rrect(cr, -36, -22, 72, 44, 6); rgb((1, 0.98, 0.9), cr); cr.fill_preserve(); rgb(GRY, cr); cr.set_line_width(2.5); cr.stroke()
                     for z in range(5): cr.arc(-24 + z * 12, 0, 4.5, 0, 2 * math.pi); rgb(GRY, cr); cr.set_line_width(1.6); cr.stroke()
