@@ -1,0 +1,17 @@
+{
+ "dia": 103,
+ "voz": "bd35c17b29c54d3e9d2663863a28d212",
+ "escenas": [
+  {"k": "intro",    "voz": "Dos barberías, una al lado de la otra. Mismo corte, mismo precio.", "sub": ["Dos barberías, *una al lado de la otra*", "Mismo corte, *mismo precio*"]},
+  {"k": "llena",    "voz": "Pero la de la izquierda se llena todos los días. ¿Por qué?", "sub": ["Pero la de la izquierda *se llena*", "¿*Por qué*?"]},
+  {"k": "redes",    "voz": "Un día, su dueño vio en redes sociales un video sobre cómo tener clientes fieles.", "sub": ["Un día vio en redes un video", "sobre cómo tener *clientes fieles*"]},
+  {"k": "portada",  "voz": "Se registró gratis en Sumiago, la red social de negocios, y creó la portada de su barbería.", "sub": ["Se registró *gratis* en *Sumiago*", "y creó la *portada de su barbería*"]},
+  {"k": "qr",       "voz": "Activó el QR de fidelidad. A cada cliente le dice: escanea el código y regístrate en la app.", "sub": ["Activó el *QR de fidelidad*", "«*Escanea* y regístrate en la app»"]},
+  {"k": "sellos",   "voz": "Por cada corte, el cliente gana un sello digital. Y al quinto corte, recibe el cincuenta por ciento de descuento.", "sub": ["Por cada corte, *un sello digital*", "Al quinto corte: *50% de descuento*"]},
+  {"k": "feliz",    "voz": "La quinta vez, el cliente salió feliz: pagó solo la mitad.", "sub": ["La quinta vez salió *feliz*", "Pagó *solo la mitad*"]},
+  {"k": "recordar", "voz": "Y la portada le envía recordatorios a sus clientes: ya te toca tu corte.", "sub": ["La portada envía *recordatorios*", "«*Ya te toca tu corte* 💈»"]},
+  {"k": "papel",    "voz": "Mientras tanto, la de al lado sigue con tarjetas de papel que los clientes pierden.", "sub": ["La de al lado sigue con", "*tarjetas de papel* que se pierden"]},
+  {"k": "like",     "voz": "Si te gusta este tipo de contenido, dale like.", "sub": ["Si te gusta este contenido", "*dale like* 👍"]},
+  {"k": "cierre",   "voz": "Sellos digitales, clientes fieles y la barbería llena. Crea gratis tu portada de negocio en Sumiago. Visita el enlace de mi perfil.", "sub": ["*Clientes fieles* y barbería *llena*", "Crea *gratis* tu portada en Sumiago", "Visita el *enlace de mi perfil*"]}
+ ]
+}
