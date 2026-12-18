@@ -1,0 +1,20 @@
+{
+ "dia": 102,
+ "voz": "bd35c17b29c54d3e9d2663863a28d212",
+ "escenas": [
+  {"tipo": "gancho", "voz": "¿Quieres vender por internet, pero no tienes productos, ni plata para inventario, y te da pena salir en cámara? Quédate hasta el final, porque el último paso te puede ahorrar mucho dinero.",
+   "sub": ["¿Quieres *vender por internet*", "sin productos, sin *inventario*", "y sin salir en *cámara*?", "El *último paso* te ahorra plata"]},
+  {"tipo": "biblioteca", "voz": "Paso uno: vende lo que la gente ya está comprando. Entra a la Biblioteca de anuncios de Facebook, elige tu país y busca palabras como termos o kits de viaje.",
+   "sub": ["*Paso 1:* vende lo que ya se vende", "Entra a la *Biblioteca de anuncios*", "Elige tu país y busca *termos*"]},
+  {"tipo": "temporada", "voz": "Paso dos: adelántate a la temporada. En diciembre ya piensa en enero: kits escolares y juegos didácticos.",
+   "sub": ["*Paso 2:* adelántate a la temporada", "En diciembre piensa en *enero*"]},
+  {"tipo": "comision", "voz": "Paso tres: vende sin inventario. En el Marketplace de Sumiago, con Gana comisión, compartes productos de otros vendedores y te llevas el porcentaje que ellos ofrecen.",
+   "sub": ["*Paso 3:* vende sin inventario", "Marketplace Sumiago: *Gana comisión*", "Compartes y te llevas *el %*"]},
+  {"tipo": "ia", "voz": "Paso cuatro: no tienes que salir en cámara. Crea la foto o el video de tu producto con inteligencia artificial.",
+   "sub": ["*Paso 4:* no salgas en cámara", "Crea tu foto o video con *IA*"]},
+  {"tipo": "prueba", "voz": "Y el paso cinco, el que te ahorra plata: prueba con poco. Publica gratis en el Marketplace, mira qué producto te escriben más por WhatsApp, y solo ahí inviertes. El botón Promocionar casi siempre te sale caro.",
+   "sub": ["*Paso 5:* prueba con poco", "Publica *gratis* en el Marketplace", "¿Cuál te escriben más por *WhatsApp*?", "*Promocionar* casi siempre sale caro"]},
+  {"tipo": "cierre", "voz": "Si quieres más información, visita el enlace de mi perfil.",
+   "sub": ["¿Quieres *más información*?", "Visita el *enlace de mi perfil*"]}
+ ]
+}
