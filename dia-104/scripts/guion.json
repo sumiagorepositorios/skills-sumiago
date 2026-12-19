@@ -1,0 +1,136 @@
+{
+ "dia": 104,
+ "titulo": "Cómo perder a tu mejor clienta",
+ "voces": {
+  "N": "5e816f5a0658460b960881a24733c418",
+  "V": "35929683c49c4ec0bf779dc07d22620b",
+  "R": "a1070fc5bc824bb79dfa0007c00dfd0f"
+ },
+ "lineas": [
+  [
+   "gancho",
+   "N",
+   "¿Quieres perder a tu mejor clienta?"
+  ],
+  [
+   "facil",
+   "N",
+   "¡Es facilísimo! Solo tienes que hacer esto."
+  ],
+  [
+   "p1",
+   "N",
+   "Paso uno. Tarda un día entero en contestarle el WhatsApp."
+  ],
+  [
+   "p1v",
+   "V",
+   "Hola, ¿tienes turno para el sábado?"
+  ],
+  [
+   "p1b",
+   "N",
+   "Total, ella espera."
+  ],
+  [
+   "p2",
+   "N",
+   "Paso dos. Que para pedir cita tenga que llamar, y no le contestes."
+  ],
+  [
+   "p3",
+   "N",
+   "Paso tres. Que lleve dos años haciéndose las uñas contigo, cada tres semanas, y no le des ni las gracias."
+  ],
+  [
+   "p3b",
+   "N",
+   "Ni un diseño gratis. Nada."
+  ],
+  [
+   "feli",
+   "N",
+   "¡Felicidades!"
+  ],
+  [
+   "riv",
+   "R",
+   "¡Bienvenida, Vale!"
+  ],
+  [
+   "feli2",
+   "N",
+   "Ya está sentada en el spa de enfrente."
+  ],
+  [
+   "precio",
+   "N",
+   "Y no se fue por el precio. Se fue porque nadie la hizo sentir especial."
+  ],
+  [
+   "sol",
+   "N",
+   "Con tu portada de negocio en Sumiago, ella reserva su cita en línea, y en cada visita suma un sello digital."
+  ],
+  [
+   "premio",
+   "N",
+   "Completa su tarjeta, gana su premio, ¡y tu clienta vuelve!"
+  ],
+  [
+   "vfin",
+   "V",
+   "¡Me encantaron mis uñas!"
+  ],
+  [
+   "cta",
+   "N",
+   "Comenta SUMIAGO y te enseño cómo hacerlo."
+  ]
+ ],
+ "pausas": {
+  "facil": 0.05,
+  "p1": 0.3,
+  "p1v": 0.15,
+  "p1b": 0.1,
+  "p2": 0.4,
+  "p3": 0.45,
+  "p3b": 0.1,
+  "feli": 0.6,
+  "riv": 0.1,
+  "feli2": 0.1,
+  "precio": 0.1,
+  "sol": 0.5,
+  "premio": 0.1,
+  "vfin": 0.1,
+  "cta": 0.2
+ },
+ "dur": 50.0,
+ "clave": [
+  "perder",
+  "mejor",
+  "facilísimo",
+  "día",
+  "WhatsApp",
+  "espera",
+  "llamar",
+  "contestes",
+  "años",
+  "gracias",
+  "gratis",
+  "Nada",
+  "Felicidades",
+  "enfrente",
+  "precio",
+  "especial",
+  "Sumiago",
+  "reserva",
+  "sello",
+  "digital",
+  "premio",
+  "vuelve",
+  "SUMIAGO",
+  "encantaron",
+  "sábado"
+ ]
+}
