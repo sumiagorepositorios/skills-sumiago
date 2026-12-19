@@ -1,0 +1,98 @@
+{
+ "dia": 105,
+ "titulo": "El cajón de las tarjetas olvidadas",
+ "voces": {
+  "N": "5e816f5a0658460b960881a24733c418",
+  "D": "a1070fc5bc824bb79dfa0007c00dfd0f",
+  "C": "35929683c49c4ec0bf779dc07d22620b"
+ },
+ "lineas": [
+  [
+   "cajon",
+   "N",
+   "Si tienes un salón de belleza, abre ese cajón."
+  ],
+  [
+   "lleno",
+   "N",
+   "Está lleno de tarjetas de sellos a medias."
+  ],
+  [
+   "medias",
+   "N",
+   "Y cada tarjeta a medias es una clienta que no ha vuelto."
+  ],
+  [
+   "duena",
+   "D",
+   "¡Ay! Esta es de Carolina."
+  ],
+  [
+   "papel",
+   "N",
+   "Quizás se le olvidó. Y el papel no le puede avisar."
+  ],
+  [
+   "sumi",
+   "N",
+   "Con Sumiago, la tarjeta de sellos vive en su celular. Sin papel y sin perderse."
+  ],
+  [
+   "like",
+   "N",
+   "Por cierto, si te gusta este tipo de contenido, dale like."
+  ],
+  [
+   "uno",
+   "N",
+   "Mira. Uno: tu clienta escanea tu QR y se registra una sola vez."
+  ],
+  [
+   "dos",
+   "N",
+   "Dos: en cada visita escanea de nuevo, y su sello se marca solo."
+  ],
+  [
+   "tres",
+   "N",
+   "Tres: le llega un aviso. Te falta un sello."
+  ],
+  [
+   "caro",
+   "C",
+   "¡Me falta uno! ¡Ya voy!"
+  ],
+  [
+   "premio",
+   "N",
+   "Completa su tarjeta, gana su premio, ¡y vuelve!"
+  ],
+  [
+   "vacio",
+   "N",
+   "¿Y el cajón? ¡Vacío!"
+  ],
+  [
+   "cta",
+   "N",
+   "Si quieres una tarjeta así para tu negocio, visita el enlace de mi perfil."
+  ]
+ ],
+ "pausas": {
+  "lleno": 0.12,
+  "medias": 0.15,
+  "duena": 0.2,
+  "papel": 0.2,
+  "sumi": 0.35,
+  "like": 0.35,
+  "uno": 0.4,
+  "dos": 0.25,
+  "tres": 0.25,
+  "caro": 0.12,
+  "premio": 0.2,
+  "vacio": 0.25,
+  "cta": 0.3
+ },
+ "dur": 50.0,
+ "clave": []
+}

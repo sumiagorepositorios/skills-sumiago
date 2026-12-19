@@ -5,7 +5,7 @@ def tts(txt,v,out):
     if os.path.exists(out+'.json'):return
     for _ in range(4):
         r=requests.post('https://api.fish.audio/v1/tts/stream/with-timestamp',headers={'Authorization':'Bearer '+K,'model':M},json={'text':txt,'reference_id':v,'format':'mp3'},timeout=240)
-    r.encoding='utf-8';a=b'';segs=[]
+        r.encoding='utf-8';a=b'';segs=[]
         for l in r.text.splitlines():
             if not l.startswith('data:'):continue
             try:d=json.loads(l[5:])
