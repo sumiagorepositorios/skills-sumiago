@@ -33,7 +33,11 @@
     },
     {
         "k": "extras",
-        "text": "[energetic, confident social media coach, friendly] Ahí ven tu logo, tus productos, tus redes y botones con movimiento que van directo a tu WhatsApp. ¡Y además el mapa de Google, el QR de fidelidad y mucho más!"
+        "text": "[energetic, confident social media coach, friendly] Ahí ven tu logo, tus productos, tus redes y botones con movimiento que van directo a tu WhatsApp."
+    },
+    {
+        "k": "catbot",
+        "text": "[energetic, confident social media coach, friendly] [excited] Y tus botones los puedes convertir en tu catálogo de productos: cada botón se vuelve una imagen con su título abajo. Tu cliente toca el producto que quiere y lo llevas a donde tú decidas: a tu WhatsApp, a tu carrito de compras o a cualquier enlace. ¡Y además el mapa de Google, el QR de fidelidad y mucho más!"
     },
     {
         "k": "cierre",

@@ -122,6 +122,16 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:Pop
 .fotos i{aspect-ratio:1;background:#86efac;font-style:normal;display:grid;place-items:center;font-size:calc(4*var(--p))}
 .tach{position:relative}.tach:after{content:"";position:absolute;left:-4%;right:-4%;top:50%;height:calc(1.2*var(--p));background:#e10600;transform:rotate(-12deg) scaleX(0);transition:transform .4s;transform-origin:left}
 .tach.x:after{transform:rotate(-12deg) scaleX(1)}
+
+.pc3{display:flex;gap:calc(2.4*var(--p));margin:calc(2.6*var(--p)) calc(6*var(--p)) 0;height:0;overflow:visible}
+.pc3>div{flex:1;background:#fff;color:#111;border-radius:calc(3*var(--p));padding:calc(1.4*var(--p));font-weight:800;font-size:calc(3*var(--p));line-height:1.2;opacity:0;transform:scale(.5) rotate(-8deg);transition:all .5s cubic-bezier(.2,1.5,.4,1);position:relative}
+.pc3>div.v{opacity:1;transform:none}
+.pc3 b{display:grid;place-items:center;aspect-ratio:1;border-radius:calc(2*var(--p));background:linear-gradient(135deg,#fef3c7,#fca5a5);font-size:calc(11*var(--p));margin-bottom:calc(1*var(--p))}
+.pc3 em{display:block;font-style:normal;color:#e10600;font-size:calc(2.7*var(--p))}
+.pc3>div.tp{box-shadow:0 0 0 calc(1*var(--p)) #ffd21f}
+.spb.gone{opacity:0!important;transform:scale(.4)!important;height:0;padding:0;margin-top:0;transition:all .45s}
+.toast{position:absolute;left:8%;right:8%;bottom:calc(6*var(--p));padding:calc(2.6*var(--p));border-radius:calc(3*var(--p));color:#fff;font-weight:800;font-size:calc(3.6*var(--p));text-align:center;opacity:0;transform:translateY(20px);transition:all .35s;z-index:5}
+.toast.v{opacity:1;transform:none}
 </style></head>
 <body><div id="st">
   <div id="ph">
@@ -151,7 +161,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:Pop
       <div class="spb r" id="b1">🛒 Ver productos</div>
       <div class="spb" id="b2">💬 Pedir por WhatsApp</div>
       <div class="spb" id="b3">⭐ Opiniones de clientes</div>
+      <div class="pc3" id="pc3"><div><b>🧉</b>Mate imperial<em>$45.000</em></div><div><b>🥢</b>Bombilla<em>$18.000</em></div><div><b>🎁</b>Kit regalo<em>$70.000</em></div></div>
       <div class="extra"><div id="x1"><div class="map"></div>Mapa de Google</div><div id="x2"><div class="qr2"></div>QR de fidelidad</div></div>
+      <div class="toast" id="toast"></div>
     </div>
   </div>
   <div id="cur"><svg viewBox="0 0 24 24"><path d="M4 2l15 9-6.5 1.6L16 20l-3 1.4-3.4-7.3L4 18z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg></div>
@@ -214,11 +226,19 @@ var SC = {
     at(d * .62, function(){ msg('<div class="lkc"><b>🧉</b><span>Mates Top<small>Portada de Negocios · Sumiago</small></span></div><span class="lk">sumiago.com/@matestop</span><small>9:11 a. m. ✓✓</small>', true); capt('Un solo <em>enlace</em> 🔗'); });
     at(d * .88, function(){ curTo($('ph'), .6, .75, true); }); },
   extras: function(d){ pane(''); $('chat').classList.add('out'); $('sp').classList.add('v'); cur.style.opacity = 0; capt('Tu <em>Portada Sumiago</em>');
-    ['b1', 'b2', 'b3'].forEach(function(id, i){ at(.4 + i * .45, function(){ $(id).classList.add('v'); }); });
-    at(d * .3, function(){ $('b1').classList.add('pulse'); $('b2').classList.add('wig'); capt('Botones con <em>movimiento</em>'); });
-    at(d * .55, function(){ $('x1').classList.add('v'); capt('<em>Mapa</em> de Google'); });
-    at(d * .7, function(){ $('x2').classList.add('v'); capt('<em>QR</em> de fidelidad'); });
-    at(d * .85, function(){ capt('¡Y <em>mucho más</em>!'); }); },
+    ['b1', 'b2', 'b3'].forEach(function(id, i){ at(.3 + i * .35, function(){ $(id).classList.add('v'); }); });
+    at(d * .5, function(){ $('b1').classList.add('pulse'); $('b2').classList.add('wig'); capt('Botones con <em>movimiento</em>'); }); },
+  catbot: function(d){ capt('Botones = <em>catálogo</em> 🛍️'); ['b1', 'b2', 'b3'].forEach(function(id){ $(id).classList.remove('pulse', 'wig'); $(id).classList.add('gone'); });
+    var c = $('pc3').children; $('pc3').style.height = 'auto';
+    for (var i = 0; i < 3; i++) (function(i){ at(.5 + i * .35, function(){ c[i].classList.add('v'); }); })(i);
+    at(d * .22, function(){ capt('Imagen + <em>título</em>'); });
+    at(d * .36, function(){ cur.style.opacity = 1; curTo(c[0], .5, .45, true); });
+    at(d * .36 + .8, function(){ c[0].classList.add('tp'); var t = $('toast'); t.style.background = '#25d366'; t.textContent = '💬 Abriendo WhatsApp…'; t.classList.add('v'); capt('Lo llevas a tu <em>WhatsApp</em>'); });
+    at(d * .52, function(){ $('toast').classList.remove('v'); c[0].classList.remove('tp'); curTo(c[2], .5, .45, true); });
+    at(d * .52 + .8, function(){ c[2].classList.add('tp'); var t = $('toast'); t.style.background = '#e10600'; t.textContent = '🛒 Agregado al carrito'; t.classList.add('v'); capt('O a tu <em>carrito</em> 🛒'); });
+    at(d * .68, function(){ $('toast').classList.remove('v'); c[2].classList.remove('tp'); cur.style.opacity = 0; $('x1').classList.add('v'); capt('<em>Mapa</em> de Google'); });
+    at(d * .8, function(){ $('x2').classList.add('v'); capt('<em>QR</em> de fidelidad'); });
+    at(d * .9, function(){ capt('¡Y <em>mucho más</em>!'); }); },
   cierre: function(d){ cap.firstChild.classList.remove('v'); $('fin').classList.add('v'); }
 };
 window.LOG = [];

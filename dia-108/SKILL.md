@@ -1,11 +1,11 @@
 ---
 name: dia-108
-description: Crea el video del Día 108 de Tareas Diarias de Sumiago, "¿Te escriben y no compran?": 6 errores de WhatsApp Business (foto y nombre, perfil vacío, catálogo, bienvenida y ausencia, respuestas rápidas, etiquetas) que termina en la Portada de Negocios Sumiago. 1:09, móvil 9:16 y PC 16:9. Úsala para hacerlo, rehacerlo o crear otro video de consejos de WhatsApp o redes sociales.
+description: Crea el video del Día 108 de Tareas Diarias de Sumiago, "¿Te escriben y no compran?": 6 errores de WhatsApp Business (foto y nombre, perfil vacío, catálogo, bienvenida y ausencia, respuestas rápidas, etiquetas) que termina en la Portada de Negocios Sumiago. 1:20, móvil 9:16 y PC 16:9. Úsala para hacerlo, rehacerlo o crear otro video de consejos de WhatsApp o redes sociales.
 ---
 
 # Día 108 — WhatsApp Business: 6 errores que te hacen perder clientes
 
-Un WhatsApp Business de prueba ("Mates Top") pasa por el chat, el perfil y la lista de chats y se arregla error por error: logo y nombre del negocio, descripción con horario y dirección, catálogo con precios, mensaje de ausencia, respuestas rápidas (/precios) y etiquetas (Nuevo, Pendiente de pago, Pagado). Al final un cliente pregunta "¿dónde puedo ver todo?": en vez de 10 fotos se manda un solo enlace, la Portada de Negocios Sumiago.
+Un WhatsApp Business de prueba ("Mates Top") pasa por el chat, el perfil y la lista de chats y se arregla error por error: logo y nombre del negocio, descripción con horario y dirección, catálogo con precios, mensaje de ausencia, respuestas rápidas (/precios) y etiquetas (Nuevo, Pendiente de pago, Pagado). Al final un cliente pregunta "¿dónde puedo ver todo?": en vez de 10 fotos se manda un solo enlace, la Portada de Negocios Sumiago, cuyos botones se convierten en catálogo (imagen + título) que lleva a WhatsApp o al carrito.
 
 - Cierre siempre igual: la **Portada de Negocios Sumiago** (logo, botones con movimiento, mapa de Google, QR de fidelidad) y la invitación a entrar al perfil y tocar el enlace.
 - No se dan cifras ni promesas de ganancias.
