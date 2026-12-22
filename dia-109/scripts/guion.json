@@ -1,0 +1,36 @@
+{
+ "dia": 109,
+ "titulo": "La llamada que rompió una amistad",
+ "voces": {
+  "N": "bd35c17b29c54d3e9d2663863a28d212",
+  "J": "ac3a6d071a1e402eb0455c69aa931d3b",
+  "P": "6d13d023d0f44401a6070bdfde9ef620",
+  "K": "95f7b8fe6a264953bad59931c6f8c571"
+ },
+ "lineas": [
+  ["gancho", "N", "[intrigued] Esta llamada destruyó una amistad."],
+  ["ped1", "P", "[excited] ¡Hola, Juan! Te tengo un negocio digital. ¡Inviertes cien y te ganas doscientos!"],
+  ["jua1", "J", "[excited] ¿En serio? ¡Buenísimo! ¡Mándame el enlace, que ya me registro!"],
+  ["inv", "N", "[suspenseful] Juan invirtió, sin preguntar de dónde salía el dinero."],
+  ["cae", "N", "[serious] Al día siguiente, la plataforma ya no existía."],
+  ["jua2", "J", "[sad] No, no puede ser. Mi dinero."],
+  ["ponzi", "N", "[serious] Era un Ponzi. Una pirámide."],
+  ["jua3", "J", "[angry] ¡Me estafaste, Pedro!"],
+  ["ped2", "P", "[sad] ¡Yo también lo perdí todo, Juan!"],
+  ["roto", "N", "[sad] Y así, dos amigos dejaron de hablarse, por un negocio que ninguno entendía."],
+  ["peor", "N", "[intrigued] ¿Y lo peor?"],
+  ["kik", "K", "[excited] ¡Juan, este negocio sí es el bueno!"],
+  ["otra", "N", "[sad] Volvió a caer."],
+  ["noche", "N", "[hopeful] Hasta que una noche, deslizando en el celular, vio un video de Sumiago, la red social de negocios número uno."],
+  ["reg", "N", "[happy] Se registró gratis, probó las herramientas y comenzó a hacer dropshipping en el Marketplace."],
+  ["jua4", "J", "[excited] ¡Vendí! ¡Mi primera venta!"],
+  ["real", "N", "[happy] Un producto real, para un cliente real. Luego activó su membresía y llamó a Pedro."],
+  ["jua5", "J", "[sincere] Pedro, perdóname. Esta vez sí sé de dónde sale el dinero."],
+  ["ped3", "P", "[happy] Cuéntame, hermano."],
+  ["fam", "N", "[happy] Hoy son grandes socios, en familia: sus hijos aprenden marketing digital con inteligencia artificial."],
+  ["cta", "N", "[friendly] ¿Te llamó la atención? Comenta SUMIAGO y te envío la información, o entra al enlace de mi perfil y regístrate gratis."]
+ ],
+ "pausas": {"ped1":0.25,"jua1":0.05,"inv":0.2,"cae":0.25,"jua2":0.2,"ponzi":0.25,"jua3":0.2,"ped2":0.03,"roto":0.35,"peor":0.25,"kik":0.1,"otra":0.2,"noche":0.45,"reg":0.25,"jua4":0.15,"real":0.15,"jua5":0.2,"ped3":0.05,"fam":0.25,"cta":0.25},
+ "dur": 65.0,
+ "clave": ["llamada","destruyó","cien","doscientos","enlace","dinero","existía","Ponzi","pirámide","estafaste","todo","amigos","hablarse","entendía","peor","bueno","caer","Sumiago","uno","gratis","herramientas","dropshipping","Marketplace","Vendí","venta","producto","cliente","real","membresía","perdóname","socios","familia","hijos","inteligencia","artificial","SUMIAGO","perfil"]
+}
