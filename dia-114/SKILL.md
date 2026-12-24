@@ -40,7 +40,7 @@ mkdir -p out
 python3 render.py video movil 0 2400 out/movil.mp4
 python3 render.py video pc 0 2400 out/pc.mp4
 for f in movil pc; do ffmpeg -y -i out/$f.mp4 -i mix.wav -map 0:v -map 1:a -c:v libx264 -crf 22 -pix_fmt yuv420p -c:a aac -b:a 160k -af loudnorm=I=-15:TP=-1.5 -ar 44100 -shortest -movflags +faststart out/dia-114-$f.mp4; done
-SIN_SUB=1 python3 render.py still movil 2.75 && SIN_SUB=1 python3 render.py still pc 1.3 && python3 portada.py
+SIN_SUB=1 python3 render.py still movil 1.3 56.2 && SIN_SUB=1 python3 render.py still pc 1.3 57.9 && python3 portada.py
 ```
 
 **Nunca subas la clave a GitHub.**
