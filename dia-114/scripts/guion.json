@@ -1,0 +1,33 @@
+{
+ "dia": 114,
+ "titulo": "El restaurante lleno que era una pesadilla",
+ "voces": {
+  "N": "bd35c17b29c54d3e9d2663863a28d212",
+  "L": "6d13d023d0f44401a6070bdfde9ef620",
+  "M": "ac3a6d071a1e402eb0455c69aa931d3b",
+  "C": "95f7b8fe6a264953bad59931c6f8c571"
+ },
+ "lineas": [
+  ["gancho", "N", "[intrigued] Un restaurante lleno también puede ser una pesadilla."],
+  ["chef", "C", "[shouting] ¡Faltan seis platos! ¿De qué mesa es este pedido?"],
+  ["mes", "M", "[scared] ¡No lo sé, jefe! ¡Me llaman de todas las mesas!"],
+  ["luis", "N", "[friendly] Él es Luis. Tiene un restaurante en Venezuela y otro en Colombia, y en los dos le pasa lo mismo."],
+  ["pico", "N", "[suspenseful] Llega la hora pico, entran todos a la vez, y su equipo no da abasto. Una mesa, y otra, y otra."],
+  ["cli", "N", "[sad] Pedidos cambiados, platos fríos, y clientes que se van molestos."],
+  ["like", "N", "[friendly] Si te gusta este tipo de contenido, dale like. Seguimos."],
+  ["pre", "L", "[sad] Lo he intentado todo. Así voy a perder a mis clientes."],
+  ["noche", "N", "[hopeful] Hasta que una noche, navegando en sus redes, lo detuvo un video de Sumiago."],
+  ["ad", "N", "[excited] ¿Tienes un restaurante? ¡Recibe los pedidos directo en la cocina, sin complicaciones!"],
+  ["reg", "N", "[happy] Luis se registró con el enlace que tengo en mi perfil. Entró a Herramientas, y luego a Mi Portada de Negocios. Subió su menú, activó Mi Tarjeta NFC, y puso una en cada mesa."],
+  ["ahora", "N", "[happy] ¿Y ahora? El cliente llega, se sienta relajado, acerca su teléfono a la tarjeta, y se abre el menú. Elige su plato, coloca el número de su mesa, y lo envía."],
+  ["coc", "N", "[happy] El pedido llega directo a la cocina, claro y en orden."],
+  ["chef2", "C", "[excited] ¡Sale pedido para la mesa quince!"],
+  ["mes2", "M", "[happy] ¡Ahora sí trabajamos de forma inteligente!"],
+  ["costo", "N", "[intrigued] Luis pensó que le saldría en una fortuna. Y al mes, le cuesta lo mismo que dos almuerzos de los que él vende."],
+  ["luis2", "L", "[laughing] ¿Dos almuerzos? ¡Y yo sufriendo tanto!"],
+  ["cta", "N", "[friendly] ¿Tienes un restaurante y quieres este sistema? Comenta SUMIAGO, y te envío la información."]
+ ],
+ "pausas": {"chef":0.3,"mes":0.05,"luis":0.3,"pico":0.25,"cli":0.2,"like":0.3,"pre":0.35,"noche":0.4,"ad":0.2,"reg":0.3,"ahora":0.3,"coc":0.25,"chef2":0.12,"mes2":0.12,"costo":0.3,"luis2":0.12,"cta":0.3},
+ "dur": 80.0,
+ "clave": ["lleno","pesadilla","seis","todas","Luis","Venezuela","Colombia","mismo","pico","abasto","otra","cambiados","fríos","molestos","like","perder","clientes","Sumiago","restaurante","cocina","complicaciones","perfil","Herramientas","Portada","Negocios","menú","Tarjeta","NFC","relajado","teléfono","número","envía","claro","orden","quince","inteligente","fortuna","dos","almuerzos","sistema","SUMIAGO","información"]
+}
