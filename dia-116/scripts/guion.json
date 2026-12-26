@@ -1,0 +1,19 @@
+{
+ "dia": 116,
+ "titulo": "Nunca publiques solo la fachada",
+ "voces": {"N": "bd35c17b29c54d3e9d2663863a28d212"},
+ "lineas": [
+  ["gancho","N","[serious] Si vas a vender tu casa, nunca publiques solo la foto de la fachada."],
+  ["error","N","[intrigued] Parece suficiente, pero escondes lo que de verdad enamora: lo que hay adentro. Y el comprador, sigue de largo."],
+  ["dentro","N","[excited] Entonces, quítale el techo. Muestra la sala, la cocina, los cuartos y el patio."],
+  ["medidas","N","[friendly] Y escribe las medidas: ocho por doce metros. El comprador quiere datos, no sorpresas."],
+  ["tipos","N","[happy] Haz lo mismo con tu apartamento, terreno, finca, granja o penthouse."],
+  ["like","N","[friendly] Si te gusta este tipo de contenido, dale like. Seguimos."],
+  ["pub","N","[happy] Ahora publícalo en el Marketplace de Sumiago: elige Inmuebles, sube tus fotos, y pon el precio y la ubicación. Tu primer anuncio es gratis."],
+  ["drop","N","[excited] Y aquí está el truco: activa la casilla Dropshipping, y elige la comisión para quien te ayude a vender, desde el tres por ciento."],
+  ["com","N","[happy] Así, los miembros de nuestra comunidad, en cualquier parte del mundo, comparten tu enlace y te ayudan a vender en tu país. Y quien te ayuda, gana la comisión que tú ofreciste."],
+  ["antes","N","[hopeful] Antes vendías tú solo. Ahora, te ayuda toda una comunidad."],
+  ["cta","N","[excited] Comenta SUMIAGO y te envío la información, o visita el enlace de mi perfil."],
+  ["loop","N","[intrigued] Y recuerda..."]
+ ]
+}
