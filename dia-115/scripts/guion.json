@@ -1,0 +1,20 @@
+{
+ "dia": 115,
+ "titulo": "Tres decisiones entre los 12 y los 17",
+ "voces": {"N": "bd35c17b29c54d3e9d2663863a28d212"},
+ "lineas": [
+  ["gancho","N","[intrigued] Si tienes entre doce y diecisiete años, hoy puedes tomar tres decisiones que cambien tu futuro."],
+  ["no","N","[friendly] Y no necesitas un local, ni una oficina, ni ser un genio."],
+  ["tiempo","N","[suspenseful] Necesitas algo que ya tienes, y que regalas todos los días: tu tiempo."],
+  ["d1","N","[excited] Decisión uno: aprende una habilidad. Cambia una hora mirando videos, por una hora creando algo tuyo."],
+  ["d2","N","[excited] Decisión dos: aprende a vender. Vender no es insistir. Es ayudar a alguien a resolver un problema."],
+  ["like","N","[friendly] Si te gusta este tipo de contenido, dale like. Seguimos."],
+  ["d3","N","[intrigued] Decisión tres, la que casi nadie te cuenta: no lo hagas solo. Hazlo con tus padres."],
+  ["sumi","N","[happy] Para eso está Sumiago. Con la autorización de tus padres o representantes, aprendes marketing digital con inteligencia artificial."],
+  ["port","N","[happy] Creas la portada de tu negocio, con tu foto, tus productos y tus enlaces."],
+  ["drop","N","[happy] Y practicas dropshipping acompañado de ellos: eligen un producto, comparten el enlace, y el vendedor lo entrega."],
+  ["verdad","N","[serious] Nadie puede prometerte que serás rico. Pero lo que aprendas hoy, nadie te lo quita."],
+  ["cta","N","[excited] Muéstrales este video a tus padres. Comenta SUMIAGO y te envío la información, o visita el enlace de mi perfil."],
+  ["loop","N","[intrigued] Y nunca lo olvides..."]
+ ]
+}
