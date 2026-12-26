@@ -1,0 +1,19 @@
+{
+ "dia": 118,
+ "titulo": "Tarjeta NFC Sumiago para negocios",
+ "voces": {"N": "bd35c17b29c54d3e9d2663863a28d212"},
+ "lineas": [
+  ["gancho","N","[intrigued] Tu cliente tiene el celular en la mano. ¿Y todavía le pides que busque tu negocio?"],
+  ["toca","N","[excited] Con esta tarjeta, solo lo acerca, y aparece tu Instagram, tu TikTok o tu WhatsApp."],
+  ["rest","N","[happy] Mira este ejemplo, en un restaurante. El cliente acerca su teléfono, y se abre la portada del negocio. Pone su número de mesa, mira el menú, elige y envía. Y el pedido llega directo al WhatsApp de la cocina."],
+  ["qr","N","[friendly] ¿Su celular no lee NFC? Escanea el código QR."],
+  ["salon","N","[happy] En tu salón, spa de uñas o barbería, pide su cita."],
+  ["gym","N","[happy] En tu gimnasio, mira los horarios."],
+  ["maps","N","[friendly] Y en cualquier negocio, te deja una reseña."],
+  ["like","N","[friendly] Si te gusta este tipo de contenido, dale like. Seguimos."],
+  ["perso","N","[happy] Las fabricamos con tu logo y tus colores. Con nuestro software la preparas tú, y si no sabes, lo hacemos por ti."],
+  ["promo","N","[excited] Además, compras seis, y te regalamos una. Y también la portada de tu negocio."],
+  ["cta","N","[excited] Si deseas este servicio para tu restaurante, tu salón de belleza, tu spa de uñas, tu gimnasio o cualquier negocio, contacta al usuario que te envió este video, o dale clic al enlace de mi perfil, y crea tu Tarjeta NFC Sumiago."],
+  ["loop","N","[intrigued] Porque ahora mismo..."]
+ ]
+}

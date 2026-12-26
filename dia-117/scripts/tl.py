@@ -11,7 +11,7 @@ def armar(v):
         tok=re.sub(r'\[.*?\]','',t).split();s=S[k:k+len(tok)]
         assert [norm(x['w']) for x in s]==[norm(x) for x in tok],(c,tok,s)
         pre=S[k-1]['b'] if k else 0;a=max(0,(pre+s[0]['a'])/2,s[0]['a']-.1);k+=len(tok)
-        b=min(s[-1]['b']+.18,(s[-1]['b']+S[k]['a'])/2) if k<len(S) else min(len(A)/SR,s[-1]['b']+.2)
+        b=max(s[-1]['b']+.05,min(s[-1]['b']+.75,S[k]['a']-.1)) if k<len(S) else min(len(A)/SR,s[-1]['b']+.2)
         L.append((c,tok,s,a,A[int(a*SR):int(b*SR)].copy()))
     return L
 for _ in range(4):
