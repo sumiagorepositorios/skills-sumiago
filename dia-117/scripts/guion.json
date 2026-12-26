@@ -1,0 +1,279 @@
+{
+ "dia": 117,
+ "titulo": "Siete ideas y una torta",
+ "voces": {
+  "N": "bd35c17b29c54d3e9d2663863a28d212"
+ },
+ "lineas": [
+  [
+   "g1",
+   "N",
+   "[intrigued] Dos vecinas hacen la misma torta, en la misma calle y al mismo precio."
+  ],
+  [
+   "g2",
+   "N",
+   "A los seis meses, una cerró. La otra recibe pedidos hasta de otra ciudad."
+  ],
+  [
+   "g3",
+   "N",
+   "[intrigued] ¿Qué hizo diferente? No fue suerte, ni fue dinero. Fueron siete ideas."
+  ],
+  [
+   "g4",
+   "N",
+   "Quédate, porque la número cuatro casi nadie la usa, y la siete lo cambia todo."
+  ],
+  [
+   "h1",
+   "N",
+   "[friendly] Ella es Carmen. Se levanta a las cinco, hornea, abre su puerta, y espera."
+  ],
+  [
+   "h2",
+   "N",
+   "[sad] Y ahí está el problema: espera. Espera a que alguien pase, a que alguien pregunte, a que alguien compre."
+  ],
+  [
+   "h3",
+   "N",
+   "[happy] Ella es Rosa. Hornea igual que Carmen. Pero Rosa no espera a los clientes: sale a buscarlos, sin moverse de su cocina."
+  ],
+  [
+   "i1",
+   "N",
+   "[excited] Idea uno: si no te encuentran, no existes."
+  ],
+  [
+   "i1b",
+   "N",
+   "[friendly] Piensa en la última vez que necesitaste algo. ¿Saliste a caminar, o lo buscaste en el teléfono?"
+  ],
+  [
+   "i1c",
+   "N",
+   "Tu cliente hace lo mismo. Te busca, y si no apareces, le compra a otro."
+  ],
+  [
+   "i1d",
+   "N",
+   "[happy] Por eso Rosa creó su portada de negocio: su foto, su menú, su WhatsApp y su ubicación, todo en un solo enlace."
+  ],
+  [
+   "i1e",
+   "N",
+   "Ese enlace es como un local que nunca cierra. Trabaja de noche, los domingos, y hasta en Navidad."
+  ],
+  [
+   "i2",
+   "N",
+   "[excited] Idea dos: la gente compra con los ojos."
+  ],
+  [
+   "i2b",
+   "N",
+   "[friendly] Carmen escribió en un papel: se venden tortas. Rosa mostró la tajada, el chocolate derritiéndose, y el momento de soplar las velas."
+  ],
+  [
+   "i2c",
+   "N",
+   "Misma torta. Pero una se lee, y la otra se antoja."
+  ],
+  [
+   "i2d",
+   "N",
+   "No necesitas una cámara cara. Usa la luz de una ventana, un fondo limpio, y el teléfono que ya tienes."
+  ],
+  [
+   "i2e",
+   "N",
+   "Y cuenta el tamaño, el sabor y el precio. Cada duda que respondes antes, es un cliente que no se va."
+  ],
+  [
+   "i3",
+   "N",
+   "[excited] Idea tres: vende donde la gente ya está comprando."
+  ],
+  [
+   "i3b",
+   "N",
+   "[friendly] Nadie abre una tienda en medio del desierto. Pero muchos publican una vez en su perfil, lo ven tres amigos, y se rinden."
+  ],
+  [
+   "i3c",
+   "N",
+   "Un marketplace es una plaza llena de gente que vino a buscar algo."
+  ],
+  [
+   "i3d",
+   "N",
+   "[happy] En el Marketplace de Sumiago publicas gratis tu primer artículo: una torta, un carro, una casa o un servicio."
+  ],
+  [
+   "i3e",
+   "N",
+   "Eliges la categoría, subes tus fotos, pones el precio, y listo: ya estás en la plaza."
+  ],
+  [
+   "i4",
+   "N",
+   "[excited] Idea cuatro, la que casi nadie usa: deja que otros vendan contigo."
+  ],
+  [
+   "i4b",
+   "N",
+   "[friendly] Tú solo tienes dos manos, un teléfono, y veinticuatro horas."
+  ],
+  [
+   "i4c",
+   "N",
+   "[intrigued] ¿Y si veinte personas compartieran tu producto? Eso, en Sumiago, se llama dropshipping."
+  ],
+  [
+   "i4d",
+   "N",
+   "[happy] Rosa activó esa casilla, y ofreció una comisión a quien le trajera un comprador."
+  ],
+  [
+   "i4e",
+   "N",
+   "Un muchacho que no sabe hornear compartió el enlace. Su tía compró. Rosa vendió, y él ganó su comisión."
+  ],
+  [
+   "i4f",
+   "N",
+   "Todos ganaron. Rosa puso la torta, y él puso el contacto."
+  ],
+  [
+   "like",
+   "N",
+   "[friendly] Si te gusta este tipo de contenido, dale like. Seguimos."
+  ],
+  [
+   "i5",
+   "N",
+   "[excited] Idea cinco: aprende antes de gastar."
+  ],
+  [
+   "i5b",
+   "N",
+   "[friendly] Carmen pagó publicidad sin saber a quién le hablaba. Fue como repartir volantes en una calle vacía."
+  ],
+  [
+   "i5c",
+   "N",
+   "La publicidad no arregla un mensaje malo. Solo hace que más gente lo vea."
+  ],
+  [
+   "i5d",
+   "N",
+   "Primero aprende tres cosas: a quién le vendes, qué problema le resuelves, y por qué te elegiría a ti."
+  ],
+  [
+   "i5e",
+   "N",
+   "[happy] Hoy, la inteligencia artificial te ayuda a escribir el anuncio, a diseñar la imagen, y a planear la semana."
+  ],
+  [
+   "i5f",
+   "N",
+   "[serious] Pero ojo: la herramienta no piensa por ti. Un horno nuevo no arregla una mala receta."
+  ],
+  [
+   "i5g",
+   "N",
+   "[happy] Por eso los miembros de Sumiago tienen cursos para aprender marketing paso a paso."
+  ],
+  [
+   "i6",
+   "N",
+   "[excited] Idea seis: un poquito cada día, le gana a mucho en un solo día."
+  ],
+  [
+   "i6b",
+   "N",
+   "[friendly] Un tanque no se llena con un solo balde. Se llena gota a gota."
+  ],
+  [
+   "i6c",
+   "N",
+   "El lunes, una foto. El martes, un video. El miércoles, respondes mensajes. El jueves, compartes tu enlace."
+  ],
+  [
+   "i6d",
+   "N",
+   "Carmen publicó diez veces en un día, y desapareció un mes. Rosa publicó una vez al día, durante seis meses."
+  ],
+  [
+   "i6e",
+   "N",
+   "[sad] Habrá días sin una sola venta. A Rosa le pasó. [happy] La diferencia, es que al día siguiente volvió a publicar."
+  ],
+  [
+   "i6f",
+   "N",
+   "[happy] Por eso en Sumiago hay tareas diarias, con videos listos: los abres, los descargas, y los publicas."
+  ],
+  [
+   "i7",
+   "N",
+   "[excited] Idea siete, la que lo cambia todo: no emprendas solo."
+  ],
+  [
+   "i7b",
+   "N",
+   "[sad] Cuando emprendes solo, cada error lo pagas tú, y cada duda se queda contigo."
+  ],
+  [
+   "i7c",
+   "N",
+   "[friendly] En comunidad, alguien ya se equivocó antes, y te avisa dónde está el hueco."
+  ],
+  [
+   "i7d",
+   "N",
+   "[happy] Rosa conoció a un fotógrafo, a un repartidor, y a una señora que hacía cajas. Hoy trabajan juntos."
+  ],
+  [
+   "i7e",
+   "N",
+   "Eso es Sumiago: una red social de negocios, donde aprendemos, nos ayudamos y crecemos juntos."
+  ],
+  [
+   "r1",
+   "N",
+   "[friendly] Vamos a repasar. Uno: que te encuentren. Dos: muestra tu producto. Tres: vende en la plaza."
+  ],
+  [
+   "r2",
+   "N",
+   "Cuatro: deja que otros te ayuden. Cinco: aprende antes de gastar. Seis: un poquito cada día. Siete: no emprendas solo."
+  ],
+  [
+   "f1",
+   "N",
+   "[serious] Ninguna idea te garantiza que te irá bien. Pero quedarte esperando en la puerta, sí garantiza que nada cambie."
+  ],
+  [
+   "f2",
+   "N",
+   "[hopeful] ¿Y Carmen? Un día tocó la puerta de Rosa, y Rosa le enseñó las siete ideas. Hoy, Carmen volvió a abrir."
+  ],
+  [
+   "cta",
+   "N",
+   "[excited] ¿Quieres empezar tú también? Comenta SUMIAGO y te envío la información, o visita el enlace de mi perfil."
+  ],
+  [
+   "cta2",
+   "N",
+   "[friendly] Y envíale este video a esa persona que cocina, vende o crea algo increíble, y todavía nadie lo sabe."
+  ],
+  [
+   "loop",
+   "N",
+   "[intrigued] Porque ahora mismo, en alguna parte..."
+  ]
+ ]
+}
