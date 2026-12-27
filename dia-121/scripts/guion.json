@@ -1,0 +1,22 @@
+{
+ "dia": 121,
+ "titulo": "Este terreno no es para una sola casa",
+ "voces": {"N": "bd35c17b29c54d3e9d2663863a28d212"},
+ "lineas": [
+  ["gancho","N","[serious] Un terreno de doce por veinticinco metros, no es para una sola casa."],
+  ["error","N","[friendly] Lo típico es plantar una casa enorme en el medio. ¿Y los lados? Quedan dos pasillos flacos, donde solo cabe la escoba."],
+  ["pancha","N","[amused] ¿No me crees? Que pase la vaca Pancha. Entra Pancha, y se atascó."],
+  ["partes","N","[excited] Mejor divídelo en tres partes, desde la calle hasta el fondo."],
+  ["local","N","[happy] Adelante, un local, porque por ahí pasa la gente. Y encima, tu casa con terraza."],
+  ["acceso","N","[intrigued] ¿Y cómo llega Pancha al fondo con su carro? Con una entrada lateral, de tres metros."],
+  ["patio","N","[friendly] En el centro, el estacionamiento: cada puesto mide dos y medio por cinco. Pero Pancha estaciona, y ya no puede salir. Le faltaban seis metros libres para girar."],
+  ["like","N","[friendly] Si te gusta este tipo de contenido, dale like."],
+  ["casas","N","[happy] Atrás, tres casitas de dos pisos. Pero pegadas al muro quedan a oscuras, y Pancha cena con una vela. Sepáralas tres metros, y entra la luz."],
+  ["suma","N","[excited] Resultado: tres arriendos, un local, y tu casa. Todo en el mismo terreno."],
+  ["venta","N","[happy] Y ya que te quedaste hasta aquí: si por casualidad vas a vender tu casa, apartamento, terreno, finca, parcela, townhouse, inclusive moto, carro o artículos, no dudes en darle clic al enlace de mi perfil, para que mi equipo de Sumiago te ayude a venderlo."],
+  ["drop","N","[excited] Activa la opción de dropshipping, y todo un ejército de personas te ayuda a venderlo."],
+  ["uno","N","[proud] Somos la red social de negocios número uno con este novedoso sistema."],
+  ["cta","N","[excited] ¿Qué esperas? Ve al enlace de mi perfil, antes de que pases el video y no me veas más."],
+  ["loop","N","[intrigued] Y no lo olvides..."]
+ ]
+}
