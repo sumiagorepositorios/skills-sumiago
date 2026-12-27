@@ -1,0 +1,381 @@
+{
+ "dia": 67,
+ "titulo": "El enlace que decepcionaba",
+ "tema": "rojo",
+ "voces": {
+  "N": "bd35c17b29c54d3e9d2663863a28d212"
+ },
+ "lineas": [
+  [
+   "oye",
+   "N",
+   "[excited] Oye, escucha esto."
+  ],
+  [
+   "tiktok",
+   "N",
+   "Estaba en TikTok viendo videos, y de pronto me aparece un creador que enseña a ganar dinero con inteligencia artificial."
+  ],
+  [
+   "invita",
+   "N",
+   "Me llamó la atención su video, y cómo en cada uno invitaba a entrar al link de su perfil."
+  ],
+  [
+   "lista",
+   "N",
+   "Entré, y me desilusioné: su portada era solo una lista de enlaces."
+  ],
+  [
+   "trabajo",
+   "N",
+   "Tanto trabajo en sus videos, y la gente llegaba a una página que no le hacía justicia."
+  ],
+  [
+   "boton",
+   "N",
+   "Pero ahí estaba su botón: Contáctame por WhatsApp."
+  ],
+  [
+   "idea",
+   "N",
+   "[happy] Y se me ocurrió una idea brillante: mostrarle las portadas profesionales de Sumiago punto com."
+  ],
+  [
+   "portada",
+   "N",
+   "Su nombre, su foto, sus botones y sus colores, en una dirección que es solo suya."
+  ],
+  [
+   "pro",
+   "N",
+   "Y con la versión Pro, sabría de dónde llegan sus visitas, y recibiría pedidos por WhatsApp."
+  ],
+  [
+   "tu",
+   "N",
+   "Si tú también invitas a la gente al link de tu perfil, pregúntate: ¿qué encuentran cuando llegan?"
+  ],
+  [
+   "crea",
+   "N",
+   "[excited] Crea tu portada gratis en Sumiago punto com."
+  ],
+  [
+   "link",
+   "N",
+   "Entra al link de mi perfil, y empieza hoy."
+  ]
+ ],
+ "escenas": {
+  "oye": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "OYE…",
+     "z": 230,
+     "en": 0
+    },
+    {
+     "k": "titulo",
+     "x": "<span class=\"ac\">escucha esto</span>",
+     "z": 120,
+     "en": "escucha"
+    }
+   ]
+  },
+  "tiktok": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "Estaba en TikTok…",
+     "z": 100,
+     "en": 0
+    },
+    {
+     "k": "celular",
+     "en": 0.2,
+     "h": "@creador",
+     "x": [
+      "🤖",
+      "Aprende a trabajar con IA"
+     ],
+     "b": "👉 Link en mi perfil",
+     "c": "#333"
+    }
+   ]
+  },
+  "invita": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "En cada video:",
+     "z": 100,
+     "en": 0
+    },
+    {
+     "k": "celular",
+     "en": 0.2,
+     "h": "@creador",
+     "x": [
+      "🤖",
+      "Aprende a trabajar con IA"
+     ],
+     "b": "👉 Link en mi perfil",
+     "c": "#333",
+     "toca": 1
+    }
+   ]
+  },
+  "lista": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "Entré… <span class=\"ac\">y me desilusioné</span>",
+     "z": 92,
+     "en": 0
+    },
+    {
+     "k": "celular",
+     "en": 0.3,
+     "h": "@creador",
+     "c": "#77777f",
+     "x": [
+      "Enlace 1",
+      "Enlace 2",
+      "Enlace 3",
+      "Enlace 4"
+     ],
+     "b": "Contáctame",
+     "bc": "#77777f"
+    }
+   ]
+  },
+  "trabajo": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "Tanto trabajo en sus videos…",
+     "z": 100,
+     "en": 0
+    },
+    {
+     "k": "tarjetas",
+     "en": 0.3,
+     "x": [
+      [
+       "🎬",
+       "Video 1"
+      ],
+      [
+       "🎬",
+       "Video 2"
+      ],
+      [
+       "🎬",
+       "Video 3"
+      ]
+     ]
+    },
+    {
+     "k": "emoji",
+     "x": "⬇️",
+     "en": "gente",
+     "z": 130
+    },
+    {
+     "k": "pill",
+     "x": "una página sin gracia",
+     "en": "página",
+     "c": "#55555f"
+    }
+   ]
+  },
+  "boton": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "Pero ahí estaba su botón:",
+     "z": 92,
+     "en": 0
+    },
+    {
+     "k": "celular",
+     "en": 0.2,
+     "h": "@creador",
+     "c": "#77777f",
+     "x": [
+      "Enlace 1",
+      "Enlace 2",
+      "Enlace 3",
+      "Enlace 4"
+     ],
+     "b": "Contáctame por WhatsApp",
+     "bc": "#16a34a",
+     "toca": 1
+    }
+   ]
+  },
+  "idea": {
+   "piezas": [
+    {
+     "k": "emoji",
+     "x": "💡",
+     "en": 0
+    },
+    {
+     "k": "titulo",
+     "x": "Una idea <span class=\"ac\">brillante</span>",
+     "z": 110,
+     "en": 0.2
+    },
+    {
+     "k": "pill",
+     "x": "sumiago.com",
+     "en": "portadas"
+    },
+    {
+     "k": "titulo",
+     "x": "portadas profesionales",
+     "z": 84,
+     "en": "profesionales"
+    }
+   ]
+  },
+  "portada": {
+   "piezas": [
+    {
+     "k": "celular",
+     "en": 0,
+     "h": "👤<br>TU NOMBRE",
+     "x": [
+      "🎓 Mi curso",
+      "👥 Mi comunidad",
+      "🛒 Mi tienda"
+     ],
+     "b": "sumiago.com/@tú"
+    },
+    {
+     "k": "tarjetas",
+     "en": "botones",
+     "a": 270,
+     "x": [
+      [
+       "✅",
+       "su nombre"
+      ],
+      [
+       "✅",
+       "su foto"
+      ],
+      [
+       "✅",
+       "sus colores"
+      ]
+     ]
+    }
+   ]
+  },
+  "pro": {
+   "piezas": [
+    {
+     "k": "pill",
+     "x": "👑 PRO",
+     "en": 0
+    },
+    {
+     "k": "barras",
+     "en": "sabría",
+     "h": "Mis visitas por red · ejemplo",
+     "x": [
+      [
+       "TikTok",
+       95
+      ],
+      [
+       "Instagram",
+       55
+      ],
+      [
+       "Facebook",
+       38
+      ],
+      [
+       "WhatsApp",
+       22
+      ]
+     ]
+    },
+    {
+     "k": "pill",
+     "x": "🛍️ Pedidos por WhatsApp",
+     "en": "pedidos",
+     "c": "#16a34a"
+    }
+   ]
+  },
+  "tu": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "Si tú también invitas al link de tu perfil…",
+     "z": 100,
+     "en": 0
+    },
+    {
+     "k": "titulo",
+     "x": "<span class=\"ac\">¿Qué encuentran?</span>",
+     "z": 140,
+     "en": "qué"
+    }
+   ],
+   "tema": "claro"
+  },
+  "crea": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "Crea tu portada",
+     "z": 100,
+     "en": 0
+    },
+    {
+     "k": "titulo",
+     "x": "<span class=\"ac\">GRATIS</span>",
+     "z": 250,
+     "en": 0.3
+    },
+    {
+     "k": "pill",
+     "x": "sumiago.com",
+     "en": "en"
+    }
+   ]
+  },
+  "link": {
+   "piezas": [
+    {
+     "k": "pill",
+     "x": "👉 Link de mi perfil",
+     "en": 0
+    },
+    {
+     "k": "titulo",
+     "x": "y <span class=\"ac\">empieza hoy</span>",
+     "z": 130,
+     "en": "empieza"
+    }
+   ]
+  },
+  "fin": {
+   "piezas": [
+    {
+     "k": "logo",
+     "x": "Tu portada, gratis",
+     "b": "LINK EN MI PERFIL"
+    }
+   ],
+   "tema": "claro"
+  }
+ }
+}

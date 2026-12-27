@@ -1,0 +1,287 @@
+{
+ "dia": 69,
+ "titulo": "Un buen video es una montaña rusa",
+ "tema": "claro",
+ "voces": {
+  "N": "bd35c17b29c54d3e9d2663863a28d212"
+ },
+ "lineas": [
+  [
+   "porque",
+   "N",
+   "[excited] ¿Por qué hay videos que la gente ve hasta el final, y otros que deja a la mitad?"
+  ],
+  [
+   "montana",
+   "N",
+   "Porque un buen video se arma como una montaña rusa, con ocho piezas, siempre en el mismo orden."
+  ],
+  [
+   "uno",
+   "N",
+   "Pieza uno, el gancho: una frase que los frena mientras pasan el dedo."
+  ],
+  [
+   "dos",
+   "N",
+   "Pieza dos, la promesa: les dices qué se llevan si se quedan."
+  ],
+  [
+   "tres",
+   "N",
+   "Pieza tres, la subida: les das algo útil que no sabían."
+  ],
+  [
+   "cuatro",
+   "N",
+   "Pieza cuatro, el bucle: abres una pregunta y no la respondes todavía. Como esta: ¿por qué sigues viendo este video?"
+  ],
+  [
+   "repites",
+   "N",
+   "Cinco, seis y siete: repites. Otro dato, otro bucle, y el último dato."
+  ],
+  [
+   "ocho",
+   "N",
+   "Y pieza ocho, el freno: les dices cuál es el siguiente paso."
+  ],
+  [
+   "aqui",
+   "N",
+   "[happy] Ya sabes por qué sigues aquí: porque este video está hecho con las mismas ocho piezas."
+  ],
+  [
+   "cta",
+   "N",
+   "[excited] ¿Quieres crear videos que enganchen así? Comenta Sumiago, y te envío el enlace."
+  ]
+ ],
+ "escenas": {
+  "porque": {
+   "piezas": [
+    {
+     "k": "montana",
+     "en": 0,
+     "de": 0,
+     "x": 8
+    },
+    {
+     "k": "tarjetas",
+     "en": "otros",
+     "x": [
+      [
+       "😍",
+       "hasta el final"
+      ],
+      [
+       "😴",
+       "a la mitad"
+      ]
+     ],
+     "a": 400
+    }
+   ]
+  },
+  "montana": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "8 <span class=\"ac\">piezas</span>",
+     "z": 150,
+     "en": "ocho"
+    },
+    {
+     "k": "montana",
+     "en": 0,
+     "de": 0,
+     "x": 8
+    }
+   ]
+  },
+  "uno": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "1 · <span class=\"ac\">EL GANCHO</span>",
+     "z": 130,
+     "en": 0
+    },
+    {
+     "k": "montana",
+     "en": 0,
+     "de": 0,
+     "x": 1
+    },
+    {
+     "k": "emoji",
+     "x": "🪝",
+     "en": "frase",
+     "z": 170
+    }
+   ]
+  },
+  "dos": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "2 · <span class=\"ac\">LA PROMESA</span>",
+     "z": 130,
+     "en": 0
+    },
+    {
+     "k": "montana",
+     "en": 0,
+     "de": 1,
+     "x": 2
+    },
+    {
+     "k": "emoji",
+     "x": "🎁",
+     "en": "llevan",
+     "z": 170
+    }
+   ]
+  },
+  "tres": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "3 · <span class=\"ac\">LA SUBIDA</span>",
+     "z": 130,
+     "en": 0
+    },
+    {
+     "k": "montana",
+     "en": 0,
+     "de": 2,
+     "x": 3
+    },
+    {
+     "k": "emoji",
+     "x": "📈",
+     "en": "útil",
+     "z": 170
+    }
+   ]
+  },
+  "cuatro": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "4 · <span class=\"ac\">EL BUCLE</span>",
+     "z": 130,
+     "en": 0
+    },
+    {
+     "k": "montana",
+     "en": 0,
+     "de": 3,
+     "x": 4
+    },
+    {
+     "k": "emoji",
+     "x": "❓",
+     "en": "pregunta",
+     "z": 190
+    }
+   ]
+  },
+  "repites": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "5 · 6 · 7 · <span class=\"ac\">REPITES</span>",
+     "z": 110,
+     "en": 0
+    },
+    {
+     "k": "montana",
+     "en": 0,
+     "de": 4,
+     "x": 7
+    },
+    {
+     "k": "tarjetas",
+     "en": "Otro",
+     "x": [
+      [
+       "💡",
+       "otro dato"
+      ],
+      [
+       "❓",
+       "otro bucle"
+      ],
+      [
+       "💡",
+       "último dato"
+      ]
+     ]
+    }
+   ]
+  },
+  "ocho": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "8 · <span class=\"ac\">EL FRENO</span>",
+     "z": 130,
+     "en": 0
+    },
+    {
+     "k": "montana",
+     "en": 0,
+     "de": 7,
+     "x": 8
+    },
+    {
+     "k": "emoji",
+     "x": "🏆",
+     "en": "siguiente",
+     "z": 190
+    }
+   ]
+  },
+  "aqui": {
+   "piezas": [
+    {
+     "k": "pill",
+     "x": "📍 TÚ ESTÁS AQUÍ",
+     "en": 0
+    },
+    {
+     "k": "montana",
+     "en": 0,
+     "de": 0,
+     "x": 8
+    },
+    {
+     "k": "titulo",
+     "x": "Las mismas 8 piezas",
+     "z": 100,
+     "en": "mismas"
+    }
+   ]
+  },
+  "cta": {
+   "piezas": [
+    {
+     "k": "comentario",
+     "en": 0,
+     "x": "¿Quieres crear videos que enganchen así?"
+    }
+   ],
+   "tema": "vino"
+  },
+  "fin": {
+   "piezas": [
+    {
+     "k": "logo",
+     "x": "Videos que <span class=\"ac\">enganchan</span>"
+    }
+   ],
+   "tema": "claro"
+  }
+ }
+}

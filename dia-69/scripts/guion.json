@@ -1,0 +1,302 @@
+{
+ "dia": 70,
+ "titulo": "¿Cuál es tu plan B?",
+ "tema": "rojo",
+ "voces": {
+  "N": "bd35c17b29c54d3e9d2663863a28d212"
+ },
+ "lineas": [
+  [
+   "oficina",
+   "N",
+   "Imagina una oficina con miles de personas trabajando en computadora."
+  ],
+  [
+   "ia",
+   "N",
+   "Ahora imagina que la inteligencia artificial puede hacer gran parte de ese trabajo."
+  ],
+  [
+   "cambia",
+   "N",
+   "No pasa de un día para otro. Primero cambia una tarea, luego otra."
+  ],
+  [
+   "fuera",
+   "N",
+   "Y quien no aprende a usarla, se queda por fuera."
+  ],
+  [
+   "maquinas",
+   "N",
+   "Mientras tanto, las máquinas trabajan sin descanso."
+  ],
+  [
+   "curva",
+   "N",
+   "Cada año, la inteligencia artificial hace más cosas que antes solo hacían las personas."
+  ],
+  [
+   "planb",
+   "N",
+   "[serious] Entonces, ¿cuál es tu plan B?"
+  ],
+  [
+   "pregunta",
+   "N",
+   "Le preguntamos a una inteligencia artificial qué hacemos los humanos."
+  ],
+  [
+   "uno",
+   "N",
+   "Uno: aprende a darle órdenes. Quien sabe usar la IA, trabaja más rápido."
+  ],
+  [
+   "dos",
+   "N",
+   "Dos: lo humano vale más. Cuidar, enseñar, crear confianza."
+  ],
+  [
+   "tres",
+   "N",
+   "Y tres: la IA no te reemplaza a ti. Te reemplaza quien sí sabe usarla."
+  ],
+  [
+   "cta",
+   "N",
+   "[excited] ¿Quieres aprender a trabajar con la IA, y no quedarte por fuera? Comenta Sumiago, y te digo cómo."
+  ]
+ ],
+ "escenas": {
+  "oficina": {
+   "piezas": [
+    {
+     "k": "gente",
+     "en": 0,
+     "n": 48
+    },
+    {
+     "k": "titulo",
+     "x": "🖥️ miles de personas",
+     "z": 90,
+     "en": "miles"
+    }
+   ]
+  },
+  "ia": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "🤖 Inteligencia <span class=\"ac\">artificial</span>",
+     "z": 92,
+     "en": 0
+    },
+    {
+     "k": "gente",
+     "en": 0.1,
+     "n": 48,
+     "rojos": 0.7
+    }
+   ]
+  },
+  "cambia": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "Una <span class=\"ac\">tarea</span>",
+     "z": 130,
+     "en": "tarea"
+    },
+    {
+     "k": "gente",
+     "en": 0,
+     "n": 40,
+     "rojos": 0.35
+    },
+    {
+     "k": "titulo",
+     "x": "luego otra…",
+     "z": 90,
+     "en": "otra"
+    }
+   ]
+  },
+  "fuera": {
+   "piezas": [
+    {
+     "k": "gente",
+     "en": 0,
+     "n": 1
+    },
+    {
+     "k": "titulo",
+     "x": "…se queda <span class=\"ac\">por fuera</span>",
+     "z": 110,
+     "en": "queda"
+    }
+   ]
+  },
+  "maquinas": {
+   "piezas": [
+    {
+     "k": "tarjetas",
+     "en": 0,
+     "x": [
+      [
+       "🦾",
+       "sin pausa"
+      ],
+      [
+       "⚙️",
+       "sin sueño"
+      ],
+      [
+       "🤖",
+       "sin descanso"
+      ]
+     ]
+    },
+    {
+     "k": "titulo",
+     "x": "24 / 7",
+     "z": 220,
+     "en": "trabajan"
+    }
+   ]
+  },
+  "curva": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "Lo que puede hacer…",
+     "z": 84,
+     "en": 0
+    },
+    {
+     "k": "curva",
+     "en": 0.1,
+     "x": "Antes · Hoy · Pronto (ejemplo ilustrativo)",
+     "linea": "Personas"
+    }
+   ],
+   "tema": "claro"
+  },
+  "planb": {
+   "piezas": [
+    {
+     "k": "emoji",
+     "x": "🤔",
+     "en": 0
+    },
+    {
+     "k": "titulo",
+     "x": "¿Cuál es tu <span class=\"ac\">plan B</span>?",
+     "z": 160,
+     "en": "cuál"
+    }
+   ]
+  },
+  "pregunta": {
+   "piezas": [
+    {
+     "k": "chat",
+     "en": 0,
+     "x": "¿Qué hacemos los humanos cuando la IA hace nuestro trabajo?",
+     "r": "Tres cosas…"
+    }
+   ]
+  },
+  "uno": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "<span class=\"ac\">1</span>",
+     "z": 260,
+     "en": 0
+    },
+    {
+     "k": "titulo",
+     "x": "Aprende a darle órdenes",
+     "z": 110,
+     "en": 0.2
+    },
+    {
+     "k": "pill",
+     "x": "⚡ Trabaja más rápido",
+     "en": "trabaja"
+    }
+   ]
+  },
+  "dos": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "<span class=\"ac\">2</span> · Lo humano vale más",
+     "z": 100,
+     "en": 0
+    },
+    {
+     "k": "tarjetas",
+     "en": "Cuidar",
+     "r": 0.6,
+     "x": [
+      [
+       "❤️",
+       "Cuidar"
+      ],
+      [
+       "📚",
+       "Enseñar"
+      ],
+      [
+       "🤝",
+       "Crear confianza"
+      ]
+     ]
+    }
+   ],
+   "tema": "claro"
+  },
+  "tres": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "<span class=\"ac\">3</span> · La IA no te reemplaza",
+     "z": 100,
+     "en": 0
+    },
+    {
+     "k": "duelo",
+     "en": "Te",
+     "a": [
+      "no la usa",
+      "😟"
+     ],
+     "b": [
+      "sabe usarla",
+      "😎"
+     ]
+    }
+   ]
+  },
+  "cta": {
+   "piezas": [
+    {
+     "k": "comentario",
+     "en": 0,
+     "x": "¿Quieres aprender a trabajar con la IA?"
+    }
+   ],
+   "tema": "vino"
+  },
+  "fin": {
+   "piezas": [
+    {
+     "k": "logo",
+     "x": "Trabaja <span class=\"ac\">con</span> la IA"
+    }
+   ],
+   "tema": "claro"
+  }
+ }
+}

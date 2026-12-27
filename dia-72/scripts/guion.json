@@ -1,0 +1,319 @@
+{
+ "dia": 73,
+ "titulo": "Mil fans verdaderos",
+ "tema": "rojo",
+ "voces": {
+  "N": "bd35c17b29c54d3e9d2663863a28d212"
+ },
+ "lineas": [
+  [
+   "gancho",
+   "N",
+   "[excited] ¿Sabías que para vivir de lo que sabes, no necesitas un millón de seguidores?"
+  ],
+  [
+   "mil",
+   "N",
+   "Te bastan mil."
+  ],
+  [
+   "kelly",
+   "N",
+   "Lo calculó Kevin Kelly, uno de los fundadores de la revista Wired, y lo llamó mil fans verdaderos."
+  ],
+  [
+   "fan",
+   "N",
+   "Un fan verdadero no solo te da like: compra todo lo que haces, y manejaría horas para verte."
+  ],
+  [
+   "cuenta",
+   "N",
+   "Su cuenta: si cada uno te deja cien dólares al año, mil fans son cien mil dólares."
+  ],
+  [
+   "vivir",
+   "N",
+   "No es para hacerte millonario: es para vivir de lo que haces."
+  ],
+  [
+   "dia",
+   "N",
+   "Y si sumas un fan nuevo al día, en menos de tres años llegas a mil."
+  ],
+  [
+   "directo",
+   "N",
+   "Pero hay una condición: que te paguen directo a ti, sin intermediarios que se queden con casi todo."
+  ],
+  [
+   "red",
+   "N",
+   "Por eso, en vez de perseguir seguidores, junta a tus fans en una red social de negocios como Sumiago."
+  ],
+  [
+   "conocen",
+   "N",
+   "Ahí te conocen, se conocen entre ellos, y traen a otros."
+  ],
+  [
+   "mundo",
+   "N",
+   "No necesitas que te vea el mundo. Necesitas que mil personas no se quieran ir."
+  ],
+  [
+   "cta",
+   "N",
+   "[excited] Si te gustaría crear tu propia comunidad en Sumiago, únete gratis a nuestra comunidad de ganadores. Comenta Sumiago."
+  ]
+ ],
+ "escenas": {
+  "gancho": {
+   "piezas": [
+    {
+     "k": "gente",
+     "en": 0,
+     "n": 40,
+     "c": "#ff8a80"
+    },
+    {
+     "k": "contador",
+     "en": 0.1,
+     "x": 1000000,
+     "l": "seguidores"
+    }
+   ]
+  },
+  "mil": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "1.000",
+     "z": 360,
+     "en": 0
+    },
+    {
+     "k": "titulo",
+     "x": "te bastan",
+     "z": 90,
+     "en": 0.1
+    }
+   ]
+  },
+  "kelly": {
+   "piezas": [
+    {
+     "k": "pill",
+     "x": "Kevin Kelly · Wired",
+     "en": 0
+    },
+    {
+     "k": "gente",
+     "en": 0.1,
+     "n": 32,
+     "rojos": 1
+    },
+    {
+     "k": "titulo",
+     "x": "1.000 fans <span class=\"ac\">verdaderos</span>",
+     "z": 100,
+     "en": "fans"
+    }
+   ]
+  },
+  "fan": {
+   "piezas": [
+    {
+     "k": "emoji",
+     "x": "🤩",
+     "en": 0
+    },
+    {
+     "k": "tarjetas",
+     "en": "like",
+     "r": 1.1,
+     "x": [
+      [
+       "❤️",
+       "da like"
+      ],
+      [
+       "🛍️",
+       "compra"
+      ],
+      [
+       "🚗",
+       "maneja horas"
+      ]
+     ]
+    }
+   ]
+  },
+  "cuenta": {
+   "piezas": [
+    {
+     "k": "pill",
+     "x": "$100 × 1.000 fans",
+     "en": "cien"
+    },
+    {
+     "k": "contador",
+     "en": "fans",
+     "x": 100000,
+     "a": "$",
+     "l": "al año · ejemplo de Kevin Kelly"
+    },
+    {
+     "k": "emoji",
+     "x": "🫙",
+     "en": "fans"
+    }
+   ]
+  },
+  "vivir": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "No es para hacerte millonario",
+     "z": 92,
+     "en": 0
+    },
+    {
+     "k": "pill",
+     "x": "Vivir de lo que haces",
+     "en": "vivir"
+    }
+   ]
+  },
+  "dia": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "1 fan <span class=\"ac\">al día</span>",
+     "z": 130,
+     "en": 0
+    },
+    {
+     "k": "calendario",
+     "en": 0.2
+    }
+   ]
+  },
+  "directo": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "Una condición:",
+     "z": 100,
+     "en": 0
+    },
+    {
+     "k": "tarjetas",
+     "en": "paguen",
+     "a": 290,
+     "r": 0.7,
+     "x": [
+      [
+       "🙋",
+       "tus fans"
+      ],
+      [
+       "💵",
+       "directo"
+      ],
+      [
+       "🫵",
+       "a ti"
+      ]
+     ]
+    },
+    {
+     "k": "pill",
+     "x": "🚫 Sin intermediarios",
+     "en": "intermediarios"
+    }
+   ]
+  },
+  "red": {
+   "piezas": [
+    {
+     "k": "red",
+     "en": 0
+    },
+    {
+     "k": "pill",
+     "x": "Red social de negocios",
+     "en": "red"
+    }
+   ]
+  },
+  "conocen": {
+   "piezas": [
+    {
+     "k": "red",
+     "en": 0
+    },
+    {
+     "k": "tarjetas",
+     "en": 0.1,
+     "r": 0.7,
+     "x": [
+      [
+       "👋",
+       "te conocen"
+      ],
+      [
+       "🤝",
+       "se conocen"
+      ],
+      [
+       "➕",
+       "traen a otros"
+      ]
+     ]
+    }
+   ]
+  },
+  "mundo": {
+   "piezas": [
+    {
+     "k": "emoji",
+     "x": "🌎",
+     "en": 0,
+     "hasta": "Necesitas"
+    },
+    {
+     "k": "gente",
+     "en": 0.5,
+     "n": 48,
+     "rojos": 1
+    },
+    {
+     "k": "titulo",
+     "x": "<span class=\"ac\">1.000</span> que no se quieran ir",
+     "z": 96,
+     "en": "mil"
+    }
+   ]
+  },
+  "cta": {
+   "piezas": [
+    {
+     "k": "comentario",
+     "en": 0,
+     "x": "Comunidad de ganadores"
+    }
+   ],
+   "tema": "vino"
+  },
+  "fin": {
+   "piezas": [
+    {
+     "k": "logo",
+     "x": "La red social de <span class=\"ac\">negocios</span>"
+    }
+   ],
+   "tema": "claro"
+  }
+ }
+}

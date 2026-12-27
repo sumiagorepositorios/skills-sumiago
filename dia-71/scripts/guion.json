@@ -1,0 +1,440 @@
+{
+ "dia": 72,
+ "titulo": "La historia detrás de Sumiago",
+ "tema": "rojo",
+ "voces": {
+  "N": "bd35c17b29c54d3e9d2663863a28d212"
+ },
+ "lineas": [
+  [
+   "gancho",
+   "N",
+   "[excited] Un venezolano creó una de las redes sociales de negocios más grandes del mundo, casi sin pagar publicidad."
+  ],
+  [
+   "david",
+   "N",
+   "El venezolano David Torres usó una red social durante quince años, y en dos mil veintiséis se la cerraron, por publicar anuncios de su negocio y sus emprendimientos."
+  ],
+  [
+   "otra",
+   "N",
+   "Abrió otra cuenta, y le pasó lo mismo: se la volvieron a cerrar al publicar."
+  ],
+  [
+   "idea",
+   "N",
+   "[happy] Ahí vio la oportunidad: crear una red social de negocios que la gente no odiara."
+  ],
+  [
+   "funda",
+   "N",
+   "En dos mil veintiséis fundó Sumiago punto com."
+  ],
+  [
+   "portada",
+   "N",
+   "Su primer producto fue una portada de negocio digital, que se maneja toda desde el celular."
+  ],
+  [
+   "colores",
+   "N",
+   "Y en un mundo lleno de colores, creó la red social de negocio roja, blanca, negra y gris."
+  ],
+  [
+   "crecio",
+   "N",
+   "Pero lo más interesante es cómo creció."
+  ],
+  [
+   "datos",
+   "N",
+   "Según sus datos de dos mil veintiséis, entre el ochenta y el noventa por ciento de sus usuarios llegaron solos, recomendados por otros usuarios, sin publicidad pagada."
+  ],
+  [
+   "costo",
+   "N",
+   "Conseguir cada usuario le costaba cero dólares."
+  ],
+  [
+   "miles",
+   "N",
+   "Hoy, Sumiago tiene miles de usuarios en muy poco tiempo."
+  ],
+  [
+   "personajes",
+   "N",
+   "Y su marca es tan clara que hasta tiene personajes, Sumiago y Sumiaga, creados con inteligencia artificial. Y los usuarios hacen sus propios videos con ellos."
+  ],
+  [
+   "mejor",
+   "N",
+   "O sea, su mejor publicidad son sus usuarios. Cuando tu producto resuelve algo que la gente odia, ellos hacen el marketing por ti."
+  ],
+  [
+   "envia",
+   "N",
+   "Envíale esto a ese amigo que está emprendiendo. Y cuéntame en comentarios: ¿tú ya tienes tu portada de negocios en Sumiago?"
+  ],
+  [
+   "sigue",
+   "N",
+   "Sígueme, para más contenido como este."
+  ]
+ ],
+ "escenas": {
+  "gancho": {
+   "piezas": [
+    {
+     "k": "emoji",
+     "x": "🇻🇪",
+     "en": 0,
+     "z": 170
+    },
+    {
+     "k": "imagen",
+     "en": 0.2,
+     "x": "logo-color.png",
+     "z": 760
+    },
+    {
+     "k": "pill",
+     "x": "Casi sin publicidad",
+     "en": "casi"
+    }
+   ]
+  },
+  "david": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "15 AÑOS",
+     "z": 190,
+     "en": "quince"
+    },
+    {
+     "k": "tarjetas",
+     "en": 0,
+     "a": 400,
+     "x": [
+      [
+       "🧑‍💼",
+       "David Torres"
+      ],
+      [
+       "🇻🇪",
+       "Venezolano"
+      ]
+     ]
+    },
+    {
+     "k": "pill",
+     "x": "CERRADA",
+     "en": "cerraron"
+    },
+    {
+     "k": "pill",
+     "x": "📣 Por anunciar su negocio",
+     "en": "anuncios",
+     "c": "#55555f"
+    }
+   ]
+  },
+  "otra": {
+   "piezas": [
+    {
+     "k": "lista",
+     "en": 0,
+     "h": "Red social",
+     "x": [
+      "Cuenta 1: cerrada 🔒",
+      "Cuenta 2: nueva",
+      "Publica un anuncio…",
+      "Cuenta 2: cerrada 🔒"
+     ]
+    }
+   ]
+  },
+  "idea": {
+   "piezas": [
+    {
+     "k": "emoji",
+     "x": "💡",
+     "en": 0
+    },
+    {
+     "k": "titulo",
+     "x": "Una red social de <span class=\"ac\">negocios</span>",
+     "z": 110,
+     "en": "crear"
+    },
+    {
+     "k": "titulo",
+     "x": "que la gente no odie",
+     "z": 90,
+     "en": "gente"
+    }
+   ]
+  },
+  "funda": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "2026",
+     "z": 240,
+     "en": 0
+    },
+    {
+     "k": "imagen",
+     "en": "fundó",
+     "x": "logo-color.png",
+     "z": 800
+    },
+    {
+     "k": "pill",
+     "x": "sumiago.com",
+     "en": "fundó"
+    }
+   ]
+  },
+  "portada": {
+   "piezas": [
+    {
+     "k": "celular",
+     "en": 0,
+     "h": "🏪<br>Mi Negocio",
+     "x": [
+      "Productos",
+      "Servicios",
+      "Contacto"
+     ],
+     "b": "Escríbeme",
+     "bc": "#16a34a"
+    },
+    {
+     "k": "pill",
+     "x": "Portada digital",
+     "en": "digital"
+    }
+   ]
+  },
+  "colores": {
+   "piezas": [
+    {
+     "k": "tarjetas",
+     "en": 0,
+     "r": 0.08,
+     "a": 280,
+     "x": [
+      [
+       "🟦",
+       ""
+      ],
+      [
+       "🟩",
+       ""
+      ],
+      [
+       "🟪",
+       ""
+      ],
+      [
+       "🟧",
+       ""
+      ],
+      [
+       "🟨",
+       ""
+      ],
+      [
+       "🟫",
+       ""
+      ]
+     ],
+     "hasta": "creó"
+    },
+    {
+     "k": "tarjetas",
+     "en": "roja",
+     "r": 0.45,
+     "a": 210,
+     "x": [
+      [
+       "🔴",
+       "roja"
+      ],
+      [
+       "⚪",
+       "blanca"
+      ],
+      [
+       "⚫",
+       "negra"
+      ],
+      [
+       "🔘",
+       "gris"
+      ]
+     ]
+    }
+   ]
+  },
+  "crecio": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "¿Cómo <span class=\"ac\">creció</span>?",
+     "z": 150,
+     "en": 0
+    },
+    {
+     "k": "curva",
+     "en": 0.1,
+     "x": "Usuarios de Sumiago"
+    }
+   ]
+  },
+  "datos": {
+   "piezas": [
+    {
+     "k": "contador",
+     "en": "ochenta",
+     "x": 90,
+     "de": 0,
+     "s": " %",
+     "a": "80–",
+     "l": "llegaron solos · datos propios 2026"
+    },
+    {
+     "k": "red",
+     "en": "recomendados"
+    }
+   ]
+  },
+  "costo": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "Costo por usuario",
+     "z": 90,
+     "en": 0
+    },
+    {
+     "k": "titulo",
+     "x": "<span class=\"ac\">$0</span>",
+     "z": 330,
+     "en": "cero"
+    }
+   ]
+  },
+  "miles": {
+   "piezas": [
+    {
+     "k": "contador",
+     "en": 0.2,
+     "x": 1000,
+     "s": "+",
+     "l": "usuarios"
+    },
+    {
+     "k": "barras",
+     "en": 0.5,
+     "x": [
+      [
+       "Mes 1",
+       15
+      ],
+      [
+       "Mes 2",
+       38
+      ],
+      [
+       "Mes 3",
+       66
+      ],
+      [
+       "Mes 4",
+       98
+      ]
+     ]
+    }
+   ]
+  },
+  "personajes": {
+   "piezas": [
+    {
+     "k": "imagen",
+     "en": "personajes",
+     "x": "mascota.png",
+     "z": 640
+    },
+    {
+     "k": "pill",
+     "x": "✨ Hecho con IA",
+     "en": "inteligencia"
+    }
+   ]
+  },
+  "mejor": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "Su mejor publicidad: <span class=\"ac\">sus usuarios</span>",
+     "z": 110,
+     "en": 0
+    },
+    {
+     "k": "red",
+     "en": "usuarios"
+    }
+   ],
+   "tema": "claro"
+  },
+  "envia": {
+   "piezas": [
+    {
+     "k": "emoji",
+     "x": "📲",
+     "en": 0
+    },
+    {
+     "k": "titulo",
+     "x": "Envíaselo a un amigo",
+     "z": 110,
+     "en": 0
+    },
+    {
+     "k": "pill",
+     "x": "💬 ¿Ya tienes tu portada?",
+     "en": "tienes"
+    }
+   ],
+   "tema": "claro"
+  },
+  "sigue": {
+   "piezas": [
+    {
+     "k": "emoji",
+     "x": "🔔",
+     "en": 0
+    },
+    {
+     "k": "pill",
+     "x": "Sígueme",
+     "en": 0
+    }
+   ],
+   "tema": "claro"
+  },
+  "fin": {
+   "piezas": [
+    {
+     "k": "logo",
+     "x": "La red social de negocios",
+     "b": "SÍGUEME"
+    }
+   ],
+   "tema": "claro"
+  }
+ }
+}

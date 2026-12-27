@@ -1,0 +1,363 @@
+{
+ "dia": 102,
+ "titulo": "Tarjeta NFC para restaurantes",
+ "tema": "claro",
+ "voces": {
+  "N": "bd35c17b29c54d3e9d2663863a28d212"
+ },
+ "lineas": [
+  [
+   "lleno",
+   "N",
+   "[excited] ¿Tu restaurante está lleno, y tus clientes siguen esperando la carta?"
+  ],
+  [
+   "mesero",
+   "N",
+   "Y mientras el mesero corre, la mesa se impacienta."
+  ],
+  [
+   "cartas",
+   "N",
+   "Cartas manchadas, precios tachados, y otra impresión cada vez que cambias un plato."
+  ],
+  [
+   "imagina",
+   "N",
+   "[happy] Ahora imagina que tu cliente solo acerca su celular."
+  ],
+  [
+   "abre",
+   "N",
+   "Con la tarjeta NFC de Sumiago se abre tu negocio: menú con precios, y botón de WhatsApp, sin descargar nada."
+  ],
+  [
+   "pide",
+   "N",
+   "Coloca el número de su mesa, elige los platos, y el pedido te llega organizado por WhatsApp."
+  ],
+  [
+   "donde",
+   "N",
+   "Sirve para pedidos en la mesa, y también a domicilio."
+  ],
+  [
+   "like",
+   "N",
+   "[excited] Si te gusta este tipo de contenido, ¡dale like!"
+  ],
+  [
+   "precio",
+   "N",
+   "¿Cambió un precio? Lo actualizas en tu página, y la tarjeta sigue siendo la misma."
+  ],
+  [
+   "qr",
+   "N",
+   "¿El celular no lee la tarjeta? También trae un código QR: lo escanea, y llega al mismo menú."
+  ],
+  [
+   "consigue",
+   "N",
+   "¿Y cómo la consigues? Es muy fácil."
+  ],
+  [
+   "imprime",
+   "N",
+   "Tú mismo la personalizas con los datos de tu negocio, y la imprimes desde casa."
+  ],
+  [
+   "mesa",
+   "N",
+   "Una tarjeta en cada mesa, y tu carta siempre al día. Menos espera, mejor atención."
+  ],
+  [
+   "cta",
+   "N",
+   "[excited] Si estás interesado, visita el enlace de mi perfil."
+  ]
+ ],
+ "escenas": {
+  "lleno": {
+   "piezas": [
+    {
+     "k": "pill",
+     "x": "¡LLENO!",
+     "en": 0
+    },
+    {
+     "k": "tarjetas",
+     "en": 0,
+     "x": [
+      [
+       "😠",
+       "¿la carta?"
+      ],
+      [
+       "🕐",
+       "esperando"
+      ],
+      [
+       "😤",
+       "¿ya viene?"
+      ],
+      [
+       "🙋",
+       "¡mesero!"
+      ],
+      [
+       "😑",
+       "…"
+      ],
+      [
+       "😡",
+       "¡tengo hambre!"
+      ]
+     ]
+    }
+   ]
+  },
+  "mesero": {
+   "piezas": [
+    {
+     "k": "emoji",
+     "x": "🏃‍♂️💨",
+     "en": 0
+    },
+    {
+     "k": "emoji",
+     "x": "😤😤😤",
+     "en": "mesa",
+     "z": 190
+    }
+   ]
+  },
+  "cartas": {
+   "piezas": [
+    {
+     "k": "lista",
+     "en": 0,
+     "h": "LA CARTA",
+     "x": [
+      "<s>Hamburguesa 18.000</s>",
+      "<s>Pizza 16.000</s>",
+      "Limonada 5.000 ☕"
+     ]
+    },
+    {
+     "k": "emoji",
+     "x": "🖨️💸",
+     "en": "otra",
+     "z": 170
+    }
+   ]
+  },
+  "imagina": {
+   "piezas": [
+    {
+     "k": "tocar",
+     "en": 0,
+     "x": "tarjeta.webp"
+    }
+   ]
+  },
+  "abre": {
+   "piezas": [
+    {
+     "k": "celular",
+     "en": 0,
+     "h": "🍔 El Sabor<br>Menú",
+     "x": [
+      "🍔 Hamburguesa · 25.000",
+      "🍕 Pizza personal · 22.000",
+      "🥤 Limonada · 8.000"
+     ],
+     "b": "Pedir por WhatsApp",
+     "bc": "#16a34a"
+    }
+   ]
+  },
+  "pide": {
+   "piezas": [
+    {
+     "k": "celular",
+     "en": 0,
+     "h": "¿En qué mesa estás?",
+     "x": [
+      "1&nbsp; 2&nbsp; 3",
+      "4&nbsp; 5&nbsp; 6",
+      "7&nbsp; 8&nbsp; 9"
+     ],
+     "b": "Enviar pedido",
+     "ok": "¡Pedido enviado! ✓",
+     "toca": 1
+    },
+    {
+     "k": "pill",
+     "x": "✅ Mesa 9: 2 hamburguesas",
+     "en": "pedido",
+     "c": "#16a34a"
+    }
+   ]
+  },
+  "donde": {
+   "piezas": [
+    {
+     "k": "tarjetas",
+     "en": 0,
+     "a": 430,
+     "r": 1.2,
+     "x": [
+      [
+       "🍽️",
+       "En la mesa"
+      ],
+      [
+       "🛵",
+       "A domicilio"
+      ]
+     ]
+    }
+   ]
+  },
+  "like": {
+   "piezas": [
+    {
+     "k": "imagen",
+     "en": 0,
+     "x": "mascota.png",
+     "z": 560
+    },
+    {
+     "k": "emoji",
+     "x": "❤️",
+     "en": "dale"
+    }
+   ],
+   "tema": "vino"
+  },
+  "precio": {
+   "piezas": [
+    {
+     "k": "celular",
+     "en": 0,
+     "h": "🍔 El Sabor<br>Editar mi menú",
+     "x": [
+      "🍔 Hamburguesa · 25.000",
+      "🍕 Pizza personal · 22.000",
+      "🥤 Limonada · 8.000"
+     ],
+     "b": "Guardar",
+     "ok": "Guardado ✓",
+     "toca": 1
+    },
+    {
+     "k": "pill",
+     "x": "La misma tarjeta",
+     "en": "tarjeta"
+    }
+   ]
+  },
+  "qr": {
+   "piezas": [
+    {
+     "k": "imagen",
+     "en": 0,
+     "x": "tarjeta.webp",
+     "z": 520
+    },
+    {
+     "k": "pill",
+     "x": "📷 Código QR",
+     "en": "código"
+    }
+   ]
+  },
+  "consigue": {
+   "piezas": [
+    {
+     "k": "imagen",
+     "en": 0,
+     "x": "mascota.png",
+     "z": 560
+    },
+    {
+     "k": "pill",
+     "x": "✅ Es muy fácil",
+     "en": "fácil",
+     "c": "#16a34a"
+    }
+   ]
+  },
+  "imprime": {
+   "piezas": [
+    {
+     "k": "lista",
+     "en": 0,
+     "h": "Mi Tarjeta NFC",
+     "x": [
+      "Nombre de tu negocio",
+      "Tu WhatsApp",
+      "Tu enlace"
+     ]
+    },
+    {
+     "k": "emoji",
+     "x": "🖨️",
+     "en": "imprimes",
+     "z": 190
+    }
+   ]
+  },
+  "mesa": {
+   "piezas": [
+    {
+     "k": "imagen",
+     "en": 0,
+     "x": "tarjeta.webp",
+     "z": 430
+    },
+    {
+     "k": "tarjetas",
+     "en": "Menos",
+     "a": 400,
+     "r": 0.7,
+     "x": [
+      [
+       "⏱️",
+       "menos espera"
+      ],
+      [
+       "😊",
+       "mejor atención"
+      ]
+     ]
+    }
+   ]
+  },
+  "cta": {
+   "piezas": [
+    {
+     "k": "imagen",
+     "en": 0,
+     "x": "mascota.png",
+     "z": 520
+    },
+    {
+     "k": "pill",
+     "x": "👉 Enlace de mi perfil",
+     "en": "enlace"
+    }
+   ]
+  },
+  "fin": {
+   "piezas": [
+    {
+     "k": "logo",
+     "x": "Tarjeta NFC Sumiago<br><span style=\"font-size:42px\">Disponible con membresía Start. El chip NFC se compra aparte.</span>"
+    }
+   ],
+   "tema": "claro"
+  }
+ }
+}

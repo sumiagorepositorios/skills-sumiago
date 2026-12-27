@@ -1,0 +1,428 @@
+{
+ "dia": 71,
+ "titulo": "Misma oportunidad, dos mentes",
+ "tema": "verde",
+ "voces": {
+  "N": "bd35c17b29c54d3e9d2663863a28d212"
+ },
+ "lineas": [
+  [
+   "dos",
+   "N",
+   "Dos personas descubren Sumiago. La misma oportunidad."
+  ],
+  [
+   "pobre",
+   "N",
+   "La mente pobre dice: eso no funciona. Y sigue igual."
+  ],
+  [
+   "millonaria",
+   "N",
+   "La mente millonaria hace justo lo contrario: se registra gratis, y empieza a usar todas las herramientas."
+  ],
+  [
+   "h1",
+   "N",
+   "Uno, Gana con Marketing: aprende a vender por internet, paso a paso."
+  ],
+  [
+   "h2",
+   "N",
+   "Dos, Videos Virales: crea videos con inteligencia artificial que enganchan."
+  ],
+  [
+   "h3",
+   "N",
+   "Tres, Marketplace: publica lo que vendes, y llega a compradores de tu país."
+  ],
+  [
+   "h4",
+   "N",
+   "Cuatro, Clasificados: anuncia tu negocio, y mira tus visitas y clics."
+  ],
+  [
+   "h5",
+   "N",
+   "Cinco, Mi Portada: tu página de negocio, lista para compartir."
+  ],
+  [
+   "h6",
+   "N",
+   "Seis, Tareas Diarias: un video nuevo cada día, para crecer en redes."
+  ],
+  [
+   "h7",
+   "N",
+   "Siete, Empléate Ya: encuentra trabajo, o consigue clientes."
+  ],
+  [
+   "h8",
+   "N",
+   "Ocho, Mi Red y Rango: invita, sube de rango, y gana tu sueldo mensual."
+  ],
+  [
+   "mientras",
+   "N",
+   "Mientras la mente pobre sigue esperando, la mente millonaria ya está construyendo."
+  ],
+  [
+   "cual",
+   "N",
+   "[excited] ¿Tú cuál de los dos eres?"
+  ],
+  [
+   "cta",
+   "N",
+   "¿Qué esperas? Escribe Sumiago, y te envío el enlace para que te registres gratis."
+  ]
+ ],
+ "escenas": {
+  "dos": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "LA MISMA <span class=\"ac\">OPORTUNIDAD</span>",
+     "z": 110,
+     "en": "misma"
+    },
+    {
+     "k": "duelo",
+     "en": 0,
+     "a": [
+      "MENTE POBRE",
+      "😞"
+     ],
+     "b": [
+      "MENTE MILLONARIA",
+      "😎"
+     ]
+    }
+   ]
+  },
+  "pobre": {
+   "piezas": [
+    {
+     "k": "pill",
+     "x": "MENTE POBRE",
+     "en": 0,
+     "c": "#f0525f"
+    },
+    {
+     "k": "emoji",
+     "x": "😒",
+     "en": 0.1
+    },
+    {
+     "k": "titulo",
+     "x": "“Eso no funciona”",
+     "z": 110,
+     "en": "eso",
+     "c": "#ff7a83"
+    },
+    {
+     "k": "pill",
+     "x": "Y SIGUE IGUAL",
+     "en": "sigue",
+     "c": "#f0525f"
+    }
+   ]
+  },
+  "millonaria": {
+   "piezas": [
+    {
+     "k": "pill",
+     "x": "MENTE MILLONARIA",
+     "en": 0
+    },
+    {
+     "k": "titulo",
+     "x": "Justo lo contrario",
+     "z": 104,
+     "en": "justo"
+    },
+    {
+     "k": "lista",
+     "en": "registra",
+     "h": "Registro",
+     "x": [
+      "Se registra gratis",
+      "Usa todas las herramientas"
+     ]
+    }
+   ]
+  },
+  "h1": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "<span class=\"ac\">1</span> · GANA CON MARKETING",
+     "z": 92,
+     "en": 0
+    },
+    {
+     "k": "lista",
+     "en": 0.3,
+     "h": "🎓 Gana con Marketing",
+     "x": [
+      "Encuentra tu cliente",
+      "Crea tu oferta",
+      "Vende en redes",
+      "Cierra la venta"
+     ]
+    }
+   ]
+  },
+  "h2": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "<span class=\"ac\">2</span> · VIDEOS VIRALES",
+     "z": 100,
+     "en": 0
+    },
+    {
+     "k": "emoji",
+     "x": "🎬",
+     "en": 0.2
+    },
+    {
+     "k": "pill",
+     "x": "✨ Hechos con IA",
+     "en": "inteligencia"
+    }
+   ]
+  },
+  "h3": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "<span class=\"ac\">3</span> · MARKETPLACE",
+     "z": 110,
+     "en": 0
+    },
+    {
+     "k": "tarjetas",
+     "en": 0.3,
+     "a": 400,
+     "x": [
+      [
+       "📱",
+       "Celular"
+      ],
+      [
+       "🚗",
+       "Carro"
+      ],
+      [
+       "🛋️",
+       "Sofá"
+      ],
+      [
+       "👕",
+       "Ropa"
+      ]
+     ]
+    }
+   ]
+  },
+  "h4": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "<span class=\"ac\">4</span> · CLASIFICADOS",
+     "z": 110,
+     "en": 0
+    },
+    {
+     "k": "barras",
+     "en": 0.3,
+     "h": "📣 Tu anuncio · ejemplo",
+     "x": [
+      [
+       "Lunes",
+       35
+      ],
+      [
+       "Martes",
+       50
+      ],
+      [
+       "Miércoles",
+       72
+      ],
+      [
+       "Jueves",
+       95
+      ]
+     ]
+    }
+   ]
+  },
+  "h5": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "<span class=\"ac\">5</span> · MI PORTADA",
+     "z": 110,
+     "en": 0
+    },
+    {
+     "k": "celular",
+     "en": 0.2,
+     "h": "🏪<br>Tu negocio",
+     "x": [
+      "Productos",
+      "Servicios",
+      "Contacto"
+     ],
+     "b": "Escríbeme",
+     "bc": "#16a34a"
+    }
+   ]
+  },
+  "h6": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "<span class=\"ac\">6</span> · TAREAS DIARIAS",
+     "z": 104,
+     "en": 0
+    },
+    {
+     "k": "tarjetas",
+     "en": 0.2,
+     "x": [
+      [
+       "📅",
+       "Día 1"
+      ],
+      [
+       "📅",
+       "Día 2"
+      ],
+      [
+       "📅",
+       "Día 3"
+      ],
+      [
+       "▶️",
+       "Día 4"
+      ],
+      [
+       "▶️",
+       "Día 5"
+      ],
+      [
+       "▶️",
+       "Día 6"
+      ]
+     ],
+     "r": 0.12
+    }
+   ]
+  },
+  "h7": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "<span class=\"ac\">7</span> · EMPLÉATE YA",
+     "z": 110,
+     "en": 0
+    },
+    {
+     "k": "lista",
+     "en": 0.3,
+     "h": "💼 Oportunidades",
+     "x": [
+      "Diseñador web",
+      "Vendedor",
+      "Community manager"
+     ]
+    }
+   ]
+  },
+  "h8": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "<span class=\"ac\">8</span> · MI RED Y RANGO",
+     "z": 104,
+     "en": 0
+    },
+    {
+     "k": "red",
+     "en": 0.2
+    },
+    {
+     "k": "pill",
+     "x": "🏅 Sube de rango",
+     "en": "sube"
+    }
+   ]
+  },
+  "mientras": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "MIENTRAS TANTO…",
+     "z": 110,
+     "en": 0
+    },
+    {
+     "k": "duelo",
+     "en": 0.1,
+     "a": [
+      "ESPERANDO",
+      "⏳"
+     ],
+     "b": [
+      "CONSTRUYENDO",
+      "👷"
+     ]
+    }
+   ]
+  },
+  "cual": {
+   "piezas": [
+    {
+     "k": "titulo",
+     "x": "¿Tú cuál de los dos <span class=\"ac\">eres</span>?",
+     "z": 130,
+     "en": 0
+    },
+    {
+     "k": "duelo",
+     "en": 0.1,
+     "a": [
+      "MENTE POBRE",
+      "😞"
+     ],
+     "b": [
+      "MENTE MILLONARIA",
+      "😎"
+     ]
+    }
+   ]
+  },
+  "cta": {
+   "piezas": [
+    {
+     "k": "comentario",
+     "en": 0,
+     "x": "¿Qué esperas? Escribe"
+    }
+   ]
+  },
+  "fin": {
+   "piezas": [
+    {
+     "k": "logo",
+     "x": "Regístrate gratis",
+     "b": "COMENTA SUMIAGO"
+    }
+   ],
+   "tema": "claro"
+  }
+ }
+}
