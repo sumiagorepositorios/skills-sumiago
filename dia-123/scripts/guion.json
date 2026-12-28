@@ -1,0 +1,23 @@
+{
+ "dia": 123,
+ "titulo": "Un terreno, tres hogares",
+ "voces": {"N": "bd35c17b29c54d3e9d2663863a28d212"},
+ "lineas": [
+  ["gancho","N","[serious] En este terreno de diez por veinte caben tres hogares, y dos te pagan arriendo a ti."],
+  ["error","N","[amused] Casi todos hacen una casa enorme, con cuartos que nadie usa. Y si arriendas uno, tu inquilina desfila en toalla por tu sala."],
+  ["partes","N","[excited] Hazlo al revés. Divide el terreno en tres: cinco metros de cochera, diez de casa, y cinco de patio."],
+  ["escalera","N","[intrigued] El truco va aquí, a la izquierda: una escalera directa desde la calle. Pancha sube a su apartamento, sin pisar tu casa."],
+  ["cochera","N","[friendly] Al lado caben dos carros. Y a la derecha, la entrada a tu casa, con jardín."],
+  ["techo","N","[happy] Ahora quitemos el techo. Adelante: sala, comedor y cocina, todo abierto. Atrás, dos cuartos, y un baño completo. Y al fondo, el patio es solo tuyo: terraza, asador y huerto."],
+  ["like","N","[friendly] Si te gusta este tipo de contenido, dale like."],
+  ["arriba","N","[excited] Arriba, dos apartamentos iguales, como en espejo. Cuarenta y tres metros cada uno: sala con cocina, baño, lavadero y cuarto."],
+  ["dudas","N","[intrigued] ¿Y el ruido? Sus cuartos quedan encima de los tuyos, no de tu sala. ¿Y la luz? Ventanas al frente, y al patio."],
+  ["suma","N","[proud] Un terreno, tres hogares, y uno es el tuyo."],
+  ["venta","N","[happy] Y ya que te quedaste hasta aquí: si por casualidad vas a vender tu casa, apartamento, terreno, finca, parcela, townhouse, inclusive moto, carro o artículos, no dudes en darle clic al enlace de mi perfil, para que mi equipo de Sumiago te ayude a venderlo."],
+  ["drop","N","[excited] Activa la opción de dropshipping, y todo un ejército de personas te ayuda a venderlo."],
+  ["uno","N","[proud] Somos la red social de negocios número uno con este novedoso sistema."],
+  ["cta","N","[excited] ¿Qué esperas? Ve al enlace de mi perfil, antes de que pases el video y no me veas más."],
+  ["comparte","N","[happy] Y compártelo con cinco amigos: tu primera publicación en el Marketplace es gratis."],
+  ["loop","N","[intrigued] Ah, y por cierto..."]
+ ]
+}
