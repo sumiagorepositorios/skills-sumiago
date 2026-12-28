@@ -9,7 +9,7 @@ Animación 3D hecha con código (three.js). Personajes propios: la vaca Pancha y
 
 Escenas (una por frase de `guion.json`): plaza de noche y Pancha descansando · terreno de 20 x 20 m · restaurante gigante tachado, ocho locales, mesas y luces · seis comidas · la llave · dale like · cuentas · lista antes de invertir · hoja de vida en Empléate con Sumiago · locales en el Marketplace · "Ahora dime…", que pega con la primera frase.
 
-Cuentas del ejemplo: renta $15.000, ocho locales a $5.000 = $40.000 de ingreso bruto, $25.000 antes de otros gastos (pesos mexicanos). Es un ejemplo, no una ganancia asegurada. Antes de alquilar los locales hace falta que el dueño del terreno permita subarrendar.
+Cuentas del ejemplo, en dólares: renta $900, ocho locales a $300 = $2.400 de ingreso bruto, $1.500 antes de otros gastos. Es un ejemplo, no una ganancia asegurada. Antes de alquilar los locales hace falta que el dueño del terreno permita subarrendar.
 
 Copyright © Sumiago. Uso solo con autorización (ver LICENSE del repositorio). Poppins y Archivo Black tienen licencia OFL; three.js, MIT.
 

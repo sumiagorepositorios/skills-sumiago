@@ -69,7 +69,7 @@ const ltT=new Tex(960,320,g=>{g.drawImage(logo,0,0,960,320)});const cartel=add(S
 const cr=[...Array(170)].map(()=>[rn(),rn(),rn(),rn()]);
 const conf=new T.InstancedMesh(new T.PlaneGeometry(.3,.18),new T.MeshBasicMaterial({side:2}),170);{const c=new T.Color();for(let i=0;i<170;i++)conf.setColorAt(i,c.set(COL[i%8]))}SHOW.add(conf);const M4=new T.Matrix4(),QQ=new T.Quaternion(),EU=new T.Euler(),VV=new T.Vector3(),V1=new T.Vector3(1,1,1);
 // ================= TIEMPOS =================
-const T1=w('gancho','sin')-.1,TL0=A('lote')-.12,TAV=w('lote','en')-.1,TDI=w('lote','digamos')-.12,TOC=A('ocho')-.12,TNO=w('ocho','no')-.05,TCO=w('ocho','colocas')-.12,TMZ=w('ocho','en')-.1,TTE=w('ocho','terraza')-.45,TVE=A('venden')-.12,PAL=['hamburguesas','pizzas','tacos','alitas','postres','café'],PLO=[0,4,1,5,2,6],TPA=PAL.map(q=>w('venden',q)-.1),TEL=w('venden','ellos')-.12,TTU=w('venden','tú')-.12,TLK=A('like')-.15,TCU=A('cuenta')-.12,TCP=w('cuenta','ocupados')-.5,T40=w('cuenta','cuarenta')-.1,TCT=w('cuenta','y')-.12,TBA=w('cuenta','baños')-.12,TZO=w('cuenta','zonas')-.12,TOJ=A('ojo')-.15,TCL=w('ojo','y',1)-.12,TEM=A('empleo')-.15,TSU=w('empleo','sube')-.15,TPF=w('empleo','dale')-.15,TRE=w('empleo','y',1)-.12,TAL=A('alquila')-.15,TPU=w('alquila','publícalos')-.12,TRS=w('alquila','tu')-.15,TLO=A('loop')-.3;
+const T1=w('gancho','sin')-.1,TL0=A('lote')-.12,TAV=w('lote','en')-.1,TDI=w('lote','digamos')-.12,TOC=A('ocho')-.12,TNO=w('ocho','no')-.05,TCO=w('ocho','colocas')-.12,TMZ=w('ocho','en')-.1,TTE=w('ocho','terraza')-.45,TVE=A('venden')-.12,PAL=['hamburguesas','pizzas','tacos','alitas','postres','café'],PLO=[0,4,1,5,2,6],TPA=PAL.map(q=>w('venden',q)-.1),TEL=w('venden','ellos')-.12,TTU=w('venden','tú')-.12,TLK=A('like')-.15,TCU=A('cuenta')-.12,TCP=w('cuenta','ocupados')-.5,T40=w('cuenta','dos')-.1,TCT=w('cuenta','y')-.12,TBA=w('cuenta','baños')-.12,TZO=w('cuenta','zonas')-.12,TOJ=A('ojo')-.15,TCL=w('ojo','y',1)-.12,TEM=A('empleo')-.15,TSU=w('empleo','sube')-.15,TPF=w('empleo','dale')-.15,TRE=w('empleo','y',1)-.12,TAL=A('alquila')-.15,TPU=w('alquila','publícalos')-.12,TRS=w('alquila','tu')-.15,TLO=A('loop')-.3;
 const enLote=t=>t<TEM;
 const noche=t=>t<TL0?1:t<TTE?0:t<TCU?ea(t,TTE,.7):0;
 // ================= CÁMARA: [inicio, desde[x,y,z,giro,altura,dist], hasta, factorPC]  ó  [inicio,0,hasta,f,seg] =================
@@ -98,7 +98,7 @@ function lote(t){const fin=t<TL0||t>=TVE,n=noche(t);luz(n);S.fog.near=85;S.fog.f
  {const u=LZ.userData,c=new T.Color();u.F.forEach((f,i)=>{const on=fin?(n>.3?1:0):cl((t-w('ocho','llena')+.25-(4-f)*.13)/.12);c.set('#f3e3bd').lerp(cB.set('#ffd873'),on);u.im.setColorAt(i,c)});u.im.instanceColor.needsUpdate=true;u.pts.material.opacity=fin?n:cl((t-w('ocho','llena')+.2)/.7);u.pts.visible=u.pts.material.opacity>.02}
  // restaurante gigante: cae, rebota y sale volando
  GI.visible=t>=TOC&&t<TCO+.35;if(GI.visible){const u=pr(t,w('ocho','restaurante')-.35,.4),q=t-w('ocho','restaurante')-.05,f=pr(t,TNO+.12,.75);GI.position.set(f*f*26,(1-u*u)*34+f*(2-f)*24,-1);GI.rotation.z=-f*1.5;const e=q>0?Math.exp(-7*q):0;GI.scale.set(1+.05*e*sn(q*26),1-.13*e*sn(q*26),1);GI.visible=u>0}
- LE.visible=t>=TL0+.2&&t<TOC+.75;if(LE.visible){LE.position.set(0,0,7.4);const e=pop(t,TL0+.3,.4)*(1-ea(t,TOC+.35,.3));LE.scale.setScalar(Math.max(.01,e*(1+.08*sn(PI*pr(t,w('lote','quince')-.05,.5)))));LE.rotation.y=0}
+ LE.visible=t>=TL0+.2&&t<TOC+.75;if(LE.visible){LE.position.set(0,0,7.4);const e=pop(t,TL0+.3,.4)*(1-ea(t,TOC+.35,.3));LE.scale.setScalar(Math.max(.01,e*(1+.08*sn(PI*pr(t,w('lote','novecientos')-.05,.5)))));LE.rotation.y=0}
  // carros de la avenida
  const mu=t>=TAV&&t<TDI;CAR.forEach((o,i)=>{const d=i%2?-1:1,v=7.2+(i%3)*.6,x=((t*v*d+i*17+400)%110)-55;o.position.set(x,.0,d>0?21.4:16.3);o.rotation.y=d>0?0:PI;o.visible=!(t>=TOJ&&t<TCL+.5)});
  // gente
@@ -111,7 +111,7 @@ function lote(t){const fin=t<TL0||t>=TVE,n=noche(t);luz(n);S.fog.near=85;S.fog.f
  const vac=(x,y,z,ry,o,s=1)=>{V.visible=true;V.scale.setScalar(s);V.rotation.set(0,ry,0);V.position.set(x,y,z);vPose(V,t,o)};
  llave.visible=false;humo.forEach(o=>o.visible=false);
  if(t<TL0){silla.visible=true;silla.position.set(1.1,.06,8.0);silla.rotation.y=.35;gafas.visible=true;vac(1.0,.62,7.6,.35,{gesto:0,habla:t<T1?0:1,look:-.1,tilt:-.08},.98);V.userData.patas.forEach((p,i)=>p.rotation.x=i%2?.2:-.2)}
- else if(t<TOC){const a=t<TDI;if(a)vac(lp(-6,-2.2,ea(t,TL0+.5,1.8)),.05,5,.4,{walk:t<TL0+2.3?t*2:0,gesto:0},1.35);else vac(-2.5,.05,9.6,.35,{gesto:t>w('lote','quince')?1:0,look:.35},1.15)}
+ else if(t<TOC){const a=t<TDI;if(a)vac(lp(-6,-2.2,ea(t,TL0+.5,1.8)),.05,5,.4,{walk:t<TL0+2.3?t*2:0,gesto:0},1.35);else vac(-2.5,.05,9.6,.35,{gesto:t>w('lote','novecientos')?1:0,look:.35},1.15)}
  else if(t<TCO){vac(-5,.05,12.2,.5,{gesto:t<TNO?1:2,look:.2},1.4)}
  else if(t<TVE){if(t>TTE)vac(0,.05+sal*.5,7.4,PI*.92,{gesto:0,cola:2},.95)}
  else if(t<TPA[0]){beto(1.4,.05,7.2,.1,{a:2.5,b:2.5,y:sal*.6});vac(-1.2,.05,6.8,.3,{gesto:0,habla:1},.9)}
@@ -165,12 +165,12 @@ function ficha(s,sub,y,k){const z1=PC?84:100,z2=PC?38:44;g.font=AB(z1);let a=g.m
 function titulo(t){const a=t<0?ea(t,-.95,.3):1-ea(t,TL0-.2,.2);if(a<=0)return;g.save();g.globalAlpha=a;const y=PC?110:320,s=PC?112:132,d=PC?122:150,q=g.createLinearGradient(0,0,0,y+d*3);q.addColorStop(0,'rgba(30,14,48,.62)');q.addColorStop(1,'rgba(30,14,48,0)');g.fillStyle=q;g.fillRect(0,0,W,y+d*3);if(PC){rot('¿8 RESTAURANTES',W/2,y,s,'#ffd23f');rot('SIN COCINAR NADA?',W/2,y+d,s,'#fff')}else{rot('¿8 RESTAURANTES',W/2,y,s,'#ffd23f');rot('SIN COCINAR',W/2,y+d,s,'#fff');rot('NADA?',W/2,y+d*2,s,'#fff',1+.08*sn(PI*pr(t,w('gancho','nada'),.4)))}g.restore()}
 function hud(t){const YF=PC?H*.86:H*.8;
  if(t>TL0+.4&&t<TAV+.3){cota([-9.6,.1,9.4],[9.6,.1,9.4],'20 m',t,w('lote','veinte')-.1,92);cota([9.2,.1,9.2],[9.2,.1,-9.4],'20 m',t,w('lote','veinte',1)-.1,92)}
- if(t>=w('lote','quince')-.1&&t<TOC)ficha('$15.000 AL MES','Renta del terreno · pesos mexicanos',YF,pop(t,w('lote','quince')-.1,.3));
+ if(t>=w('lote','novecientos')-.1&&t<TOC)ficha('$900 AL MES','Renta del terreno · dólares',YF,pop(t,w('lote','novecientos')-.1,.3));
  if(t>=TNO&&t<TCO+.1){const k=pop(t,TNO,.25);at(W/2,H*.55,k,()=>{g.lineCap='round';for(const[l,c]of[[92,'#1d1626'],[58,'#ff3b30']]){g.lineWidth=l;g.strokeStyle=c;g.beginPath();g.moveTo(-190,-190);g.lineTo(190,190);g.moveTo(190,-190);g.lineTo(-190,190);g.stroke()}})}
  if(t>=TCO+.1&&t<TMZ){const n=LO.filter(o=>o.visible).length;if(n)ficha(`${n} / 8 LOCALES`,'',YF,1+.12*Math.exp(-9*((t-TCO-.12)%((w('ocho','alrededor')+.35-TCO)/8))))}
  const th=w('venden','hamburguesas')+.22;if(t>=th&&t<TPA[1]){const p=pro(-5,2.1,8.1);globo('¡¿QUÉ?!',cl(p[0]+230,230,W-230),Math.max(PC?300:560,p[1]-60),pop(t,th,.2)*(1+.05*sn(t*30)),.06)}
- if(t>=TCU+.2&&t<TCT){const base=w('cuenta','cinco')-.1,n=t<TCP?0:cl(Math.floor((t-TCP)/.16)+1,0,8);LUG.forEach(([x,z],i)=>{const p=pro(x*.93,5.6,z);rot('$5.000',p[0],p[1],PC?44:50,i<n?'#7dff9a':'#fff',pop(t,base+i*.05,.3)*(i<n?1.12:1))});
-  if(n)ficha(t>=T40?'$40.000 AL MES':`${n} × $5.000 = $${n*5}.000`,t>=T40+.35?'− $15.000 de renta = $25.000 antes de gastos':'Ingreso bruto · ejemplo',YF,t>=T40?.9+.1*pop(t,T40,.3):1)}
+ if(t>=TCU+.2&&t<TCT){const base=w('cuenta','trescientos')-.1,n=t<TCP?0:cl(Math.floor((t-TCP)/.16)+1,0,8);LUG.forEach(([x,z],i)=>{const p=pro(x*.93,5.6,z);rot('$300',p[0],p[1],PC?44:50,i<n?'#7dff9a':'#fff',pop(t,base+i*.05,.3)*(i<n?1.12:1))});
+  if(n)ficha(t>=T40?'$2.400 AL MES':`${n} × $300 = $${(n*300).toLocaleString('de-DE')}`,t>=T40+.35?'− $900 de renta = $1.500 antes de gastos':'Ingreso bruto en dólares · ejemplo',YF,t>=T40?.9+.1*pop(t,T40,.3):1)}
  if(t>=TPF+.4&&t<TRE){const p=pro(-2.2,5.15,.2),x=Math.max(120,p[0]-70-Math.abs(sn(t*7))*26);at(x,p[1],1,()=>{g.beginPath();g.moveTo(60,0);g.lineTo(0,-52);g.lineTo(0,-20);g.lineTo(-62,-20);g.lineTo(-62,20);g.lineTo(0,20);g.lineTo(0,52);g.closePath();g.fillStyle='#ffd23f';g.strokeStyle='#1d1626';g.lineWidth=14;g.lineJoin='round';g.stroke();g.fill()})}}
 function esc(t){estado(t);R.render(S,cam);fondo(t);g.drawImage(gl,0,0,W,H);if(!window.NC){hud(t);titulo(t);rotulo2(t)}}
 const CORT=[TL0,TOC,TVE,...TPA,TEL,TTU,TLK,TCU,TCT,TOJ,TEM,TPF,TAL,TPU];

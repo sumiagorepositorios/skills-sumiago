@@ -75,7 +75,7 @@ for i in(0,1):
 q=w('lote','avenida')
 for k in(0,.7,1.4):put(F,motor(1.3),q-.3+k,.3)
 put(F,boc(.18),q+.75,.2);put(F,boc(.25),q+1.0,.2)
-q=w('lote','quince');put(F,golpe(.6),q-.08,.5);put(F,ding(1046),q,.2)
+q=w('lote','novecientos');put(F,golpe(.6),q-.08,.5);put(F,ding(1046),q,.2)
 q=w('ocho','restaurante');put(F,whoosh(.4),q-.4,.7);put(F,golpe(1),q+.03,1)
 q=w('ocho','no');put(F,mal(),q,.16);put(F,whoosh(.7),q+.1,.9)
 a=w('ocho','colocas')-.12+.12;h=(w('ocho','alrededor')+.35-w('ocho','colocas')+.12)/8
@@ -93,11 +93,11 @@ for k in np.arange(q,q+1.1,.18):put(F,tic(2600),k,.35)
 q=w('venden','tú');put(F,whoosh(.5),q+.55,.5);put(F,ding(1568),q+1.05,.25);put(F,tic(3000),q+1.1,.8)
 k0=w('like','like');put(F,tic(1200),k0-.12,.7);put(F,ding(1568),k0-.08,.3)
 for k in range(12):put(F,pop(),k0+k*.08,.18)
-b0=w('cuenta','cinco')-.1
+b0=w('cuenta','trescientos')-.1
 for k in range(8):put(F,pop(),b0+k*.05,.2)
 b0=w('cuenta','ocupados')-.5
 for k in range(8):put(F,moneda(),b0+k*.16,.16);put(F,tono(hz(72+[0,2,4,5,7,9,11,12][k]),.35,9),b0+k*.16,.08)
-q=w('cuenta','cuarenta')-.1;put(F,golpe(.6),q,.45);camp(q,.12)
+q=w('cuenta','dos')-.1;put(F,golpe(.6),q,.45);camp(q,.12)
 for k in range(14):put(F,moneda(),q+.1+k*.09,.08)
 multitud(w('cuenta','todos')-.2,3.2,.35)
 for p in('mesas','zonas'):put(F,pop(),w('cuenta',p),.4)
