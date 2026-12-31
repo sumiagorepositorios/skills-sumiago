@@ -1,0 +1,22 @@
+{
+ "titulo": "Que 2027 no se te vaya mirando una pantalla",
+ "voces": {"N": "6d13d023d0f44401a6070bdfde9ef620"},
+ "lineas": [
+  ["gancho","N","[sad] Otro año se me fue mirando una pantalla."],
+  ["dolor","N","[sad] Una hora hoy. Dos mañana. Deslizas, te ríes... y cuando levantas la cabeza, tus hijos crecieron, y tus sueños siguen esperando."],
+  ["vida","N","[serious] Miras la vida de otros, mientras la tuya pasa. Y ese tiempo, no vuelve."],
+  ["giro","N","[excited] ¡Este 2027, despierta! Conoce Sumiago, la red social de negocios que llegó para cambiar estilos de vida."],
+  ["t1","N","[excited] Crea tu portada de negocio, con menú, citas y WhatsApp."],
+  ["t2","N","[confident] Vende en el Marketplace y en Clasificados."],
+  ["t3","N","[excited] Con dropshipping, gana comisiones ayudando a vender."],
+  ["like","N","[friendly] Si te gusta este tipo de contenido, dale like."],
+  ["t4","N","[excited] Haz tus Tareas Diarias, con videos listos para publicar."],
+  ["t5","N","[confident] Lleva tu negocio en una tarjeta NFC."],
+  ["t6","N","[friendly] Busca trabajo en Empléate Ya."],
+  ["t7","N","[excited] Crea embudos de venta, y audios con Voces IA."],
+  ["t8","N","[confident] Y aprende en Gana con Marketing."],
+  ["cierre","N","[serious] El mismo celular que te quita el tiempo, puede ayudarte a construir tu futuro."],
+  ["cta","N","[excited] Dale clic al enlace de mi perfil, para comenzar hoy."],
+  ["loop","N","[serious] Que en diciembre no vuelvas a decir..."]
+ ]
+}

@@ -1,0 +1,1 @@
+rm -f st/$1_*.jpg; python3 render.py $1 still $5 | grep -v "^[0-9]"; n=$(ls st/$1_*.jpg | wc -l); ffmpeg -v error -y -pattern_type glob -i "st/$1_*.jpg" -vf "scale=$3:-1,tile=$4x$(( (n+$4-1)/$4 ))" $2
