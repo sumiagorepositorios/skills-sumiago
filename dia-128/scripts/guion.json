@@ -1,0 +1,16 @@
+{
+ "titulo": "Stickers NFC Sumiago para negocios",
+ "voces": {"N": "9ea79fe31584435abe88b02e7aed4e6e"},
+ "lineas": [
+  ["gancho","N","[excited] ¡Acerca tu celular aquí, y mira lo que pasa!"],
+  ["que","N","[confident] Es un sticker inteligente con tecnología NFC. En Android o iPhone, abre tu negocio al instante. Sin descargar nada."],
+  ["resto","N","[excited] ¿Tienes un restaurante? Tu cliente elige su mesa, mira el menú y pide su plato. Y el pedido llega por WhatsApp, directo a la cocina."],
+  ["barber","N","[excited] ¿Tienes una barbería? Cada corte suma un sello. Y tú eliges el premio: con cinco cortes, el cincuenta por ciento gratis. O con diez, un corte totalmente gratis."],
+  ["salon","N","[happy] ¿Salón de belleza? Cortes, peinados o uñas: con cinco visitas, regálales una pintada de uñas. ¡Y ya tienen por qué volver!"],
+  ["mas","N","[excited] También para gimnasios, spas, tiendas, y mucho más."],
+  ["portada","N","[confident] Todo conectado a tu portada de negocio en Sumiago: menú, citas, promociones y ubicación."],
+  ["paises","N","[excited] Para negocios de Venezuela, Colombia, Perú, Ecuador, México, Estados Unidos, España, Argentina, Bolivia, y más países."],
+  ["cta","N","[excited] ¡Pide tu presupuesto hoy! Escríbele al asesor que te envió este video, o dale clic al enlace de su perfil."],
+  ["loop","N","[happy] Y dile a tus clientes..."]
+ ]
+}
